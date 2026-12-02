@@ -33,7 +33,7 @@ AVISOS = {
     'removida': ('success', 'check-circle', 'Disciplina removida do período.'),
     'com_plano': ('danger', 'times-circle', 'Esta disciplina já tem plano enviado; peça ao docente que o exclua antes de removê-la.'),
     'docentes': ('success', 'check-circle', 'Docentes salvos.'),
-    'publicado': ('success', 'check-circle', 'Planejamento publicado: os docentes já veem as disciplinas em "Meus planos" e podem enviar os planos.'),
+    'publicado': ('success', 'check-circle', 'Planejamento publicado: os docentes já veem as disciplinas em "Meus planos" e receberam um e-mail automático com as disciplinas de cada um.'),
     'rascunho': ('info', 'info-circle', 'Planejamento de volta a rascunho: os docentes deixaram de ver estas disciplinas.'),
     'excluido': ('success', 'check-circle', 'Rascunho descartado.'),
     'nao_publica': ('danger', 'times-circle', 'O planejamento só volta a rascunho (ou é descartado) enquanto nenhum plano foi enviado.'),
@@ -199,10 +199,12 @@ def salvar_docentes(curso, periodo):
     for chave, valor in request.form.items():
         if chave.startswith('docentes-') and chave[9:].isdigit():
             textos[int(chave[9:])] = valor
+    antes = _vinculos(curso, periodo)
     try:
         servicos().disciplinas.definir_docentes_em_lote(curso, periodo, textos)
     except Invalido as e:
         return _ir(curso, periodo, 'docentes', erro=str(e))
+    _avisar_novos(curso, periodo, antes)
     return _ir(curso, periodo, 'revisao' if request.form.get('seguir') else 'docentes', 'docentes')
 
 
@@ -231,7 +233,27 @@ def publicar(curso, periodo):
         servicos().disciplinas.publicar(curso, periodo, email() or 'local')
     except Invalido as e:
         return _ir(curso, periodo, 'revisao', erro=str(e))
+    servicos().avisos.publicacao(curso, periodo)  # e-mail a cada docente com as disciplinas dele
     return _ir(curso, periodo, 'revisao', 'publicado')
+
+
+def _vinculos(curso, periodo):
+    """{email: {ids de oferta}} dos docentes do período."""
+    vinculos = {}
+    for o in servicos().disciplinas.ofertas.listar(curso=curso, periodo=periodo):
+        for e in o['docentes']:
+            vinculos.setdefault(e, set()).add(o['id'])
+    return vinculos
+
+
+def _avisar_novos(curso, periodo, antes):
+    """Período já publicado: avisa por e-mail quem foi incluído como docente agora (os demais já sabiam)."""
+    if (curso, periodo) not in servicos().disciplinas.ofertas.publicados():
+        return
+    novos = {e: ids - antes.get(e, set()) for e, ids in _vinculos(curso, periodo).items()}
+    novos = {e: ids for e, ids in novos.items() if ids}
+    if novos:
+        servicos().avisos.publicacao(curso, periodo, somente=novos)
 
 
 @bp.post('/<curso>/<periodo>/rascunho')
@@ -306,10 +328,12 @@ def docentes_da_oferta(id_):
     o, erro = _da_oferta(id_)
     if erro:
         return erro
+    antes = _vinculos(o['curso'], o['periodo'])
     try:
         servicos().disciplinas.definir_docentes(id_, request.form.get('docentes', ''))
     except Invalido as e:
         return _ir(o['curso'], o['periodo'], 'docentes', erro=str(e), ancora=f'oferta-{id_}')
+    _avisar_novos(o['curso'], o['periodo'], antes)
     return _ir(o['curso'], o['periodo'], 'docentes', 'docentes', ancora=f'oferta-{id_}')
 
 

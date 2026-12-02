@@ -89,6 +89,10 @@ class Revisao:
         designado = self.revisor_designado(nome) if nome is not None and self.revisor_designado else None
         if designado and designado != email:
             return ''
+        if designado == email and not any(p in papeis for p in ('nde', 'ndb')):
+            # Designado que saiu do núcleo docente depois de começar a avaliar: continua até o fim
+            colegiado = ppc.colegiado(curso)
+            return PAPEIS_CURSO[colegiado] if colegiado else 'NDE/NDB'
         for chave in PAPEIS_CURSO:
             if chave in papeis:
                 return PAPEIS_CURSO[chave]

@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% from '_macros.html' import tag_status %}
-{#- Visão da coordenação: situação dos planos de um curso e período na validação atual (paginas/coordenacao.py).
-    O coordenador vê os cursos que coordena; a administração, todos. -#}
+{#- Visão da coordenação: a situação dos planos de um curso num período, disciplina por disciplina, do vínculo do
+    docente à assinatura (paginas/coordenacao.py, rotas/coordenacao.py). O coordenador vê os cursos que coordena; a
+    administração, todos. Quem coordena troca o revisor de cada plano e lembra, por e-mail, quem ainda não enviou. -#}
 
 {% block titulo %}Coordenação · Validação de Planos de Ensino{% endblock %}
 
@@ -25,17 +26,21 @@
     </div>
     {% endif %}
     {% if not cursos %}
-    <p class="msg">Nenhum curso com planos na validação atual.</p>
+    <p class="msg">Nenhum curso com disciplinas ou planos ainda.</p>
     {% else %}
-    {# Topo: curso exibido e quando foi a validação, com o zip à direita; abaixo, a escolha do curso e do período. #}
+
+    {# Topo: curso e escolha do período (os planejados aparecem mesmo sem planos), com o zip dos assinados #}
     <div class="topo-curso">
       <div>
         <h2>{{ nome_curso }}</h2>
-        {% if meta.finalizado_em %}<p class="meta-validacao">Validação concluída em {{ meta.finalizado_em|data_br }}</p>{% endif %}
+        {% if titulo_periodo %}<p class="meta-validacao">{{ titulo_periodo }}{% if planejamento and planejamento.prazo %} · prazo para o envio dos planos: <strong>{{ planejamento.prazo|data_br }}</strong>{% endif %}</p>{% endif %}
       </div>
-      {% if url_zip %}<div class="exportar" aria-label="Exportar o período escolhido">
-        <a class="br-button secondary small" href="{{ url_zip }}" title="Os PDFs assinados pelos docentes ({{ n_assinados }}), na versão assinada vigente"><i class="fas fa-file-archive" aria-hidden="true"></i> {{ n_assinados }} plano{{ 's' if n_assinados != 1 }} assinado{{ 's' if n_assinados != 1 }} de {{ titulo_periodo }} (zip)</a>
-      </div>{% endif %}
+      <div class="acoes-topo">
+        {% if pode_designar and lembrete and lembrete.destinatarios %}
+        <button class="br-button primary small" type="button" onclick="document.getElementById('lembrete').showModal()"><i class="fas fa-paper-plane" aria-hidden="true"></i> Lembrar quem não enviou ({{ lembrete.destinatarios|length }})</button>
+        {% endif %}
+        {% if url_zip %}<a class="br-button secondary small" href="{{ url_zip }}" title="Os PDFs assinados pelos docentes, na versão assinada vigente"><i class="fas fa-file-archive" aria-hidden="true"></i> {{ n_assinados }} assinado{{ 's' if n_assinados != 1 }} (zip)</a>{% endif %}
+      </div>
     </div>
     {% if cursos|length > 1 or periodos %}
     <form class="br-card escolha" method="get" action="/coordenacao">
@@ -43,25 +48,34 @@
       <label>Curso <select name="curso" onchange="this.form.periodo.value='';this.form.submit()">
         {% for sigla, nome_c in cursos %}<option value="{{ sigla }}"{% if sigla == curso %} selected{% endif %}>{{ nome_c }}</option>{% endfor %}
       </select></label>
-      {% else %}
-      <input type="hidden" name="curso" value="{{ curso }}">
-      {% endif %}
+      {% else %}<input type="hidden" name="curso" value="{{ curso }}">{% endif %}
       {% if periodos %}
       <label>Período <select name="periodo" onchange="this.form.submit()">
         {% for valor, titulo in periodos %}<option value="{{ valor }}"{% if valor == periodo %} selected{% endif %}>{{ titulo }}</option>{% endfor %}
       </select></label>
-      {% else %}
-      <input type="hidden" name="periodo" value="">
-      {% endif %}
+      {% else %}<input type="hidden" name="periodo" value="">{% endif %}
       <noscript><button class="br-button secondary small" type="submit">Ver</button></noscript>
     </form>
     {% endif %}
 
-    {% if not planos %}
+    {% if pode_designar and not n_membros %}
+    <div class="br-message warning" role="status">
+      <div class="icon"><i class="fas fa-exclamation-triangle fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">O {{ colegiado_rotulo }} do curso ainda não tem membros: os planos avaliados pela IA ficam sem revisor. <a href="/coordenacao/colegiado?curso={{ curso }}">Incluir membros</a>.</span></div>
+    </div>
+    {% endif %}
+    {% if planejamento and planejamento.situacao != 'publicado' %}
+    <div class="br-message info" role="status">
+      <div class="icon"><i class="fas fa-info-circle fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">O planejamento de {{ titulo_periodo }} está em <strong>rascunho</strong>: os docentes ainda não veem as disciplinas nem receberam o e-mail. <a href="/disciplinas/{{ curso }}/{{ periodo }}/revisao">Continuar e publicar</a>.</span></div>
+    </div>
+    {% endif %}
+
+    {% if not total %}
     {% if passos %}
     <section class="br-card primeiros-passos">
       <div class="card-header"><h3><i class="fas fa-flag-checkered" aria-hidden="true"></i> Primeiros passos</h3>
-        <p class="nota">Ainda não há planos de {{ nome_curso }} para acompanhar. Para que os docentes enviem os planos e o {{ colegiado_rotulo }} os revise, a coordenação precisa:</p></div>
+        <p class="nota">Ainda não há disciplinas{{ ' em ' ~ titulo_periodo if titulo_periodo }} para acompanhar. Para que os docentes enviem os planos e o {{ colegiado_rotulo }} os revise, a coordenação precisa:</p></div>
       <div class="card-content">
         <ol class="passos-guia">
           {% for p in passos %}
@@ -79,35 +93,89 @@
       </div>
     </section>
     {% else %}
-    <p class="msg">Nenhum plano de {{ nome_curso }} na validação atual.</p>
+    <p class="msg">Nenhuma disciplina ou plano de {{ nome_curso }}{{ ' em ' ~ titulo_periodo if titulo_periodo }}.</p>
     {% endif %}
     {% else %}
-    {% if passos and not n_membros %}
-    <div class="br-message warning" role="status">
-      <div class="icon"><i class="fas fa-exclamation-triangle fa-lg" aria-hidden="true"></i></div>
-      <div class="content"><span class="message-body">O {{ colegiado_rotulo }} do curso ainda não tem membros: os planos avaliados pela IA ficam sem revisor. <a href="/coordenacao/colegiado?curso={{ curso }}">Incluir membros</a>.</span></div>
-    </div>
-    {% endif %}
-    <div class="indicadores">
-      <div class="br-card indicador"><div class="rot">Planos</div><div class="num">{{ total }}</div></div>
-      {% for s in situacoes %}{% if s.n or s.status != 'ERRO' %}
-      <div class="br-card indicador" style="--cor:{{ s.cor }}"><div class="rot">{{ s.rotulo }}</div><div class="num">{{ s.n }} <span>{{ s.pct }}%</span></div></div>
-      {% endif %}{% endfor %}
-    </div>
-    <div class="barra" role="img" aria-label="{% for s in situacoes if s.n %}{{ s.rotulo }}: {{ s.n }}{{ '; ' if not loop.last }}{% endfor %}">
-      {% for s in situacoes if s.n %}<span style="flex:{{ s.n }};background:{{ s.cor }}" title="{{ s.rotulo }}: {{ s.n }}"></span>{% endfor %}
-    </div>
+
+    {# Andamento: cada disciplina numa etapa; os cartões filtram a tabela #}
+    <section class="br-card andamento" aria-labelledby="titulo-andamento">
+      <div class="card-header">
+        <h3 id="titulo-andamento"><i class="fas fa-tasks" aria-hidden="true"></i> Andamento</h3>
+        <p class="nota"><strong>{{ enviados }}</strong> de {{ total }} plano{{ 's' if total != 1 }} enviado{{ 's' if total != 1 }} ({{ pct_enviados }}%) · <strong>{{ assinados }}</strong> assinado{{ 's' if assinados != 1 }} ({{ pct_assinados }}%)</p>
+      </div>
+      <div class="card-content">
+        <div class="barra" role="img" aria-label="{% for e in etapas if e.n %}{{ e.rotulo }}: {{ e.n }}{{ '; ' if not loop.last }}{% endfor %}">
+          {% for e in etapas if e.n %}<span style="flex:{{ e.n }};background:{{ e.cor }}" title="{{ e.rotulo }}: {{ e.n }}"></span>{% endfor %}
+        </div>
+        <nav class="etapas-coord" aria-label="Filtrar os planos pela etapa">
+          <a href="/coordenacao?curso={{ curso }}&periodo={{ periodo }}#planos" class="etapa-card{{ ' ativa' if not filtro }}"{% if not filtro %} aria-current="true"{% endif %}><span class="rot">Todos</span><span class="num">{{ total }}</span></a>
+          {% for e in etapas %}
+          <a href="/coordenacao?curso={{ curso }}&periodo={{ periodo }}&etapa={{ e.chave }}#planos" class="etapa-card{{ ' ativa' if filtro == e.chave }}{{ ' vazia' if not e.n }}" style="--cor:{{ e.cor }}"{% if filtro == e.chave %} aria-current="true"{% endif %}><span class="rot">{{ e.rotulo }}</span><span class="num">{{ e.n }}</span></a>
+          {% endfor %}
+        </nav>
+      </div>
+    </section>
+
+    <section class="br-card" id="planos">
+      <div class="card-header"><h3><i class="fas fa-file-alt" aria-hidden="true"></i> Planos · {{ titulo_periodo }}{% if filtro %} · {{ etapas|selectattr('chave', 'equalto', filtro)|map(attribute='rotulo')|first }}{% endif %} <span class="contagem">{{ planos|length }}</span></h3>
+        <p class="nota">Primeiro o que pede ação: ajustes solicitados, planos aguardando parecer e disciplinas sem docente.</p></div>
+      <div class="card-content tabela">
+        {% if planos %}
+        <table class="planos-coord">
+          <thead><tr><th>Disciplina</th><th>Docente(s)</th><th>Etapa</th><th>IA</th><th>Revisor</th><th>Atualizado</th><th><span class="sr-only">Ações</span></th></tr></thead>
+          <tbody>
+            {% for p in planos %}
+            <tr>
+              <td><span class="disciplina">{{ p.disciplina }}</span><small>{{ p.codigo or 'Sem código' }}{% if p.fase %} · {{ rotulo_fase(p.fase, 'semestral' if '.' in periodo else 'anual') }}{% endif %}</small></td>
+              <td>{{ p.docentes|join(', ') or '—' }}</td>
+              <td><span class="etapa-tag etapa-{{ p.etapa }}">{{ p.rotulo_etapa }}</span>
+                {% if p.revisao and p.etapa == 'ajustes' %}<small title="{{ p.revisao.comentario }}">{{ p.revisao.parecer }} por {{ p.revisao.revisor }}</small>{% endif %}
+                {% if p.assinatura %}<small>por {{ p.assinatura.signatario }}{% if p.assinatura.aviso %} <i class="fas fa-exclamation-triangle" aria-label="O nome do certificado não confere" title="{{ p.assinatura.aviso }}"></i>{% endif %}</small>{% endif %}</td>
+              <td>{% if p.status_ia %}{{ tag_status(p.status_ia) }}{% else %}<span class="nada">—</span>{% endif %}</td>
+              <td class="revisor">
+                {% if p.revisor %}<span class="nome-revisor">{{ p.revisor }}</span><small>{{ 'sorteio' if p.designacao.designado_por == 'sorteio' else 'escolhido pela coordenação' }}</small>
+                {% elif p.etapa in ('aguardando_revisao', 'ajustes') %}<span class="aguardando">Sem revisor</span>{% else %}<span class="nada">—</span>{% endif %}
+                {% if pode_designar and candidatos.get(p.arquivo) %}
+                <form class="trocar-revisor" method="post" action="/coordenacao/revisor">
+                  <input type="hidden" name="arquivo" value="{{ p.arquivo }}"><input type="hidden" name="periodo" value="{{ periodo }}">
+                  <label class="sr-only" for="revisor-{{ loop.index }}">Revisor de {{ p.disciplina }}</label>
+                  <select id="revisor-{{ loop.index }}" name="revisor">
+                    {% for e in candidatos[p.arquivo] %}<option value="{{ e }}"{% if p.designacao and p.designacao.revisor_email == e %} selected{% endif %}>{{ membros[e].nome if e in membros else e }}{% if e in membros %} ({{ membros[e].pendentes }} pendente{{ 's' if membros[e].pendentes != 1 }}){% endif %}</option>{% endfor %}
+                  </select>
+                  <button class="br-button secondary small" type="submit">{{ 'Trocar' if p.designacao else 'Designar' }}</button>
+                </form>
+                {% endif %}
+              </td>
+              <td>{% if p.atualizado %}<span class="data">{{ p.atualizado|data_br }}</span>{% else %}<span class="nada">—</span>{% endif %}</td>
+              <td class="acoes">
+                {% if p.url_revisar %}<a class="revisar" href="{{ p.url_revisar }}"><i class="fas fa-{{ 'edit' if p.revisao else 'user-check' }}" aria-hidden="true"></i> {{ 'Alterar parecer' if p.revisao else 'Revisar' }}</a>{% endif %}
+                {% if p.url_relatorio %}<a href="{{ p.url_relatorio }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Relatório</a>{% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="msg">Nenhum plano nesta etapa.</p>
+        {% endif %}
+      </div>
+    </section>
 
     <div class="colunas">
       <section class="br-card">
-        <div class="card-header"><h3><i class="fas fa-user-check" aria-hidden="true"></i> Revisão</h3></div>
-        <div class="card-content">
-          <p class="destaque"><strong>{{ revisados }}</strong> de {{ total }} plano(s) revisados ({{ pct_revisados }}%)</p>
-          <div class="progresso"><span style="width:{{ pct_revisados }}%"></span></div>
-          <ul class="lista-simples">
-            <li>{{ aguardando }} aguardando revisão</li>
-            <li>{{ discordam }} revisão(ões) com parecer diferente da IA</li>
-          </ul>
+        <div class="card-header"><h3><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Por docente</h3></div>
+        <div class="card-content tabela">
+          <table>
+            <thead><tr><th>Docente</th><th>Disciplinas</th><th>Sem envio</th><th>Com ajustes</th><th>Aprovados</th></tr></thead>
+            <tbody>
+              {% for d in por_docente %}
+              <tr><td>{{ d.nome }}</td><td>{{ d.total }}</td>
+                <td{% if d.sem_envio %} class="alerta"{% endif %}>{{ d.sem_envio or '–' }}</td>
+                <td{% if d.ajustes %} class="alerta"{% endif %}>{{ d.ajustes or '–' }}</td>
+                <td>{{ d.concluidos or '–' }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
         </div>
       </section>
       <section class="br-card">
@@ -121,67 +189,38 @@
           </ul>
           <p class="nota">Campos não aprovados pela avaliação automática, em número de planos.</p>
           {% else %}
-          <p class="msg">Todos os campos foram aprovados em todos os planos.</p>
+          <p class="msg">{{ 'Todos os campos foram aprovados nos planos avaliados.' if enviados else 'Nenhum plano avaliado ainda.' }}</p>
           {% endif %}
         </div>
       </section>
     </div>
+    {% endif %}
 
-    <section class="br-card">
-      <div class="card-header"><h3><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Por docente</h3></div>
-      <div class="card-content tabela">
-        <table>
-          <thead><tr><th>Docente</th><th>Planos</th>{% for s in situacoes %}<th>{{ s.rotulo }}</th>{% endfor %}<th>Aguardando revisão</th></tr></thead>
-          <tbody>
-            {% for d in docentes %}
-            <tr><td>{{ d.nome }}</td><td>{{ d.total }}</td>
-              {% for s in situacoes %}<td{% if d.contagem[s.status] and s.status != 'OK' %} class="alerta"{% endif %}>{{ d.contagem[s.status] or '–' }}</td>{% endfor %}
-              <td>{{ d.aguardando or '–' }}</td></tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="br-card" id="planos">
-      <div class="card-header"><h3><i class="fas fa-file-alt" aria-hidden="true"></i> Planos · {{ titulo_periodo }}</h3>
-        <p class="nota">Primeiro os não aprovados, depois os que aguardam revisão.</p></div>
-      <div class="card-content tabela">
-        <table>
-          <thead><tr><th>Disciplina</th><th>Docente(s)</th><th>Situação</th><th>Revisor designado</th><th>Revisão</th><th><span class="sr-only">Ações</span></th></tr></thead>
-          <tbody>
-            {% for p in planos %}
-            <tr>
-              <td><span class="disciplina">{{ p.disciplina }}</span><small>{{ p.codigo }}{% if periodo == 'todos' %} · {{ p.ident.periodo }}{% endif %}</small></td>
-              <td>{{ p.docentes|join(', ') }}</td>
-              <td>{{ tag_status(p.status) }}</td>
-              {% set d = designacoes.get(p.arquivo) %}
-              <td class="revisor">
-                {% if d %}<span class="nome-revisor">{{ membros[d.revisor_email].nome if d.revisor_email in membros else d.revisor_email }}</span>
-                  <small>{{ 'sorteio' if d.designado_por == 'sorteio' else 'escolhido pela coordenação' }}{% if d.avisado_em %} · avisado em {{ d.avisado_em|data_br }}{% endif %}</small>
-                {% elif not p.revisao %}<span class="aguardando">Sem revisor</span>{% endif %}
-                {% if pode_designar and candidatos.get(p.arquivo) and not p.revisao %}
-                <form class="trocar-revisor" method="post" action="/coordenacao/revisor">
-                  <input type="hidden" name="arquivo" value="{{ p.arquivo }}"><input type="hidden" name="periodo" value="{{ periodo }}">
-                  <label class="sr-only" for="revisor-{{ loop.index }}">Revisor de {{ p.disciplina }}</label>
-                  <select id="revisor-{{ loop.index }}" name="revisor">
-                    {% for e in candidatos[p.arquivo] %}<option value="{{ e }}"{% if d and d.revisor_email == e %} selected{% endif %}>{{ membros[e].nome if e in membros else e }}{% if e in membros %} ({{ membros[e].pendentes }} pendente{{ 's' if membros[e].pendentes != 1 }}){% endif %}</option>{% endfor %}
-                  </select>
-                  <button class="br-button secondary small" type="submit">{{ 'Trocar' if d else 'Designar' }}</button>
-                </form>
-                {% endif %}
-              </td>
-              <td>{% if p.revisao %}{{ p.revisao.revisor }} ({{ p.revisao.papel }}){% else %}<span class="aguardando">Aguardando</span>{% endif %}{% if p.assinatura %} <span class="assinado" title="Assinado via gov.br por {{ p.assinatura.signatario }}{% if p.assinatura.aviso %}. Atenção: {{ p.assinatura.aviso }}{% endif %}"><i class="fas fa-file-signature" aria-hidden="true"></i> Assinado{% if p.assinatura.aviso %} <i class="fas fa-exclamation-triangle" aria-label="O nome do certificado não confere"></i>{% endif %}</span>{% endif %}</td>
-              <td class="acoes">
-                {% if p.url_revisar %}<a class="revisar" href="{{ p.url_revisar }}"><i class="fas fa-{{ 'edit' if p.revisao else 'user-check' }}" aria-hidden="true"></i> {{ 'Alterar parecer' if p.revisao else 'Revisar' }}</a>{% endif %}
-                <a href="{{ p.url_relatorio }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Relatório</a>
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-    </section>
+    {% if pode_designar and lembrete and lembrete.destinatarios %}
+    {#- Lembrete aos docentes sem plano enviado: mensagem padrão (curso, período e data limite), que a coordenação ajusta -#}
+    <dialog id="lembrete" class="br-modal lembrete" aria-labelledby="titulo-lembrete">
+      <form method="post" action="/coordenacao/lembrete">
+        <div class="br-modal-header"><h3 id="titulo-lembrete"><i class="fas fa-paper-plane" aria-hidden="true"></i> Lembrar quem não enviou o plano</h3></div>
+        <div class="br-modal-body">
+          <input type="hidden" name="curso" value="{{ curso }}"><input type="hidden" name="periodo" value="{{ periodo }}">
+          <p class="nota">Cada docente recebe um e-mail automático com as disciplinas dele que ainda estão sem plano em {{ titulo_periodo }}.</p>
+          <details class="destinatarios"><summary>{{ lembrete.destinatarios|length }} docente{{ 's' if lembrete.destinatarios|length != 1 }} com plano a enviar</summary>
+            <ul>{% for d in lembrete.destinatarios %}<li><strong>{{ d.nome }}</strong>: {{ d.disciplinas|join(', ') }}</li>{% endfor %}</ul>
+          </details>
+          <div class="br-input"><label for="lembrete-prazo">Data limite para o envio</label>
+            <input id="lembrete-prazo" name="prazo" type="date" value="{{ lembrete.prazo }}"></div>
+          <div class="br-input"><label for="lembrete-assunto">Assunto</label>
+            <input id="lembrete-assunto" name="assunto" type="text" required maxlength="200" value="{{ lembrete.assunto }}"></div>
+          <div class="br-textarea"><label for="lembrete-mensagem">Mensagem</label>
+            <textarea id="lembrete-mensagem" name="mensagem" rows="11" required maxlength="5000">{{ lembrete.mensagem }}</textarea></div>
+          <p class="nota">Trocados para cada docente: {{ lembrete.campos }}. O e-mail sai marcado como mensagem automática.</p>
+        </div>
+        <div class="br-modal-footer">
+          <button class="br-button secondary" type="button" onclick="this.closest('dialog').close()">Cancelar</button>
+          <button class="br-button primary" type="submit"><i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar lembrete</button>
+        </div>
+      </form>
+    </dialog>
     {% endif %}
     {% endif %}
   </div>

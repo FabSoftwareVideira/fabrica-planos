@@ -1,121 +1,86 @@
 from urllib.parse import quote
 
 from ..armazenamento.csvsaida import CAMPOS_COLUNA
-from ..avaliacao import identificacao
 
-# Visão da coordenação (templates/coordenacao.html): a situação dos planos de um curso na validação atual,
-# por período. Cada coordenador vê os cursos que coordena; a administração vê todos. Com revisão vigente,
-# o status do revisor vale sobre o da IA, como no dashboard.
+# Visão da coordenação (templates/coordenacao.html): a situação dos planos de um curso num período, a partir das
+# disciplinas do planejamento (assim um período aparece mesmo antes do primeiro envio). Cada disciplina está numa
+# etapa, do vínculo do docente até a assinatura. Planos antigos, enviados sem disciplina, entram pela validação.
 
-SITUACOES = [('OK', 'Aprovados', '#168821'), ('PENDENTE', 'Pendentes', '#a15c00'),
-             ('REPROVADO', 'Reprovados', '#c51d1d'), ('ERRO', 'Com erro', '#6b7280')]
-TODOS = 'todos'
+# Etapas, na ordem do fluxo: (chave, rótulo, cor)
+ETAPAS = [
+    ('sem_docente', 'Sem docente', '#6b7280'),
+    ('aguardando_envio', 'Aguardando envio', '#a15c00'),
+    ('na_ia', 'Em avaliação automática', '#155bcb'),
+    ('aguardando_revisao', 'Aguardando parecer', '#7a4cc2'),
+    ('ajustes', 'Ajustes solicitados', '#c51d1d'),
+    ('aprovado', 'Aprovado · falta assinar', '#0c7a6b'),
+    ('assinado', 'Assinado', '#168821'),
+]
+ROTULOS = {chave: rotulo for chave, rotulo, _ in ETAPAS}
+# Primeiro o que pede ação da coordenação ou do núcleo docente; o que já terminou, no fim
+ORDEM = {'ajustes': 0, 'aguardando_revisao': 1, 'sem_docente': 2, 'aguardando_envio': 3, 'na_ia': 4,
+         'aprovado': 5, 'assinado': 6}
 
 
 def _pct(n, total):
     return round(n / total * 100) if total else 0
 
 
-def _contagem(planos):
-    total = len(planos)
-    return [{'status': status, 'rotulo': rotulo, 'cor': cor, 'n': n, 'pct': _pct(n, total)}
-            for status, rotulo, cor in SITUACOES
-            for n in [sum(1 for p in planos if p['status'] == status)]]
+def etapa(tem_docente, tem_pdf, na_ia, linha, revisao, assinatura):
+    """Em que ponto do fluxo o plano está."""
+    if not tem_docente:
+        return 'sem_docente'
+    if not tem_pdf:
+        return 'aguardando_envio'
+    if assinatura:
+        return 'assinado'
+    if revisao:
+        return 'aprovado' if revisao['status'] == 'OK' else 'ajustes'
+    if na_ia or linha is None:
+        return 'na_ia'
+    return 'aguardando_revisao'
 
 
-def _periodos(planos):
-    """[(período, título)] dos planos, o mais recente primeiro."""
-    vistos = {p['ident']['periodo']: p['ident'] for p in planos if p['ident'].get('periodo')}
-    return [(per, identificacao.titulo_periodo(ident))
-            for per, ident in sorted(vistos.items(), key=lambda par: identificacao.grupo_periodo(par[1])[2])]
-
-
-def _plano(linha, ident, docentes, revisao, revisavel, assinatura=None):
-    arquivo = linha.get('Arquivo', '')
-    relatorio = '/relatorio?arquivo=' + quote(arquivo)
+def linha_plano(*, arquivo, disciplina, codigo, fase, docentes, etapa_, linha, revisao, assinatura, designacao,
+                revisor_nome, revisavel, atualizado):
+    relatorio = '/relatorio?arquivo=' + quote(arquivo) if arquivo and linha is not None else ''
     return {
-        'arquivo': arquivo,
-        'disciplina': ident['disciplina'] + (' · Turma ' + ident['turma'] if ident['turma'] else ''),
-        'codigo': ident['codigo'],
-        'ident': ident,
-        'docentes': list(docentes) or ['Sem docente identificado'],
-        'status': (revisao or {}).get('status') or linha.get('Status Geral', ''),
-        'status_ia': linha.get('Status Geral', ''),
-        'revisao': revisao,
-        # Campos que a IA (e as regras) não aprovaram: o que mais falta nos planos do curso.
-        'problemas': [rotulo for rotulo, _ in CAMPOS_COLUNA if linha.get(rotulo) != 'OK'],
-        'url_relatorio': relatorio,
-        'url_revisar': relatorio + '#revisao' if revisavel else '',
-        'assinatura': assinatura,
+        'arquivo': arquivo, 'disciplina': disciplina, 'codigo': codigo, 'fase': fase, 'docentes': docentes,
+        'etapa': etapa_, 'rotulo_etapa': ROTULOS[etapa_],
+        'status_ia': (linha or {}).get('Status Geral', ''), 'revisao': revisao, 'assinatura': assinatura,
+        'designacao': designacao, 'revisor': revisor_nome,
+        # Campos que a IA (e as regras) não aprovaram: o que mais falta nos planos do curso
+        'problemas': [rotulo for rotulo, _ in CAMPOS_COLUNA if linha and linha.get(rotulo) != 'OK'],
+        'url_relatorio': relatorio, 'url_revisar': relatorio + '#revisao' if relatorio and revisavel else '',
+        'atualizado': atualizado,
     }
 
 
-def _docentes(planos):
-    """Linhas da tabela por docente: planos, situação de cada um e quantos aguardam revisão."""
+def resumo(planos, filtro=''):
+    """Contagens por etapa, andamento, o que mais falta e a tabela por docente."""
+    total = len(planos)
+    etapas = [{'chave': c, 'rotulo': r, 'cor': cor, 'n': n, 'pct': _pct(n, total)}
+              for c, r, cor in ETAPAS for n in [sum(1 for p in planos if p['etapa'] == c)]]
+    com_ia = [p for p in planos if p['status_ia']]
+    campos = sorted(((rotulo, n, _pct(n, len(com_ia))) for rotulo, _ in CAMPOS_COLUNA
+                     for n in [sum(1 for p in com_ia if rotulo in p['problemas'])] if n), key=lambda c: -c[1])
     por_docente = {}
     for p in planos:
-        for nome in p['docentes']:
+        for nome in p['docentes'] or ['Sem docente']:
             por_docente.setdefault(nome, []).append(p)
-    linhas = []
-    for nome, dele in por_docente.items():
-        contagem = {c['status']: c['n'] for c in _contagem(dele)}
-        linhas.append({'nome': nome, 'total': len(dele), 'contagem': contagem,
-                       'aguardando': sum(1 for p in dele if not p['revisao']),
-                       'pendencias': len(dele) - contagem['OK']})
-    # Quem tem mais planos a ajustar primeiro.
-    return sorted(linhas, key=lambda l: (-l['pendencias'], l['nome']))
-
-
-def contexto(execucao, linhas, idents, docentes, revisoes, cursos, curso, periodo, revisaveis=(),
-             assinaturas=None, zip_assinados=None):
-    """`cursos`: {sigla: nome} que o usuário pode ver; `curso` e `periodo`: os pedidos (vazios: o primeiro
-    curso e o período mais recente dele). `assinaturas`: {arquivo: resumo}. `zip_assinados(curso, periodo)`:
-    (endereço do zip dos planos assinados, quantos), para o botão de exportar."""
-    assinaturas = assinaturas or {}
-    ctx = {'execucao': execucao, 'cursos': list(cursos.items()), 'curso': '', 'nome_curso': '',
-           'periodos': [], 'periodo': '', 'planos': [], 'meta': execucao.meta() if execucao else {}}
-    if not cursos:
-        return ctx
-    curso = curso if curso in cursos else next(iter(cursos))
-    ctx.update({'curso': curso, 'nome_curso': cursos[curso]})
-
-    do_curso = [_plano(l, idents[l.get('Arquivo')], docentes.get(l.get('Arquivo'), ()),
-                       revisoes.get(l.get('Arquivo')), l.get('Arquivo') in revisaveis,
-                       assinaturas.get(l.get('Arquivo')))
-                for l in linhas if (idents.get(l.get('Arquivo')) or {}).get('sigla_curso') == curso]
-    periodos = _periodos(do_curso)
-    validos = [p for p, _ in periodos]
-    periodo = periodo if periodo in validos or periodo == TODOS else (validos[0] if validos else TODOS)
-    planos = do_curso if periodo == TODOS else [p for p in do_curso if p['ident'].get('periodo') == periodo]
-    # Primeiro o que precisa de atenção: não aprovados e, depois, os que ninguém revisou ainda.
-    planos.sort(key=lambda p: (p['status'] == 'OK', bool(p['revisao']), p['ident']['disciplina'], p['ident']['turma']))
-
-    total = len(planos)
-    revisados = sum(1 for p in planos if p['revisao'])
-    discordam = sum(1 for p in planos if p['revisao'] and not p['revisao']['concorda'])
-    campos = [(rotulo, n, _pct(n, total)) for rotulo, _ in CAMPOS_COLUNA
-              for n in [sum(1 for p in planos if rotulo in p['problemas'])] if n]
-    campos.sort(key=lambda c: -c[1])
-    titulo_periodo = dict(periodos).get(periodo, 'Todos os períodos')
-    # Exportação do período escolhido: o zip dos planos assinados
-    zip_, n_assinados = zip_assinados(curso, '' if periodo == TODOS else periodo) if zip_assinados else ('', 0)
-    ctx.update({
-        'periodos': periodos + ([(TODOS, 'Todos os períodos')] if len(periodos) > 1 else []),
-        'periodo': periodo,
-        'titulo_periodo': titulo_periodo,
-        'planos': planos,
-        'total': total,
-        'situacoes': _contagem(planos),
-        'revisados': revisados,
-        'aguardando': total - revisados,
-        'pct_revisados': _pct(revisados, total),
-        'discordam': discordam,
-        'campos': campos,
-        'docentes': _docentes(planos),
-        'url_zip': zip_,
-        'n_assinados': n_assinados,
-    })
-    return ctx
+    docentes = sorted(({'nome': nome, 'total': len(dele),
+                        'sem_envio': sum(1 for p in dele if p['etapa'] == 'aguardando_envio'),
+                        'ajustes': sum(1 for p in dele if p['etapa'] == 'ajustes'),
+                        'concluidos': sum(1 for p in dele if p['etapa'] in ('aprovado', 'assinado'))}
+                       for nome, dele in por_docente.items()),
+                      key=lambda d: (-(d['sem_envio'] + d['ajustes']), d['nome']))
+    visiveis = [p for p in planos if not filtro or p['etapa'] == filtro]
+    visiveis.sort(key=lambda p: (ORDEM[p['etapa']], p['fase'] or 99, p['disciplina']))
+    assinados = sum(1 for p in planos if p['etapa'] == 'assinado')
+    enviados = sum(1 for p in planos if p['etapa'] not in ('sem_docente', 'aguardando_envio'))
+    return {'total': total, 'etapas': etapas, 'campos': campos, 'por_docente': docentes, 'planos': visiveis,
+            'filtro': filtro, 'assinados': assinados, 'pct_assinados': _pct(assinados, total),
+            'enviados': enviados, 'pct_enviados': _pct(enviados, total)}
 
 
 def primeiros_passos(curso, tipo, colegiado, n_membros, planejamentos):

@@ -16,6 +16,7 @@ from .banco import Banco
 from . import limites, versao
 from .config import Config, carregar
 from .servicos.assinatura import Assinaturas
+from .servicos.avisos import Avisos
 from .servicos.backup import Backup
 from .servicos.colegiado import Colegiado
 from .servicos.correio import Correio
@@ -39,6 +40,7 @@ class Servicos:
     disciplinas: Disciplinas
     transparencia: Transparencia = None
     colegiado: Colegiado = None
+    avisos: Avisos = None
 
 
 def criar_app(cfg=None, executar=None):
@@ -65,7 +67,9 @@ def criar_app(cfg=None, executar=None):
     # Colegiado (NDE/NDB): sorteio do revisor quando a IA avalia um plano e os e-mails do fluxo de revisão
     designacoes = Designacoes(banco)
     pareceres = Pareceres(banco)  # histórico de todos os pareceres, por plano e versão
-    colegiado = Colegiado(cfg, usuarios, disciplinas, revisao, designacoes, Correio(cfg), pareceres=pareceres)
+    correio = Correio(cfg)
+    colegiado = Colegiado(cfg, usuarios, disciplinas, revisao, designacoes, correio, pareceres=pareceres)
+    avisos = Avisos(cfg, disciplinas, usuarios, correio)  # e-mails aos docentes: publicação e lembrete
     validador.ao_avaliar = colegiado.plano_avaliado
     revisao.revisor_designado = colegiado.revisor_designado
     # Depois de restaurar um backup, as tabelas voltam como estavam nele: reaplica esquemas e migrações
@@ -73,7 +77,7 @@ def criar_app(cfg=None, executar=None):
                            revisoes.preparar_esquema, versoes.preparar_esquema, designacoes.preparar_esquema,
                            pareceres.preparar_esquema]
     app.extensions['servicos'] = Servicos(cfg, validador, planos, usuarios, revisao, assinaturas, backup, disciplinas,
-                                          transparencia, colegiado)
+                                          transparencia, colegiado, avisos)
     limites.iniciar(app, cfg.limites)  # limite de requisições (Flask-Limiter, app/limites.py)
     paginas.registrar(app)
     rotas.registrar(app)

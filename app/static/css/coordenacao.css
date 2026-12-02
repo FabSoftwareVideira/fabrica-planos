@@ -78,3 +78,48 @@ h3{font-size:var(--font-size-scale-up-01);margin:0;display:flex;align-items:cent
 .incluir-membro .br-input label{display:block;margin-bottom:var(--spacing-scale-half)}
 .incluir-membro .br-input input{width:100%}
 .incluir-membro select{height:40px}
+
+/* Ações do topo (lembrete e zip) */
+.acoes-topo{display:flex;flex-wrap:wrap;gap:var(--spacing-scale-base)}
+
+/* Andamento: barra por etapa e cartões que filtram a tabela */
+.andamento .barra{margin:0 0 var(--spacing-scale-2x)}
+.etapas-coord{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--spacing-scale-base)}
+.etapa-card{display:flex;flex-direction:column;gap:2px;padding:var(--spacing-scale-base) var(--spacing-scale-2x);border:1px solid var(--gray-10);
+  border-left:4px solid var(--cor,var(--gray-40));border-radius:var(--surface-rounder-sm);color:var(--gray-80);text-decoration:none;background:var(--background)}
+.etapa-card:hover{background:var(--gray-2);text-decoration:none}
+.etapa-card.ativa{outline:2px solid var(--interactive);outline-offset:-1px;background:var(--gray-2)}
+.etapa-card.vazia{opacity:.55}
+.etapa-card .rot{font-size:var(--font-size-scale-down-01);color:var(--gray-60)}
+.etapa-card .num{font-size:var(--font-size-scale-up-03);font-weight:var(--font-weight-bold);color:var(--cor,var(--gray-80))}
+
+/* Tabela de planos por etapa */
+.planos-coord td small{display:block;color:var(--gray-60);font-size:var(--font-size-scale-down-01)}
+.planos-coord .data{white-space:nowrap;font-size:var(--font-size-scale-down-01);color:var(--gray-60)}
+.planos-coord .nada{color:var(--gray-40)}
+.etapa-tag{display:inline-block;padding:2px 10px;border-radius:var(--surface-rounder-pill);font-size:var(--font-size-scale-down-01);
+  font-weight:var(--font-weight-semi-bold);white-space:nowrap;background:var(--gray-5);color:var(--gray-80)}
+.etapa-sem_docente{background:var(--gray-5);color:var(--gray-70)}
+.etapa-aguardando_envio{background:var(--fundo-aviso);color:var(--texto-aviso)}
+.etapa-na_ia{background:var(--fundo-info);color:var(--texto-info)}
+.etapa-aguardando_revisao{background:var(--fundo-info-claro);color:var(--texto-info)}
+.etapa-ajustes{background:var(--danger-alternative,#fde8e8);color:var(--danger)}
+.etapa-aprovado,.etapa-assinado{background:var(--fundo-sucesso);color:var(--texto-sucesso)}
+
+/* Lembrete (janela) */
+.lembrete{width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:0;border-radius:var(--surface-rounder-md,8px);
+  box-shadow:0 8px 32px rgba(0,0,0,.3);background:var(--background);color:var(--gray-80)}
+.lembrete::backdrop{background:rgba(0,0,0,.5)}
+.lembrete .br-modal-header,.lembrete .br-modal-body,.lembrete .br-modal-footer{padding:var(--spacing-scale-2x) var(--spacing-scale-3x)}
+.lembrete .br-modal-header{border-bottom:1px solid var(--gray-10)}
+.lembrete .br-modal-footer{display:flex;justify-content:flex-end;gap:var(--spacing-scale-base);border-top:1px solid var(--gray-10)}
+.lembrete .br-input,.lembrete .br-textarea{margin-top:var(--spacing-scale-2x)}
+.lembrete label{display:block;font-weight:var(--font-weight-semi-bold);margin-bottom:var(--spacing-scale-half)}
+.lembrete input,.lembrete textarea{width:100%;font:inherit;padding:var(--spacing-scale-base);border:1px solid var(--gray-40);
+  border-radius:var(--surface-rounder-sm);background:var(--background);color:var(--gray-80)}
+.lembrete textarea{font-size:var(--font-size-scale-down-01);line-height:1.5}
+.lembrete .destinatarios{margin-top:var(--spacing-scale-base);font-size:var(--font-size-scale-down-01)}
+.lembrete .destinatarios summary{cursor:pointer;color:var(--interactive)}
+.lembrete .destinatarios ul{margin:var(--spacing-scale-base) 0 0;padding-left:var(--spacing-scale-3x);max-height:160px;overflow:auto}
+@media (max-width:767px){.planos-coord thead{display:none}.planos-coord tr{display:block;padding:var(--spacing-scale-base) 0;border-bottom:1px solid var(--gray-10)}
+  .planos-coord td{display:block;border:0;padding:2px 0}}

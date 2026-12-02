@@ -109,7 +109,7 @@ def test_zip_da_coordenacao_so_com_assinados_dos_cursos_que_coordena(fabrica, tm
 
     _assinar_pelo_govbr(c, dono)
     html = c.get('/coordenacao?curso=CC&periodo=2026.2', headers=coord).get_data(as_text=True)
-    assert 'href="/coordenacao/assinados.zip?curso=CC&amp;periodo=2026.2"' in html and '1 plano assinado' in html
+    assert 'href="/coordenacao/assinados.zip?curso=CC&amp;periodo=2026.2"' in html and '1 assinado (zip)' in html
     assert '/csv' not in html and 'CSV' not in html
     r = c.get(url, headers=coord)
     assert r.status_code == 200 and r.mimetype == 'application/zip'

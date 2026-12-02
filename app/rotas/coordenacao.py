@@ -9,6 +9,8 @@ from flask import Blueprint, redirect, render_template, request, send_file
 
 from ..armazenamento.usuarios import PAPEIS_CURSO
 from ..paginas import coordenacao
+from ..paginas import meus_planos
+from ..servicos.avisos import CAMPOS_LEMBRETE, Invalido as AvisoInvalido
 from ..servicos.colegiado import Invalido
 from .comum import cursos_coordenados, eh_admin, email, mesma_origem, servicos, texto
 from .painel import dados_da_validacao, revisaveis
@@ -25,34 +27,128 @@ def pagina():
     meus = cursos_coordenados()
     if not admin and not meus:
         return redirect('/meus-planos')
-    execucao, linhas, idents, docentes, revisoes = dados_da_validacao()
-    conhecidos = servicos().planos.cursos()
-    if admin:
-        siglas = sorted({i['sigla_curso'] for i in idents.values() if i} | set(meus))
-    else:
-        siglas = meus
+    s = servicos()
+    execucao, linhas, idents, docentes_pdf, revisoes = dados_da_validacao()
+    conhecidos = s.planos.cursos()
+    # Cursos: os que a pessoa coordena; a administração vê todos os que têm disciplinas ou planos
+    siglas = (sorted({i['sigla_curso'] for i in idents.values() if i} | set(meus)
+                     | {p['curso'] for p in s.disciplinas.ofertas.planejamentos()}) if admin else meus)
     cursos = {sigla: conhecidos.get(sigla, sigla) for sigla in siglas}
-    assinaturas = {nome: r['assinatura'] for nome, r in revisoes.items() if r.get('assinatura')}
-    ctx = coordenacao.contexto(execucao, linhas, idents, docentes, revisoes, cursos,
-                               request.args.get('curso', ''), request.args.get('periodo', ''),
-                               revisaveis(idents), assinaturas=assinaturas, zip_assinados=_zip_assinados)
-    # Revisor designado de cada plano; quem coordena o curso pode trocá-lo
-    colegiado, curso = servicos().colegiado, ctx.get('curso', '')
-    ctx['designacoes'] = colegiado.designacoes.todas(curso) if curso else {}
-    ctx['membros'] = {m['email']: m for m in colegiado.membros(curso)} if curso else {}
-    ctx['pode_designar'] = bool(curso) and _pode_gerenciar(curso)
-    ctx['candidatos'] = ({p['arquivo']: colegiado.candidatos(p['arquivo'], curso) for p in ctx.get('planos', [])}
-                         if ctx['pode_designar'] else {})
-    ctx['aviso'] = AVISOS.get(request.args.get('aviso', ''))
-    # Primeiros passos da coordenação (colegiado, disciplinas, docentes), para quem gerencia o curso
-    if ctx['pode_designar']:
-        s = servicos()
-        colegiado_rotulo = ' / '.join(PAPEIS_CURSO[p] for p in colegiado.papeis(curso))
-        ctx['colegiado_rotulo'] = colegiado_rotulo
-        ctx['n_membros'] = len(ctx['membros'])
-        ctx['passos'] = coordenacao.primeiros_passos(curso, s.disciplinas.tipo(curso), colegiado_rotulo,
-                                                     ctx['n_membros'], s.disciplinas.planejamentos(curso))
+    ctx = {'cursos': list(cursos.items()), 'curso': '', 'nome_curso': '', 'periodos': [], 'periodo': '',
+           'planos': [], 'total': 0, 'meta': execucao.meta() if execucao else {},
+           'aviso': _aviso(request.args.get('aviso', ''), request.args.get('n', ''))}
+    if not cursos:
+        return render_template('coordenacao.html', **ctx)
+    curso = request.args.get('curso', '')
+    curso = curso if curso in cursos else next(iter(cursos))
+    ctx.update(curso=curso, nome_curso=cursos[curso])
+
+    # Períodos: os planejados (mesmo sem nenhum plano ainda) e os dos planos antigos, sem disciplina
+    planejamentos = {p['periodo']: p for p in s.disciplinas.planejamentos(curso)}
+    periodos = set(planejamentos) | {i['periodo'] for i in idents.values() if i and i['sigla_curso'] == curso
+                                     and i.get('periodo')}
+    ordenados = sorted(periodos, key=lambda p: (p.split('.')[0], p.split('.')[1] if '.' in p else '0'), reverse=True)
+    destaques = meus_planos.periodos_em_destaque()
+    periodo = request.args.get('periodo', '')
+    if periodo not in periodos:
+        periodo = next((p for p in ordenados if destaques.get(p) == 'Atual'), ordenados[0] if ordenados else '')
+    ctx['periodos'] = [(p, s.avisos._titulo(curso, p)[1]
+                        + (' (atual)' if destaques.get(p) == 'Atual' else '')
+                        + (' · rascunho' if planejamentos.get(p, {}).get('situacao') == 'rascunho' else ''))
+                       for p in ordenados]
+    ctx.update(periodo=periodo, planejamento=planejamentos.get(periodo),
+               titulo_periodo=s.avisos._titulo(curso, periodo)[1] if periodo else '')
+
+    # Uma linha por disciplina do período (e pelos planos antigos, sem disciplina, do mesmo período)
+    pode = _pode_gerenciar(curso)
+    linhas_por = {l.get('Arquivo'): l for l in linhas}
+    revisaveis_ = revisaveis(idents)
+    designacoes = s.colegiado.designacoes.todas(curso)
+    membros = {m['email']: m for m in s.colegiado.membros(curso)}
+    status = s.validador.status()
+    na_ia = set(status.get('fila') or []) | ({status['unico']} if status.get('rodando') and status.get('unico') else set())
+    ofertas = s.disciplinas.ofertas.listar(curso=curso, periodo=periodo) if periodo else []
+    nomes = {n['email']: n['nome'] for n in s.disciplinas.nomes({e for o in ofertas for e in o['docentes']})}
+    planos = []
+
+    def revisor(d):
+        if not d:
+            return ''
+        return membros[d['revisor_email']]['nome'] if d['revisor_email'] in membros else d['revisor_email']
+
+    for o in ofertas:
+        arquivo = o['arquivo']
+        tem_pdf = bool(arquivo) and s.planos.existe(arquivo)
+        rev = revisoes.get(arquivo) if tem_pdf else None
+        assinatura = (rev or {}).get('assinatura')
+        linha = linhas_por.get(arquivo) if tem_pdf else None
+        d = designacoes.get(arquivo) if tem_pdf else None
+        datas = [x for x in (o.get('enviado_em') if tem_pdf else None, (rev or {}).get('revisado_em'),
+                             (assinatura or {}).get('assinado_em')) if x]
+        planos.append(coordenacao.linha_plano(
+            arquivo=arquivo, disciplina=f"{o['nome']} · Turma {o['turma']}", codigo=o['codigo'], fase=o['fase'],
+            docentes=[nomes.get(e, e) for e in o['docentes']],
+            etapa_=coordenacao.etapa(bool(o['docentes']), tem_pdf, arquivo in na_ia, linha, rev, assinatura),
+            linha=linha, revisao=rev, assinatura=assinatura, designacao=d, revisor_nome=revisor(d),
+            revisavel=arquivo in revisaveis_, atualizado=max(datas) if datas else ''))
+    com_oferta = {o['arquivo'] for o in ofertas}
+    for nome, ident in idents.items():  # planos antigos, enviados sem disciplina
+        if ident and ident['sigla_curso'] == curso and ident.get('periodo') == periodo and nome not in com_oferta \
+                and not s.disciplinas.do_arquivo(nome):
+            rev, linha = revisoes.get(nome), linhas_por.get(nome)
+            d = designacoes.get(nome)
+            planos.append(coordenacao.linha_plano(
+                arquivo=nome, disciplina=ident['disciplina'] + (' · Turma ' + ident['turma'] if ident['turma'] else ''),
+                codigo=ident['codigo'], fase=None, docentes=list(docentes_pdf.get(nome) or []),
+                etapa_=coordenacao.etapa(True, True, nome in na_ia, linha, rev, (rev or {}).get('assinatura')),
+                linha=linha, revisao=rev, assinatura=(rev or {}).get('assinatura'), designacao=d,
+                revisor_nome=revisor(d), revisavel=nome in revisaveis_, atualizado=(rev or {}).get('revisado_em') or ''))
+    filtro = request.args.get('etapa', '')
+    ctx.update(coordenacao.resumo(planos, filtro if filtro in coordenacao.ROTULOS else ''))
+    ctx['url_zip'], ctx['n_assinados'] = _zip_assinados(curso, periodo)
+
+    # Quem coordena: troca de revisor, lembrete aos docentes e primeiros passos
+    ctx.update(pode_designar=pode, membros=membros, designacoes=designacoes)
+    ctx['candidatos'] = ({p['arquivo']: s.colegiado.candidatos(p['arquivo'], curso)
+                          for p in ctx['planos'] if p['arquivo'] and p['etapa'] in ('na_ia', 'aguardando_revisao', 'ajustes')}
+                         if pode else {})
+    if pode:
+        colegiado_rotulo = ' / '.join(PAPEIS_CURSO[p] for p in s.colegiado.papeis(curso))
+        ctx.update(colegiado_rotulo=colegiado_rotulo, n_membros=len(membros),
+                   passos=coordenacao.primeiros_passos(curso, s.disciplinas.tipo(curso), colegiado_rotulo, len(membros),
+                                                       s.disciplinas.planejamentos(curso)))
+        sem_plano = s.avisos.sem_plano(curso, periodo) if periodo else {}
+        prazo = (ctx['planejamento'] or {}).get('prazo') or ''
+        assunto, mensagem = s.avisos.mensagem_padrao(curso, periodo, prazo) if periodo else ('', '')
+        ctx['lembrete'] = {'destinatarios': [{'nome': nomes.get(e, e), 'disciplinas': [o['nome'] for o in os_]}
+                                             for e, os_ in sorted(sem_plano.items(), key=lambda par: nomes.get(par[0], par[0]))],
+                           'prazo': prazo, 'assunto': assunto, 'mensagem': mensagem,
+                           'campos': ', '.join(CAMPOS_LEMBRETE)}
     return render_template('coordenacao.html', **ctx)
+
+
+def _aviso(chave, n):
+    if chave == 'lembrete':
+        return ('success', 'paper-plane', f'Lembrete enviado por e-mail a {n} docente(s).')
+    return AVISOS.get(chave)
+
+
+@bp.post('/coordenacao/lembrete')
+def lembrete():
+    """A coordenação lembra, por e-mail, os docentes que ainda não enviaram o plano do período."""
+    if not mesma_origem():
+        return texto('Origem inválida', 403)
+    curso, periodo = request.form.get('curso', ''), request.form.get('periodo', '')
+    if not _pode_gerenciar(curso):
+        return texto('Só a coordenação do curso (ou a administração) envia o lembrete.', 403)
+    voltar = {'curso': curso, 'periodo': periodo}
+    try:
+        n = servicos().avisos.lembrar(curso, periodo, request.form.get('assunto'), request.form.get('mensagem'),
+                                      request.form.get('prazo', ''), email() or 'coordenação')
+        voltar.update(aviso='lembrete', n=n)
+    except AvisoInvalido:
+        voltar['aviso'] = 'lembrete_invalido'
+    return redirect(f'/coordenacao?{urlencode(voltar)}', 303)
 
 
 AVISOS = {
@@ -60,9 +156,11 @@ AVISOS = {
     'revisor_invalido': ('danger', 'times-circle', 'Escolha um membro do colegiado que não seja docente da disciplina.'),
     'adicionado': ('success', 'check-circle', 'Membro incluído no colegiado.'),
     'ja_membro': ('info', 'info-circle', 'Esse e-mail já faz parte do colegiado.'),
-    'removido': ('success', 'check-circle', 'Membro retirado. Os planos que esperavam o parecer dele foram sorteados '
-                                            'para outro membro.'),
+    'removido': ('success', 'check-circle', 'Membro retirado. Os planos que ele ainda não tinha começado a avaliar foram '
+                                            'sorteados para outro membro; os que ele já começou continuam com ele até a '
+                                            'aprovação (você pode trocar o revisor em Situação dos planos).'),
     'invalido': ('danger', 'times-circle', 'E-mail inválido: use o e-mail institucional.'),
+    'lembrete_invalido': ('danger', 'times-circle', 'Lembrete não enviado: preencha o assunto, a mensagem e uma data limite válida.'),
 }
 
 

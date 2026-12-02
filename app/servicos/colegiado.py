@@ -10,6 +10,7 @@ fluxo de revisão por e-mail.
 - A coordenação vê o revisor de cada plano e pode trocá-lo; o novo revisor é avisado.
 Enquanto o plano tem revisor designado, só ele e a coordenação dão o parecer (servicos/revisao.py)."""
 import logging
+import os
 import random
 import re
 from collections import Counter
@@ -69,14 +70,20 @@ class Colegiado:
         return self.usuarios.adicionar_membro(email, curso, papel)
 
     def remover_membro(self, curso, email, papel, por=''):
-        """Tira o membro. Os planos que esperavam o parecer dele vão para outro membro, sorteado."""
+        """Tira o membro. Os planos que ele ainda não começou a avaliar vão para outro membro, sorteado; os que ele já
+        começou (deu algum parecer) continuam com ele até a aprovação, a não ser que a coordenação troque."""
         if not self.usuarios.remover_papel(email, curso, papel):
             return False
         if not self.eh_membro(curso, email):
             for arquivo, d in self.designacoes.todas(curso).items():
-                if d['revisor_email'] == email and self.pendente(arquivo):
+                if d['revisor_email'] == email and self.pendente(arquivo) and not self.iniciou(arquivo, email):
                     self._redesignar(arquivo, por)
         return True
+
+    def iniciou(self, arquivo, email):
+        """A pessoa já deu algum parecer sobre o plano (começou a avaliá-lo)."""
+        return bool(self.pareceres) and any(h['revisor_email'] == email
+                                            for h in self.pareceres.de_varios([arquivo])[arquivo])
 
     def colegiados_de(self, email):
         """[{'curso', 'nome_curso', 'papel'}] dos colegiados (NDE/NDB) de que a pessoa faz parte."""
@@ -108,10 +115,13 @@ class Colegiado:
                           'comentario': h['comentario'], 'revisor': h['revisor_nome'] or h['revisor_email'],
                           'papel': h['papel'], 'revisado_em': h['revisado_em'], 'meu': h['revisor_email'] == email}
                          for h in reversed(historicos.get(arquivo, []))]
+            pendente = d is not None and self.pendente(arquivo)
+            if not pendente and not vigente and not historico:
+                continue  # designado, mas o docente excluiu o PDF antes de qualquer parecer: nada a mostrar
             planos.append({
                 'arquivo': arquivo, 'disciplina': disciplina, 'curso': curso, 'periodo': ident['periodo'],
                 'titulo_periodo': titulo_periodo(ident), 'ordem': ordem_periodo(ident), 'designado': d is not None,
-                'designado_em': d['designado_em'] if d else '', 'pendente': d is not None and vigente is None,
+                'designado_em': d['designado_em'] if d else '', 'pendente': pendente,
                 'nova_versao': d is not None and vigente is None and ((d.get('avisos') or 0) > 1 or bool(historico)),
                 'revisao': resumo_revisao(vigente), 'historico': historico,
             })
@@ -129,8 +139,8 @@ class Colegiado:
         return d['revisor_email'] if d else None
 
     def pendente(self, arquivo):
-        """O PDF atual do plano ainda não tem parecer."""
-        return self.revisao.vigente(arquivo) is None
+        """O plano tem PDF na pasta (o docente não o excluiu) e ele ainda não tem parecer."""
+        return os.path.isfile(os.path.join(self.cfg.planos_dir, arquivo)) and self.revisao.vigente(arquivo) is None
 
     def candidatos(self, arquivo, curso):
         """E-mails do colegiado que podem revisar o plano (os docentes da disciplina ficam de fora)."""
@@ -160,7 +170,9 @@ class Colegiado:
         d = self.designacoes.obter(arquivo)
         if d and d['assinatura'] == versao and d['avisado_em']:
             return d
-        if d and d['revisor_email'] in self.candidatos(arquivo, curso):
+        # O revisor fica com o plano se ainda pode revisar ou se já começou a avaliá-lo: o mesmo avaliador vai até a
+        # aprovação (só a coordenação troca)
+        if d and (d['revisor_email'] in self.candidatos(arquivo, curso) or self.iniciou(arquivo, d['revisor_email'])):
             nova_versao = bool(d['avisado_em'])
         else:
             revisor = self.sortear(arquivo, curso)

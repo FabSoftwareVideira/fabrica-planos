@@ -881,7 +881,7 @@ def test_visao_da_coordenacao_por_curso(com_login):
     html = c.get('/coordenacao', headers=coord).get_data(as_text=True)
     assert 'href="/coordenacao"' in html and 'Ciência da Computação' in html and '2º semestre de 2026' in html
     assert 'Desenvolvimento Web I' in html and 'Web Design' not in html  # só o curso dele
-    assert 'href="/relatorio?arquivo=web.pdf#revisao"' in html and '<strong>0</strong> de 1 plano(s) revisados' in html
+    assert 'href="/relatorio?arquivo=web.pdf#revisao"' in html and 'etapa-aguardando_revisao">Aguardando parecer<' in html
     assert c.get('/coordenacao?curso=INFO', headers=coord).get_data(as_text=True).count('Web Design') == 0
 
     adm = c.get('/coordenacao', headers=ADMIN).get_data(as_text=True)  # administração escolhe o curso

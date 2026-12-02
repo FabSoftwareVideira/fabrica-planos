@@ -117,7 +117,7 @@ def test_fluxo_de_revisao_por_email(app):
 
     # 4. A coordenação troca o revisor; o novo é avisado e passa a ser o único do colegiado a revisar
     html = c.get('/coordenacao?curso=CC', headers=COORD).get_data(as_text=True)
-    assert 'Revisor designado' in html and 'action="/coordenacao/revisor"' in html
+    assert '<th>Revisor</th>' in html and 'action="/coordenacao/revisor"' in html
     assert 'value="fulano@ifc.edu.br"' not in html.split('action="/coordenacao/revisor"')[1]  # docente fica de fora
     r = c.post('/coordenacao/revisor', headers=COORD, data={'arquivo': nome, 'revisor': 'nde.b@ifc.edu.br'})
     assert 'aviso=revisor' in r.headers['Location'] and s.colegiado.revisor_designado(nome) == 'nde.b@ifc.edu.br'
@@ -205,9 +205,9 @@ def test_coordenacao_sem_planos_mostra_os_primeiros_passos(app):
     c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'CC', 'email': 'nde.a@ifc.edu.br'})
     dar_disciplina(c, 'fulano@ifc.edu.br')
     html = c.get('/coordenacao', headers=COORD).get_data(as_text=True)
-    assert '1 membro' in html and '2026.2 publicado (1 disciplina)' in html
-    assert 'Todas as disciplinas têm docente' in html and '0 de 1 planos enviados' in html
-    assert html.count('class="feito"') == 3
+    # Com uma disciplina publicada, o guia dá lugar ao andamento do período, mesmo sem nenhum plano enviado
+    assert 'Primeiros passos' not in html and '<strong>0</strong> de 1 plano enviado' in html
+    assert 'etapa-aguardando_envio">Aguardando envio<' in html and 'Lembrar quem não enviou (1)' in html
 
 
 def test_meus_planos_guia_o_professor_sem_disciplinas(app):
@@ -288,3 +288,89 @@ def test_professor_que_e_do_nde_ve_abas_periodo_e_historico(app):
     c.post('/coordenacao/revisor', headers=COORD, data={'arquivo': atual['arquivo'], 'revisor': 'nde.a@ifc.edu.br'})
     html = c.get('/meus-planos?aba=avaliar', headers=FULANO).get_data(as_text=True)
     assert 'revisão com outro membro' in html and 'Histórico de avaliações (2)' in html
+
+
+def _planejar(s, periodo='2027.1', docentes=('fulano@ifc.edu.br',), nome='Desenvolvimento Web I', codigo='CCC0723'):
+    """Planejamento em rascunho de CC com uma disciplina e os docentes dela; devolve a oferta."""
+    s.disciplinas.criar_planejamento('CC', periodo, 'coord@ifc.edu.br')
+    o = s.disciplinas.ofertas.criar('CC', periodo, nome, codigo, 60, 4, '01')
+    s.disciplinas.ofertas.definir_docentes(o['id'], list(docentes))
+    return o
+
+
+def test_publicar_avisa_os_docentes_por_email(app):
+    c, s, enviados = app
+    _planejar(s)
+    r = c.post('/disciplinas/CC/2027.1/publicar', headers=COORD, data={'confirmo': '1'})
+    assert r.status_code in (302, 303)
+    [(assunto, texto)] = _caixa(enviados, 'fulano@ifc.edu.br')
+    assert assunto == '[Planos de Ensino] Disciplinas de 1º semestre de 2027 · Ciência da Computação'
+    assert '- Desenvolvimento Web I (CCC0723) · Turma 01' in texto and 'https://planos.teste/meus-planos' in texto
+    assert texto.startswith('[E-mail automático')
+    # Docente incluído depois da publicação: só ele recebe
+    enviados.clear()
+    o = s.disciplinas.ofertas.listar(curso='CC', periodo='2027.1')[0]
+    c.post(f'/disciplinas/{o["id"]}/docentes', headers=COORD, data={'docentes': 'fulano@ifc.edu.br, beltrano@ifc.edu.br'})
+    assert [m['To'] for m in enviados] == ['beltrano@ifc.edu.br']
+
+
+def test_lembrete_aos_docentes_sem_plano(app):
+    c, s, enviados = app
+    sem = _planejar(s, docentes=('fulano@ifc.edu.br',))
+    com = s.disciplinas.ofertas.criar('CC', '2027.1', 'Banco de Dados', 'CCC0721', 60, 4, '01')
+    s.disciplinas.ofertas.definir_docentes(com['id'], ['beltrano@ifc.edu.br'])
+    c.post('/disciplinas/CC/2027.1/publicar', headers=COORD, data={'confirmo': '1'})
+    enviar_plano(c, s.disciplinas.ofertas.obter(com['id']), _pdf(), cab={'X-Usuario-Email': 'beltrano@ifc.edu.br'})
+    enviados.clear()
+
+    html = c.get('/coordenacao?curso=CC&periodo=2027.1', headers=COORD).get_data(as_text=True)
+    assert 'Lembrar quem não enviou (1)' in html and '<dialog id="lembrete"' in html
+    assert 'Lembrete: envie os planos de 1º semestre de 2027 · Ciência da Computação' in html  # assunto padrão
+    assert 'até {prazo}' in html and '{disciplinas}' in html
+    dados = {'curso': 'CC', 'periodo': '2027.1', 'prazo': '2027-03-15', 'assunto': 'Planos de {curso}',
+             'mensagem': 'Prezado(a) {nome}, faltam: {disciplinas}. Prazo: {prazo}.'}
+    assert c.post('/coordenacao/lembrete', headers=FULANO, data=dados).status_code == 403
+    r = c.post('/coordenacao/lembrete', headers=COORD, data=dados)
+    assert 'aviso=lembrete' in r.headers['Location'] and 'n=1' in r.headers['Location']
+    [(assunto, texto)] = _caixa(enviados, 'fulano@ifc.edu.br')  # beltrano já enviou
+    assert assunto == 'Planos de Ciência da Computação'
+    assert 'Prezado(a) fulano@ifc.edu.br, faltam: - Desenvolvimento Web I (CCC0723) · Turma 01. Prazo: 15/03/2027.' in texto
+    assert texto.startswith('[E-mail automático')
+    html = c.get('/coordenacao?curso=CC&periodo=2027.1', headers=COORD).get_data(as_text=True)
+    assert 'prazo para o envio dos planos: <strong>15/03/2027</strong>' in html
+    assert 'aviso=lembrete_invalido' in c.post('/coordenacao/lembrete', headers=COORD,
+                                               data={**dados, 'mensagem': ' '}).headers['Location']
+
+
+def test_periodo_sem_planos_e_filtro_por_etapa(app):
+    c, s, _ = app
+    _planejar(s, periodo='2027.1')  # rascunho, sem plano nenhum
+    html = c.get('/coordenacao?curso=CC&periodo=2027.1', headers=COORD).get_data(as_text=True)
+    assert '<option value="2027.1" selected>1º semestre de 2027 · rascunho</option>' in html
+    assert 'está em <strong>rascunho</strong>' in html and 'Aguardando envio' in html
+    html = c.get('/coordenacao?curso=CC&periodo=2027.1&etapa=assinado', headers=COORD).get_data(as_text=True)
+    assert 'Nenhum plano nesta etapa.' in html and 'etapa-card ativa' in html
+
+
+def test_revisor_que_comecou_fica_com_o_plano(app):
+    c, s, enviados = app
+    for email in ('nde.a@ifc.edu.br', 'nde.b@ifc.edu.br'):
+        c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'CC', 'email': email})
+    oferta = dar_disciplina(c, 'fulano@ifc.edu.br')
+    nome = oferta['arquivo']
+    enviar_plano(c, oferta, _pdf(), cab=FULANO)
+    c.post('/revisao', headers=NDE_A, data={'arquivo': nome, 'status': 'PENDENTE', 'comentario': 'Ajuste.'})
+    # nde.a sai do NDE depois de começar: o plano continua com ele, inclusive na nova versão
+    c.post('/coordenacao/colegiado', headers=COORD,
+           data={'curso': 'CC', 'email': 'nde.a@ifc.edu.br', 'papel': 'nde', 'acao': 'remover'})
+    assert s.colegiado.revisor_designado(nome) == 'nde.a@ifc.edu.br'
+    enviados.clear()
+    enviar_plano(c, oferta, _pdf('Corrigido'), cab=FULANO)
+    assert s.colegiado.revisor_designado(nome) == 'nde.a@ifc.edu.br'
+    [(assunto, _)] = _caixa(enviados, 'nde.a@ifc.edu.br')
+    assert assunto.startswith('[Planos de Ensino] Nova versão para revisar')
+    assert c.post('/revisao', headers=NDE_B, data={'arquivo': nome, 'status': 'OK'}).status_code == 403
+    assert c.post('/revisao', headers=NDE_A, data={'arquivo': nome, 'status': 'OK', 'comentario': 'ok'}).status_code == 303
+    # Só a coordenação troca
+    c.post('/coordenacao/revisor', headers=COORD, data={'arquivo': nome, 'revisor': 'nde.b@ifc.edu.br'})
+    assert s.colegiado.revisor_designado(nome) == 'nde.b@ifc.edu.br'

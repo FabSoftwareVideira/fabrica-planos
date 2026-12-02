@@ -20,7 +20,8 @@ def cor(status):
 
 def data_br(iso):
     try:
-        return datetime.fromisoformat(iso).strftime('%d/%m/%Y %H:%M')
+        formato = '%d/%m/%Y' if len(iso) == 10 else '%d/%m/%Y %H:%M'  # só a data (ex.: prazo de envio)
+        return datetime.fromisoformat(iso).strftime(formato)
     except (TypeError, ValueError):
         return '—'
 

@@ -117,6 +117,8 @@ class Ofertas:
             con.execute(ESQUEMA_OFERTAS)
             con.execute(ESQUEMA_DOCENTES)
             con.execute(ESQUEMA_PLANEJAMENTOS)
+            # Data limite para os docentes enviarem os planos (AAAA-MM-DD), informada no lembrete da coordenação
+            con.execute('ALTER TABLE planejamentos ADD COLUMN IF NOT EXISTS prazo TEXT')
             # Ofertas de antes dos planejamentos: o período delas fica publicado, como já estava
             con.execute("INSERT INTO planejamentos (curso, periodo, situacao, criado_em, publicado_em) "
                         "SELECT DISTINCT curso, periodo, 'publicado', %s, %s FROM ofertas "
@@ -270,7 +272,7 @@ class Ofertas:
                                (curso, periodo, _agora(), email)).rowcount > 0
 
     def alterar_planejamento(self, curso, periodo, **campos):
-        permitidos = {k: v for k, v in campos.items() if k in ('situacao', 'fases', 'publicado_em', 'publicado_por')}
+        permitidos = {k: v for k, v in campos.items() if k in ('situacao', 'fases', 'publicado_em', 'publicado_por', 'prazo')}
         sets = ', '.join(f'{k} = %s' for k in permitidos)
         with self._trava, self._conexao() as con:
             con.execute(f'UPDATE planejamentos SET {sets} WHERE curso = %s AND periodo = %s',

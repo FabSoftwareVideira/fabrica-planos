@@ -51,7 +51,7 @@
               <td>{{ m.rotulo }}</td>
               <td>{{ m.pendentes or '–' }}</td>
               <td class="acoes">
-                <form method="post" action="/coordenacao/colegiado" onsubmit="return confirm('Tirar {{ m.email }} do colegiado?{% if m.pendentes %} Os planos que esperam o parecer dele(a) serão sorteados para outro membro.{% endif %}')">
+                <form method="post" action="/coordenacao/colegiado" onsubmit="return confirm('Tirar {{ m.email }} do colegiado?{% if m.pendentes %} Os planos que ele(a) ainda não começou a avaliar serão sorteados para outro membro; os já começados continuam com ele(a).{% endif %}')">
                   <input type="hidden" name="curso" value="{{ curso }}"><input type="hidden" name="email" value="{{ m.email }}">
                   <input type="hidden" name="papel" value="{{ m.papel }}"><input type="hidden" name="acao" value="remover">
                   <button class="br-button secondary small" type="submit"><i class="fas fa-user-minus" aria-hidden="true"></i> Retirar</button>
