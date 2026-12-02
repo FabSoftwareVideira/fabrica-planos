@@ -1,6 +1,7 @@
 # Desenvolvimento na sua máquina: só o app, sem Caddy nem Google (login simulado em /dev/login, para
 # entrar como pessoas e perfis diferentes), com recarga automática.
 #   docker compose -f docker-compose.dev.yml up --build        → http://localhost:8000
+#   e-mails enviados pelo app (fluxo de revisão), presos no Mailpit  → http://localhost:8026
 #   docker compose -f docker-compose.dev.yml --profile ia up      → também o Ollama, na GPU NVIDIA
 #   docker compose -f docker-compose.dev.yml --profile ia-cpu up  → também o Ollama, na CPU (sem GPU)
 # Projeto separado (validador-planos-dev): não mexe nos containers nem nos volumes de produção.
@@ -42,6 +43,13 @@ services:
       - BACKUPS_DIR=/data/backups
       - BACKUP_AGENDAR=0
       - TZ=America/Sao_Paulo
+      # E-mails do fluxo de revisão vão para o Mailpit (abaixo): nenhum sai para a internet, e todos aparecem
+      # em http://localhost:8026
+      - SMTP_HOST=mailpit
+      - SMTP_PORTA=1025
+      - SMTP_SEGURANCA=nenhuma
+      - SMTP_REMETENTE=planos@ifc.edu.br
+      - URL_PUBLICA=http://localhost:${DEV_PORT:-8000}
     volumes:
       # Código do host: o Flask recarrega a cada arquivo salvo
       - .:/app
@@ -56,6 +64,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      mailpit:
+        condition: service_started
 
   # PostgreSQL do desenvolvimento: usuários e revisões. Dados no volume validador-planos-dev_pgdata;
   # acessível ao app pela rede interna do Docker, sem publicar porta no host.
@@ -73,6 +83,17 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Mailpit: servidor SMTP de teste que prende os e-mails do app e os mostra numa caixa de entrada web
+  # (http://localhost:8026). SMTP na porta 1025, só na rede interna do compose.
+  mailpit:
+    image: axllent/mailpit:v1.21
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DEV_MAILPIT_PORT:-8026}:8025"
+    environment:
+      - MP_MAX_MESSAGES=500
+      - TZ=America/Sao_Paulo
 
   # Ollama na GPU NVIDIA (precisa do Docker com suporte a GPU: Docker Desktop + driver NVIDIA no Windows,
   # ou o NVIDIA Container Toolkit no Linux).

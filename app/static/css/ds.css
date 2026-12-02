@@ -251,3 +251,18 @@ html.alto-contraste .paginacao .page.active{color:#000}
 /* Assinatura aceita com o nome do certificado diferente do professor e dos docentes (assinatura.py) */
 .aviso-assinatura,.assinado .fa-exclamation-triangle{color:var(--texto-aviso-medio)}
 html.alto-contraste .aviso-assinatura,html.alto-contraste .assinado .fa-exclamation-triangle{color:#ffd700}
+
+/* Guia de primeiros passos (Visão da coordenação e Meus planos, enquanto não há planos ou disciplinas) */
+.passos-guia{list-style:none;margin:0;padding:0}
+.passos-guia li{display:flex;align-items:flex-start;gap:var(--spacing-scale-2x);padding:var(--spacing-scale-2x) 0;border-top:1px solid var(--gray-10)}
+.passos-guia li:first-child{border-top:0;padding-top:0}
+.passos-guia .marca{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--interactive);color:var(--interactive);font-weight:var(--font-weight-bold)}
+.passos-guia li.feito .marca{background:var(--success);border-color:var(--success);color:var(--pure-0)}
+.passos-guia .passo-corpo{flex:1 1 auto;min-width:0}
+.passos-guia .passo-corpo p{margin:var(--spacing-scale-half) 0 0;color:var(--gray-70)}
+.passos-guia .situacao{font-size:var(--font-size-scale-down-01);font-weight:var(--font-weight-semi-bold);color:var(--gray-60)}
+.passos-guia li.pendente .situacao{color:var(--texto-aviso)}
+.passos-guia li.feito .situacao{color:var(--texto-sucesso)}
+.passos-guia .br-button{flex:none;align-self:center}
+@media (max-width:575px){.passos-guia li{flex-wrap:wrap}.passos-guia .br-button{margin-left:calc(32px + var(--spacing-scale-2x))}}

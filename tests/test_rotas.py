@@ -50,8 +50,8 @@ def sem_ia(monkeypatch):
 # gov.br: funções -------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize('valor, esperado', [
-    ('/meus-planos', '/meus-planos'), ('/a?b=1', '/a?b=1'), ('', '/dashboard'), (None, '/dashboard'),
-    ('//outro.site', '/dashboard'), ('https://outro.site', '/dashboard'), ('/\\outro.site', '/dashboard'),
+    ('/meus-planos', '/meus-planos'), ('/a?b=1', '/a?b=1'), ('', '/meus-planos'), (None, '/meus-planos'),
+    ('//outro.site', '/meus-planos'), ('https://outro.site', '/meus-planos'), ('/\\outro.site', '/meus-planos'),
 ])
 def test_destino_so_aceita_caminhos_do_site(valor, esperado):
     assert govbr.destino(valor) == esperado
@@ -247,7 +247,7 @@ def test_backup_so_para_administradores(admin):
                         ('post', '/administracao/backup/x.zip/restaurar'), ('post', '/administracao/backup/x.zip/excluir'),
                         ('post', '/administracao/usuarios/ativo')):
         r = getattr(c, metodo)(url, headers=FULANO)
-        assert r.status_code == 302 and r.headers['Location'] == '/dashboard', url
+        assert r.status_code == 302 and r.headers['Location'] == '/meus-planos', url
 
 
 def test_backup_ocupado_e_falha_inesperada_na_restauracao(admin, monkeypatch):

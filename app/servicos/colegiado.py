@@ -1,0 +1,243 @@
+"""Colegiado que revisa os planos de cada curso (NDE na graduação, NDB nos integrados; ver ppc.NIVEIS) e o
+fluxo de revisão por e-mail.
+
+- A coordenação monta o colegiado pelo e-mail de cada membro, mesmo de quem ainda não entrou no sistema, e
+  pode mudá-lo a qualquer momento.
+- Quando a IA termina de avaliar um plano enviado pelo professor (pipeline -> Validador.ao_avaliar), um
+  membro é sorteado para revisá-lo (entre os que têm menos planos pendentes, fora os docentes da disciplina)
+  e recebe um e-mail. Numa versão nova do plano, o mesmo revisor é avisado de novo.
+- A cada parecer, os docentes recebem um e-mail: aprovado (pode assinar) ou com ajustes (enviar nova versão).
+- A coordenação vê o revisor de cada plano e pode trocá-lo; o novo revisor é avisado.
+Enquanto o plano tem revisor designado, só ele e a coordenação dão o parecer (servicos/revisao.py)."""
+import logging
+import random
+import re
+from collections import Counter
+from urllib.parse import quote
+
+from ..armazenamento import ppc
+from ..armazenamento.usuarios import PAPEIS_CURSO
+
+log = logging.getLogger(__name__)
+
+STATUS_IA = {'OK': 'aprovado', 'PENDENTE': 'com pendências', 'REPROVADO': 'reprovado'}
+
+
+class Invalido(Exception):
+    pass
+
+
+class Colegiado:
+    def __init__(self, cfg, usuarios, disciplinas, revisao, designacoes, correio, sortear=random.choice):
+        self.cfg = cfg
+        self.usuarios = usuarios
+        self.disciplinas = disciplinas
+        self.revisao = revisao
+        self.designacoes = designacoes
+        self.correio = correio
+        self._sortear = sortear
+
+    # Membros ------------------------------------------------------------------------------------------
+
+    def papeis(self, curso):
+        """Papéis do colegiado do curso: ('nde',) na graduação, ('ndb',) nos integrados, os dois se o curso
+        não tem nível definido."""
+        colegiado = ppc.colegiado(curso)
+        return (colegiado,) if colegiado else ('nde', 'ndb')
+
+    def membros(self, curso):
+        """[{'email', 'nome', 'cadastrado', 'papel', 'rotulo', 'pendentes'}] do colegiado do curso."""
+        lista = self.usuarios.membros(curso, self.papeis(curso))
+        nomes = {n['email']: n for n in self.disciplinas.nomes([e for e, _ in lista])}
+        carga = self._carga(curso)
+        return [{'email': e, 'nome': nomes.get(e, {}).get('nome') or e, 'cadastrado': nomes.get(e, {}).get('cadastrado'),
+                 'papel': p, 'rotulo': PAPEIS_CURSO.get(p, p), 'pendentes': carga.get(e, 0)} for e, p in lista]
+
+    def eh_membro(self, curso, email):
+        return any(e == email for e, _ in self.usuarios.membros(curso, self.papeis(curso)))
+
+    def adicionar_membro(self, curso, email, papel=None):
+        email = (email or '').strip().lower()
+        if not re.fullmatch(r'[^@\s]+@' + re.escape(self.cfg.email_dominio), email):
+            raise Invalido(f'Use o e-mail institucional (@{self.cfg.email_dominio}).')
+        papel = papel or self.papeis(curso)[0]
+        if papel not in self.papeis(curso):
+            raise Invalido('Papel inválido para este curso: na graduação é o NDE; nos integrados, o NDB.')
+        return self.usuarios.adicionar_membro(email, curso, papel)
+
+    def remover_membro(self, curso, email, papel, por=''):
+        """Tira o membro. Os planos que esperavam o parecer dele vão para outro membro, sorteado."""
+        if not self.usuarios.remover_papel(email, curso, papel):
+            return False
+        if not self.eh_membro(curso, email):
+            for arquivo, d in self.designacoes.todas(curso).items():
+                if d['revisor_email'] == email and self.pendente(arquivo):
+                    self._redesignar(arquivo, por)
+        return True
+
+    def colegiados_de(self, email):
+        """[{'curso', 'nome_curso', 'papel'}] dos colegiados (NDE/NDB) de que a pessoa faz parte."""
+        cursos = self.disciplinas.cursos()
+        return [{'curso': c, 'nome_curso': cursos.get(c, c), 'papel': PAPEIS_CURSO.get(p, p)}
+                for c, p in self.usuarios.papeis(email) if p in ('nde', 'ndb') and p in self.papeis(c)]
+
+    def para_revisar(self, email):
+        """[{'arquivo', 'disciplina', 'curso', 'periodo', 'designado_em'}] dos planos designados para a pessoa que
+        ainda esperam o parecer dela."""
+        planos = []
+        for arquivo, d in self.designacoes.do_revisor(email).items():
+            oferta = self.disciplinas.do_arquivo(arquivo)
+            if oferta and self.pendente(arquivo):
+                disciplina, curso = self._descricao(oferta)
+                planos.append({'arquivo': arquivo, 'disciplina': disciplina, 'curso': curso,
+                               'designado_em': d['designado_em']})
+        return planos
+
+    # Designação ---------------------------------------------------------------------------------------
+
+    def designacao(self, arquivo):
+        return self.designacoes.obter(arquivo)
+
+    def revisor_designado(self, arquivo):
+        """E-mail do revisor designado para o plano, ou None."""
+        d = self.designacoes.obter(arquivo)
+        return d['revisor_email'] if d else None
+
+    def pendente(self, arquivo):
+        """O PDF atual do plano ainda não tem parecer."""
+        return self.revisao.vigente(arquivo) is None
+
+    def candidatos(self, arquivo, curso):
+        """E-mails do colegiado que podem revisar o plano (os docentes da disciplina ficam de fora)."""
+        docentes = set(self.disciplinas.docentes_do_arquivo(arquivo))
+        return sorted({e for e, _ in self.usuarios.membros(curso, self.papeis(curso))} - docentes)
+
+    def _carga(self, curso):
+        """{revisor: planos designados ainda sem parecer} no curso."""
+        return Counter(d['revisor_email'] for a, d in self.designacoes.todas(curso).items() if self.pendente(a))
+
+    def sortear(self, arquivo, curso):
+        candidatos = self.candidatos(arquivo, curso)
+        if not candidatos:
+            return None
+        carga = self._carga(curso)
+        menor = min(carga.get(c, 0) for c in candidatos)
+        return self._sortear([c for c in candidatos if carga.get(c, 0) == menor])
+
+    def plano_avaliado(self, arquivo, status_ia=''):
+        """Chamado quando a IA termina de avaliar um plano. Designa (por sorteio) o revisor, se ainda não há um
+        válido, e o avisa da versão atual do plano; não repete o aviso da mesma versão (a validação diária
+        avalia de novo todos os planos)."""
+        oferta = self.disciplinas.do_arquivo(arquivo)
+        if not oferta or not self.pendente(arquivo):
+            return None
+        curso, versao = oferta['curso'], self.revisao.assinatura(arquivo)
+        d = self.designacoes.obter(arquivo)
+        if d and d['assinatura'] == versao and d['avisado_em']:
+            return d
+        if d and d['revisor_email'] in self.candidatos(arquivo, curso):
+            nova_versao = bool(d['avisado_em'])
+        else:
+            revisor = self.sortear(arquivo, curso)
+            if not revisor:
+                self._avisar_sem_membros(oferta, arquivo)
+                return None
+            d = self.designacoes.salvar(arquivo, curso, revisor, 'sorteio')
+            nova_versao = False
+        self._avisar_revisor(d, oferta, status_ia, nova_versao)
+        self.designacoes.marcar_aviso(arquivo, versao)
+        return self.designacoes.obter(arquivo)
+
+    def designar(self, arquivo, email, por):
+        """A coordenação escolhe o revisor do plano; ele é avisado se o plano ainda espera parecer."""
+        oferta = self.disciplinas.do_arquivo(arquivo)
+        if not oferta:
+            raise Invalido('Plano sem disciplina: não há colegiado para revisá-lo.')
+        email = (email or '').strip().lower()
+        if email not in self.candidatos(arquivo, oferta['curso']):
+            raise Invalido('Escolha um membro do colegiado do curso que não seja docente da disciplina.')
+        d = self.designacoes.obter(arquivo)
+        if d and d['revisor_email'] == email:
+            return d
+        d = self.designacoes.salvar(arquivo, oferta['curso'], email, por)
+        if self.pendente(arquivo):
+            self._avisar_revisor(d, oferta, '', False)
+            self.designacoes.marcar_aviso(arquivo, self.revisao.assinatura(arquivo))
+        log.info('Revisor de %s: %s (designado por %s)', arquivo, email, por)
+        return self.designacoes.obter(arquivo)
+
+    def _redesignar(self, arquivo, por):
+        oferta = self.disciplinas.do_arquivo(arquivo)
+        if not oferta:
+            return
+        revisor = self.sortear(arquivo, oferta['curso'])
+        if not revisor:
+            self.designacoes.remover(arquivo)
+            self._avisar_sem_membros(oferta, arquivo)
+            return
+        d = self.designacoes.salvar(arquivo, oferta['curso'], revisor, 'sorteio')
+        self._avisar_revisor(d, oferta, '', False)
+        self.designacoes.marcar_aviso(arquivo, self.revisao.assinatura(arquivo))
+
+    # E-mails ------------------------------------------------------------------------------------------
+
+    def _descricao(self, oferta):
+        ident = self.disciplinas.identificacao(oferta)
+        codigo = f" ({ident['codigo']})" if ident.get('codigo') else ''
+        return ident['disciplina'] + codigo, f"{ident['curso']} · {ident['periodo']}"
+
+    def _nome(self, email):
+        u = self.usuarios.obter(email)
+        return (u or {}).get('nome') or email
+
+    def _avisar_revisor(self, d, oferta, status_ia, nova_versao):
+        disciplina, curso = self._descricao(oferta)
+        docentes = ', '.join(n['nome'] for n in self.disciplinas.nomes(oferta['docentes'])) or '—'
+        quem = 'pela coordenação do curso' if d['designado_por'] != 'sorteio' else 'por sorteio entre os membros'
+        if nova_versao:
+            assunto = f'[Planos de Ensino] Nova versão para revisar: {disciplina}'
+            abertura = (f'O docente enviou uma nova versão do plano de ensino de {disciplina} ({curso}), que '
+                        'você está revisando.')
+        else:
+            assunto = f'[Planos de Ensino] Plano para revisar: {disciplina}'
+            abertura = (f'Você foi designado(a) {quem} do colegiado para revisar o plano de ensino de '
+                        f'{disciplina} ({curso}).')
+        ia = f'\nAvaliação automática (IA): {STATUS_IA.get(status_ia, status_ia)}.' if status_ia else ''
+        texto = (f'Olá, {self._nome(d["revisor_email"])}.\n\n{abertura}\n\nDocente(s): {docentes}{ia}\n\n'
+                 'Confira a avaliação da IA, o PDF e registre o seu parecer (aprovado, ajustes necessários ou '
+                 'reprovado). O docente só assina o plano com o gov.br depois da sua aprovação.\n\n'
+                 f'Acesse: {self.correio.link("/relatorio?arquivo=" + quote(d["arquivo"]) + "#revisao")}')
+        self.correio.enviar(d['revisor_email'], assunto, texto)
+
+    def _avisar_sem_membros(self, oferta, arquivo):
+        disciplina, curso = self._descricao(oferta)
+        coordenacao = [e for e, _ in self.usuarios.membros(oferta['curso'], ('coordenador',))]
+        log.warning('Nenhum membro do colegiado disponível para revisar %s (%s)', arquivo, oferta['curso'])
+        self.correio.enviar(coordenacao, f'[Planos de Ensino] Plano sem revisor: {disciplina}', (
+            f'O plano de ensino de {disciplina} ({curso}) foi avaliado pela IA, mas não há membro do NDE/NDB '
+            'disponível para revisá-lo (o colegiado está vazio ou só tem docentes da disciplina).\n\n'
+            f'Cadastre os membros do colegiado ou escolha um revisor em: {self.correio.link("/coordenacao/colegiado")}'))
+
+    def parecer_registrado(self, arquivo, revisao):
+        """Avisa os docentes do parecer: aprovado (assinar com o gov.br) ou ajustes (enviar nova versão)."""
+        oferta = self.disciplinas.do_arquivo(arquivo)
+        if not oferta or not oferta['docentes']:
+            return
+        disciplina, curso = self._descricao(oferta)
+        revisor = revisao.get('revisor_nome') or revisao.get('revisor_email')
+        comentario = f'\n\nComentário do revisor:\n{revisao["comentario"]}' if revisao.get('comentario') else ''
+        link = self.correio.link('/meus-planos')
+        if revisao['status'] == 'OK':
+            assunto = f'[Planos de Ensino] Plano aprovado: {disciplina}'
+            corpo = (f'O plano de ensino de {disciplina} ({curso}) foi aprovado por {revisor} '
+                     f'({revisao.get("papel")}).{comentario}\n\nAgora é só assiná-lo com a sua conta gov.br em '
+                     f'Meus planos: {link}')
+        else:
+            parecer = 'precisa de ajustes' if revisao['status'] == 'PENDENTE' else 'foi reprovado'
+            assunto = f'[Planos de Ensino] Plano com ajustes: {disciplina}'
+            corpo = (f'O plano de ensino de {disciplina} ({curso}) {parecer}, segundo {revisor} '
+                     f'({revisao.get("papel")}).{comentario}\n\nCorrija o plano no SIGAA, gere o PDF de novo e '
+                     f'envie-o em Meus planos, pelo botão "Enviar nova versão": {link}\n'
+                     'A nova versão passa pela avaliação automática e volta para o mesmo revisor.')
+        for email in oferta['docentes']:
+            self.correio.enviar(email, assunto, f'Olá, {self._nome(email)}.\n\n{corpo}')

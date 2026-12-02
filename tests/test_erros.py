@@ -20,7 +20,7 @@ def test_pagina_nao_encontrada(app):
     assert r.status_code == 404 and r.mimetype == 'text/html'
     assert 'Página não encontrada' in html and 'class="erro-codigo"' in html and '>404<' in html
     assert 'vendor/govbr-ds/govbr-ds.min.css' in html and 'br-message info' in html
-    assert 'href="/dashboard"' in html and 'Ir para o painel' in html  # logado: volta ao painel
+    assert 'href="/meus-planos"' in html and 'Ir para Meus planos' in html  # logado: volta a Meus planos
     assert '<title>Página não encontrada · Validação de Planos de Ensino</title>' in html
 
 

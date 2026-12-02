@@ -84,7 +84,7 @@ def lista():
     s = servicos().disciplinas
     cursos = s.cursos_gerenciaveis(email(), eh_admin())
     if not cursos:
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     grupos = [(sigla, nome, s.tipo(sigla), s.planejamentos(sigla), s.sugerir_periodo(sigla)) for sigla, nome in cursos.items()]
     return render_template('disciplinas_lista.html', grupos=grupos, aviso=AVISOS.get(request.args.get('aviso', '')),
                            erro=request.args.get('erro', ''))
@@ -95,7 +95,7 @@ def novo():
     s = servicos().disciplinas
     cursos = s.cursos_gerenciaveis(email(), eh_admin())
     if not cursos:
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     curso = request.args.get('curso', '')
     curso = curso if curso in cursos else next(iter(cursos))
     return render_template('disciplinas_periodo.html', **_ctx(

@@ -65,6 +65,15 @@ class Config:
     login_google: bool = True
     oauth2_proxy_url: str = 'http://oauth2-proxy:4180'
     cookie_seguro: bool = True
+    # E-mails do fluxo de revisão (servicos/correio.py). Sem smtp_host, nada é enviado (só registrado no log).
+    smtp_host: str = ''
+    smtp_porta: int = 587
+    smtp_usuario: str = ''
+    smtp_senha: str = ''
+    smtp_remetente: str = ''
+    smtp_seguranca: str = 'starttls'  # 'starttls', 'ssl' ou 'nenhuma'
+    # Endereço público do sistema, para os links dos e-mails (ex.: https://planos.labia.ifc.edu.br)
+    url_publica: str = ''
     # Assinatura do plano pela API do gov.br (servicos/assinatura_api.py): credenciais próprias, separadas
     # das do login. 'simulada' (só desenvolvimento) assina com uma AC de teste local, sem o gov.br.
     assinatura_client_id: str = ''
@@ -132,6 +141,13 @@ def carregar():
         login_google=os.environ.get('LOGIN_GOOGLE', '1') == '1',
         oauth2_proxy_url=(os.environ.get('OAUTH2_PROXY_URL') or 'http://oauth2-proxy:4180').rstrip('/'),
         cookie_seguro=os.environ.get('COOKIE_SECURE', 'true').lower() != 'false',
+        smtp_host=os.environ.get('SMTP_HOST', '').strip(),
+        smtp_porta=int(os.environ.get('SMTP_PORTA') or '587'),
+        smtp_usuario=os.environ.get('SMTP_USUARIO', '').strip(),
+        smtp_senha=os.environ.get('SMTP_SENHA', ''),
+        smtp_remetente=os.environ.get('SMTP_REMETENTE', '').strip(),
+        smtp_seguranca=(os.environ.get('SMTP_SEGURANCA') or 'starttls').strip().lower(),
+        url_publica=os.environ.get('URL_PUBLICA', '').strip().rstrip('/'),
         **_assinatura(),
     )
 

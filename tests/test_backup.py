@@ -185,7 +185,7 @@ def _esperar_backup(s):
 def test_tela_de_backup_e_so_da_administracao(admin):
     assert admin.get('/administracao/backup').status_code == 401
     r = admin.get('/administracao/backup', headers=SERVIDOR)
-    assert r.status_code == 302 and r.headers['Location'].endswith('/dashboard')
+    assert r.status_code == 302 and r.headers['Location'].endswith('/meus-planos')
     assert admin.post('/administracao/backup', headers=SERVIDOR).status_code == 302
 
     html = admin.get('/administracao/backup', headers=ADMIN).get_data(as_text=True)

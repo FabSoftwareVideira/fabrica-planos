@@ -12,7 +12,7 @@
         <h2 id="rodape-sistema">Sistema</h2>
         <ul>
           <li><a href="/">Página inicial</a></li>
-          <li><a href="/dashboard">Painel de validação</a></li>
+          {% if acesso_admin %}<li><a href="/dashboard">Painel de validação</a></li>{% endif %}
           <li><a href="/meus-planos">Meus planos</a></li>
           <li><a href="/transparencia">Transparência: planos assinados</a></li>
           <li><a href="/privacidade">Privacidade e cookies</a></li>

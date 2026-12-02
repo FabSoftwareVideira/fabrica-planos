@@ -34,7 +34,7 @@
         {% if codigo == 401 %}
         <a class="br-button primary" href="/entrar?rd={{ request.full_path.rstrip('?')|urlencode }}"><i class="fas fa-sign-in-alt" aria-hidden="true"></i> Entrar</a>
         {% elif usuario_email %}
-        <a class="br-button primary" href="/dashboard"><i class="fas fa-chart-bar" aria-hidden="true"></i> Ir para o painel</a>
+        <a class="br-button primary" href="/meus-planos"><i class="fas fa-folder-open" aria-hidden="true"></i> Ir para Meus planos</a>
         {% else %}
         <a class="br-button primary" href="/"><i class="fas fa-home" aria-hidden="true"></i> Página inicial</a>
         {% endif %}

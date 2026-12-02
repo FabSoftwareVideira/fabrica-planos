@@ -20,7 +20,48 @@
   <div class="container-lg py-4">
     {% include '_titulo_pagina.html' %}
     {% if assinatura_api and assinatura_nivel == 'bronze' %}{% include '_aviso_bronze.html' %}{% endif %}
-    <section class="br-card">
+    {% if colegiados %}
+    {#- Membro do NDE/NDB: pode ser sorteado para revisar planos do curso -#}
+    <section class="br-card aviso-colegiado" aria-labelledby="titulo-colegiado">
+      <div class="card-content">
+        <h2 id="titulo-colegiado"><i class="fas fa-user-check" aria-hidden="true"></i>
+          {% for c in colegiados %}{{ c.papel }} de {{ c.nome_curso }}{{ ', ' if not loop.last }}{% endfor %}</h2>
+        <p>Você faz parte do colegiado que revisa os planos de ensino. Quando a IA terminar de avaliar um plano do curso, você pode ser <strong>sorteado(a)</strong> para revisá-lo: vai receber um e-mail com o link e o plano aparece aqui. O docente só assina depois da sua aprovação.</p>
+        {% if para_revisar %}
+        <h3>Aguardando o seu parecer <span class="contagem">{{ para_revisar|length }}</span></h3>
+        <ul class="para-revisar">
+          {% for p in para_revisar %}
+          <li><span><strong>{{ p.disciplina }}</strong><small>{{ p.curso }} · designado em {{ p.designado_em|data_br }}</small></span>
+            <a class="br-button primary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}#revisao"><i class="fas fa-user-check" aria-hidden="true"></i> Revisar</a></li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="nada">Nenhum plano aguardando o seu parecer no momento.</p>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+    {% if not tem_disciplinas %}
+    {#- Professor sem disciplina vinculada: o que acontece até o plano ser assinado -#}
+    <section class="br-card primeiros-passos" aria-labelledby="titulo-passos">
+      <div class="card-header"><h2 id="titulo-passos"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Primeiros passos</h2>
+        <p class="nota">Você ainda não tem disciplinas vinculadas. Assim que a coordenação do curso vincular você, elas aparecem aqui. O caminho do plano até a assinatura:</p></div>
+      <div class="card-content">
+        <ol class="passos-guia">
+          <li class="pendente"><span class="marca" aria-hidden="true">1</span><div class="passo-corpo"><strong>A coordenação vincula você às disciplinas</strong>
+            <p>No planejamento do semestre (ou do ano), a coordenação informa o seu e-mail institucional como docente de cada disciplina e publica.</p>
+            <p class="situacao"><span class="sr-only">Pendente: </span>Nenhuma disciplina vinculada a você ainda. Se você leciona neste período, fale com a coordenação do curso.</p></div></li>
+          <li><span class="marca" aria-hidden="true">2</span><div class="passo-corpo"><strong>Você envia o PDF do plano</strong>
+            <p>Gere o plano de cada disciplina no SIGAA e envie o PDF aqui, em Meus planos.</p></div></li>
+          <li><span class="marca" aria-hidden="true">3</span><div class="passo-corpo"><strong>A IA avalia e um membro do NDE/NDB revisa</strong>
+            <p>A avaliação automática confere cada seção do plano. Depois, um membro do núcleo docente do curso (NDE, na graduação; NDB, nos cursos integrados) dá o parecer, e você recebe um e-mail: aprovado ou com ajustes (para enviar uma nova versão).</p></div></li>
+          <li><span class="marca" aria-hidden="true">4</span><div class="passo-corpo"><strong>Você assina com o gov.br</strong>
+            <p>Aprovado, o plano é assinado com a sua conta gov.br (nível prata ou ouro) e fica público na Transparência.</p></div></li>
+        </ol>
+      </div>
+    </section>
+    {% endif %}
+    <section class="br-card"{% if not tem_disciplinas %} hidden{% endif %}>
       <div class="card-header cab-meus">
         <h2>Minhas disciplinas</h2>
         <div class="seletor-periodo" id="periodos" role="tablist" aria-label="Período letivo"></div>

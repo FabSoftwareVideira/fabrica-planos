@@ -304,12 +304,12 @@ def test_admin_so_exclui_pdf_sem_disciplina_e_oculta_os_das_disciplinas(com_logi
     r = c.delete('/planos?arquivo=prof.pdf', headers=ADMIN)
     assert r.status_code == 403 and 'ocultados' in r.json['erro']
     assert c.post('/planos/ocultar?arquivo=prof.pdf', headers=ADMIN).status_code == 200
-    html = c.get('/dashboard', headers=SERVIDOR).get_data(as_text=True)
+    html = c.get('/dashboard', headers=ADMIN).get_data(as_text=True)
     assert 'href="/relatorio?arquivo=prof.pdf"' not in html and 'href="/relatorio?arquivo=solto.pdf"' in html
     assert 'prof.pdf' in [l['Arquivo'] for l in csvsaida.ler_csv(execucao.csv_path)]  # a avaliação continua
     assert c.get('/planos', headers=ADMIN).json['planos'][0]['oculto']
     assert c.delete('/planos/ocultar?arquivo=prof.pdf', headers=ADMIN).status_code == 200
-    assert 'href="/relatorio?arquivo=prof.pdf"' in c.get('/dashboard', headers=SERVIDOR).get_data(as_text=True)
+    assert 'href="/relatorio?arquivo=prof.pdf"' in c.get('/dashboard', headers=ADMIN).get_data(as_text=True)
 
     # Sem disciplina: exclui
     assert c.delete('/planos?arquivo=solto.pdf', headers=ADMIN).status_code == 200
@@ -389,20 +389,23 @@ def test_sem_login_so_responde_inicio_e_health(com_login):
     inicio = c.get('/')
     assert inicio.status_code == 200
     html = inicio.get_data(as_text=True)
-    assert 'href="/dashboard"' in html and 'Entrar com Google' in html and 'Horário Atendimento' in html
+    assert 'href="/dashboard"' not in html and 'Entrar com Google' in html and 'Horário Atendimento' in html
 
 
 def test_servidor_consulta_mas_nao_administra(com_login):
     c, planos = com_login
     (planos / 'a.pdf').write_bytes(PDF)
     _execucao(c, ['a.pdf'], 10)
-    html = c.get('/dashboard', headers=SERVIDOR).get_data(as_text=True)
+    # O Painel é só da administração: os demais vão para Meus planos
+    assert c.get('/dashboard', headers=SERVIDOR).headers['Location'] == '/meus-planos'
+    html = c.get('/meus-planos', headers=SERVIDOR).get_data(as_text=True)
+    assert 'href="/dashboard"' not in html  # nem no menu nem no rodapé
     # Quem está logado e o papel aparecem no cabeçalho
     assert 'fulano@ifc.edu.br' in html and 'papel-usuario">Consulta<' in html and 'href="/auth/sair"' in html
     assert 'id="validar"' not in html and 'id="soltar"' not in html and 'class="revalidar"' not in html
-    assert 'ADMIN = false;' in html and 'href="/meus-planos"' in html and 'href="/administracao"' not in html
+    assert 'ADMIN = false,' in html and 'href="/meus-planos"' in html and 'href="/administracao"' not in html
     r = c.get('/administracao', headers=SERVIDOR)
-    assert r.status_code == 302 and r.headers['Location'].endswith('/dashboard')
+    assert r.status_code == 302 and r.headers['Location'].endswith('/meus-planos')
     assert 'id="revalidar"' not in c.get('/relatorio?arquivo=a.pdf', headers=SERVIDOR).get_data(as_text=True)
     assert c.get('/pdf?arquivo=a.pdf', headers=SERVIDOR).status_code == 200
 
@@ -576,7 +579,7 @@ def _token(**carga):
 def test_login_cadastra_usuario_com_nome_do_token(com_login):
     c, _ = com_login
     cab = {**SERVIDOR, 'X-Usuario-Token': _token(email='fulano@ifc.edu.br', name='Fulano  de Tal')}
-    html = c.get('/dashboard', headers=cab).get_data(as_text=True)
+    html = c.get('/meus-planos', headers=cab).get_data(as_text=True)
     usuario = _servicos(c).usuarios.obter('fulano@ifc.edu.br')
     assert usuario['nome'] == 'Fulano de Tal' and usuario['ativo'] == 1
     assert '<span class="email">Fulano de Tal</span>' in html
@@ -585,7 +588,7 @@ def test_login_cadastra_usuario_com_nome_do_token(com_login):
     outro = {**SERVIDOR, 'X-Usuario-Token': _token(email='outro@ifc.edu.br', name='Intruso')}
     c.get('/dashboard', headers=outro)
     assert _servicos(c).usuarios.obter('fulano@ifc.edu.br')['nome'] == 'Fulano de Tal'
-    assert c.get('/dashboard', headers={**SERVIDOR, 'X-Usuario-Token': 'lixo'}).status_code == 200
+    assert c.get('/meus-planos', headers={**SERVIDOR, 'X-Usuario-Token': 'lixo'}).status_code == 200
 
 
 def test_usuario_desativado_perde_acesso_e_admin_nao_pode_ser_desativado(com_login):
@@ -608,7 +611,7 @@ def test_usuario_desativado_perde_acesso_e_admin_nao_pode_ser_desativado(com_log
     r = c.post('/administracao/usuarios/ativo', headers=ADMIN,
                data={'email': 'fulano@ifc.edu.br', 'ativo': '1', 'voltar': 'https://mal.example/'})
     assert r.headers['Location'].endswith('/administracao/usuarios?aviso=ativado')
-    assert c.get('/dashboard', headers=SERVIDOR).status_code == 200
+    assert c.get('/meus-planos', headers=SERVIDOR).status_code == 200
     assert c.post('/administracao/usuarios/ativo', headers={**ADMIN, 'Origin': 'https://mal.example'},
                   data={'email': 'fulano@ifc.edu.br', 'ativo': '0'}).status_code == 403
     # Quem só consulta não chega à tela nem altera
@@ -715,7 +718,7 @@ def test_parecer_vale_sobre_a_ia_e_um_pdf_novo_reabre(com_login):
     r = c.post('/revisao', headers=NDE, data={'arquivo': 'web.pdf', 'status': 'OK', 'comentario': 'Ementa está completa.'})
     assert r.status_code == 303 and 'aviso=salva' in r.headers['Location']
 
-    html = c.get('/dashboard', headers=SERVIDOR).get_data(as_text=True)
+    html = c.get('/dashboard', headers=ADMIN).get_data(as_text=True)
     assert 'data-status="OK"' in html and 'data-revisado="1"' in html and 'Revisado' in html
     assert 'a IA tinha avaliado como PENDENTE' in html and 'Ementa está completa.' in html
     relatorio = c.get('/relatorio?arquivo=web.pdf', headers=SERVIDOR).get_data(as_text=True)
@@ -723,7 +726,7 @@ def test_parecer_vale_sobre_a_ia_e_um_pdf_novo_reabre(com_login):
 
     (planos / 'web.pdf').write_bytes(PDF + b'% versao nova')  # o professor mandou outro PDF
     assert _servicos(c).revisao.vigente('web.pdf') is None
-    html = c.get('/dashboard', headers=SERVIDOR).get_data(as_text=True)
+    html = c.get('/dashboard', headers=ADMIN).get_data(as_text=True)
     assert 'data-status="PENDENTE"' in html and 'data-revisado="0"' in html
 
 
@@ -780,7 +783,7 @@ def test_persona_entra_com_nome_e_papeis(dev):
     c, _ = dev
     r = c.post('/dev/login', data={'email': 'coordenacao.cc@ifc.edu.br', 'rd': '/meus-planos'})
     assert r.status_code == 303 and r.headers['Location'] == '/meus-planos'
-    html = c.get('/dashboard').get_data(as_text=True)
+    html = c.get('/meus-planos').get_data(as_text=True)
     assert 'Carlos Coordenador' in html and 'Trocar usuário' in html and 'papel-usuario">Coordenação<' in html
     assert _servicos(c).usuarios.papeis('coordenacao.cc@ifc.edu.br') == [('CC', 'coordenador')]
     assert c.get('/administracao').status_code == 302  # não é administrador
@@ -788,7 +791,7 @@ def test_persona_entra_com_nome_e_papeis(dev):
     c.post('/dev/login', data={'email': 'admin@ifc.edu.br'})  # troca de usuário
     assert c.get('/administracao').status_code == 200
     c.post('/dev/login', data={'email': 'qualquer@ifc.edu.br', 'nome': 'Fulana Livre'})
-    assert 'Fulana Livre' in c.get('/dashboard').get_data(as_text=True)
+    assert 'Fulana Livre' in c.get('/meus-planos').get_data(as_text=True)
 
     r = c.get('/oauth2/sign_out')
     assert r.status_code == 303 and r.headers['Location'] == '/'
@@ -821,13 +824,12 @@ def test_docente_do_plano_nao_o_revisa(com_login):
 
     html = c.get('/relatorio?arquivo=web.pdf', headers=NDE).get_data(as_text=True)
     assert 'action="/revisao"' not in html and 'Você é docente deste plano' in html
-    assert 'class="revisar"' not in c.get('/dashboard', headers=NDE).get_data(as_text=True)
     r = c.post('/revisao', headers=NDE, data={'arquivo': 'web.pdf', 'status': 'OK', 'comentario': 'ok'})
     assert r.status_code == 403 and 'Você é docente deste plano' in r.get_data(as_text=True)
     assert _servicos(c).revisao.vigente('web.pdf') is None
 
     # Outro membro revisa; o autor também não desfaz a revisão dele
-    assert 'class="revisar"' in c.get('/dashboard', headers=OUTRO).get_data(as_text=True)
+    assert 'action="/revisao"' in c.get('/relatorio?arquivo=web.pdf', headers=OUTRO).get_data(as_text=True)
     r = c.post('/revisao', headers=OUTRO, data={'arquivo': 'web.pdf', 'status': 'OK', 'comentario': 'Completo.'})
     assert 'aviso=salva' in r.headers['Location']
     assert c.post('/revisao', headers=NDE, data={'arquivo': 'web.pdf', 'acao': 'desfazer'}).status_code == 403
@@ -843,7 +845,7 @@ def test_coordenador_revisa_o_plano_da_propria_disciplina(com_login):
 
     html = c.get('/relatorio?arquivo=web.pdf', headers=COORD).get_data(as_text=True)
     assert 'action="/revisao"' in html and 'Você é docente deste plano' not in html
-    assert 'class="revisar"' in c.get('/dashboard', headers=COORD).get_data(as_text=True)
+    assert 'class="revisar"' in c.get('/coordenacao', headers=COORD).get_data(as_text=True)
     r = c.post('/revisao', headers=COORD, data={'arquivo': 'web.pdf', 'status': 'OK'})
     assert r.status_code == 303 and 'aviso=salva' in r.headers['Location']
     revisao = _servicos(c).revisao.vigente('web.pdf')
@@ -853,11 +855,12 @@ def test_coordenador_revisa_o_plano_da_propria_disciplina(com_login):
 def test_card_tem_botao_revisar_para_quem_pode_revisar(com_login):
     c, planos = com_login
     _plano_cc(c, planos)
-    _dar_papel(c, 'nde@ifc.edu.br')
+    # O Painel é só da administração: o card ganha "Revisar" se ela também tem papel no curso
+    assert 'class="revisar"' not in c.get('/dashboard', headers=ADMIN).get_data(as_text=True)
+    _dar_papel(c, 'admin@ifc.edu.br')
     assert 'class="revisar" href="/relatorio?arquivo=web.pdf#revisao"' in c.get(
-        '/dashboard', headers=NDE).get_data(as_text=True)
-    for cab in (SERVIDOR, ADMIN):
-        assert 'class="revisar"' not in c.get('/dashboard', headers=cab).get_data(as_text=True)
+        '/dashboard', headers=ADMIN).get_data(as_text=True)
+    assert c.get('/dashboard', headers=NDE).headers['Location'] == '/meus-planos'
 
 
 def test_visao_da_coordenacao_por_curso(com_login):
@@ -958,7 +961,7 @@ def test_professor_assina_o_plano_depois_de_aprovado(fabrica, tmp_path):
     assert plano['assinatura']['signatario'] == 'FULANO DE TAL'
     assert c.get('/pdf-assinado?arquivo=web.pdf', headers=NDE).data == assinado
     assert 'Assinado via gov.br por FULANO DE TAL' in c.get('/relatorio?arquivo=web.pdf', headers=NDE).get_data(as_text=True)
-    assert '/pdf-assinado?arquivo=web.pdf' in c.get('/dashboard', headers=NDE).get_data(as_text=True)
+    assert '/pdf-assinado?arquivo=web.pdf' in c.get('/dashboard', headers=ADMIN).get_data(as_text=True)
 
     # Desfeita a aprovação, a assinatura deixa de valer
     c.post('/revisao', headers=NDE, data={'arquivo': 'web.pdf', 'acao': 'desfazer'})
@@ -1146,7 +1149,7 @@ def _login_govbr(c, monkeypatch, rd='/meus-planos', **claims):
 def test_pagina_inicial_mostra_os_logins_ligados(fabrica):
     c, _ = fabrica(exigir_login=True)
     html = c.get('/').get_data(as_text=True)
-    assert '/oauth2/start?rd=/dashboard' in html and '/auth/govbr/login' not in html
+    assert '/oauth2/start?rd=/meus-planos' in html and '/auth/govbr/login' not in html
     c, _ = fabrica(**GOVBR)
     html = c.get('/?rd=/meus-planos').get_data(as_text=True)
     assert 'href="/auth/govbr/login?rd=/meus-planos"' in html and '/oauth2/start?rd=/meus-planos' in html
@@ -1155,7 +1158,7 @@ def test_pagina_inicial_mostra_os_logins_ligados(fabrica):
     assert '/auth/govbr/login' in html and '/oauth2/start' not in html
     # Para onde o Caddy manda quem abre uma página sem login
     assert c.get('/entrar?rd=/dashboard').headers['Location'] == '/auth/govbr/login?rd=/dashboard'
-    assert c.get('/entrar?rd=//outro.site').headers['Location'] == '/auth/govbr/login?rd=/dashboard'
+    assert c.get('/entrar?rd=//outro.site').headers['Location'] == '/auth/govbr/login?rd=/meus-planos'
 
 
 def test_login_govbr_com_email_institucional(fabrica, monkeypatch):
@@ -1526,7 +1529,7 @@ def test_aviso_de_privacidade_publico(fabrica):
 def test_entrar_do_cabecalho_leva_ao_login(fabrica):
     c, _ = fabrica(exigir_login=True)
     assert 'small entrar' not in c.get('/').get_data(as_text=True)  # na inicial, os botões de login estão na página
-    assert 'href="/entrar?rd=/dashboard"' in c.get('/privacidade').get_data(as_text=True)
+    assert 'href="/entrar?rd=/meus-planos"' in c.get('/privacidade').get_data(as_text=True)
 
 
 def test_tela_de_vincular_e_sem_entrar_na_inicial(fabrica, monkeypatch):
@@ -1541,8 +1544,11 @@ def test_meus_planos_tem_a_barra_de_status(com_login):
     for cab in (SERVIDOR, ADMIN):
         html = c.get('/meus-planos', headers=cab).get_data(as_text=True)
         assert 'class="barra-status"' in html and 'id="validar"' not in html  # sem "Validar agora" aqui
-        assert 'id="validar-meus"' in html and 'Validar meus planos' in html
+        assert 'id="validar-meus"' not in html  # sem disciplina, não há o que validar
         assert html.index('js/status.js') < html.index('js/meus_planos.js') and 'ADMIN = false,' in html
+    dar_disciplina(c, 'fulano@ifc.edu.br')
+    html = c.get('/meus-planos', headers=SERVIDOR).get_data(as_text=True)
+    assert 'id="validar-meus"' in html and 'Validar meus planos' in html
     js = c.get('/static/js/meus_planos.js').get_data(as_text=True)
     assert 'function aoTerminar()' in js and 'const $ =' not in js  # $ e msg vêm de status.js
 
@@ -1612,7 +1618,7 @@ def test_pagina_inicial_mostra_acessar_para_quem_ja_entrou(fabrica, monkeypatch)
     assert '> Acessar</a>' not in html
     c.set_cookie('_planos_login', 'qualquer')  # cookie do Google (oauth2-proxy)
     html = c.get('/').get_data(as_text=True)
-    assert 'href="/dashboard"><i class="fas fa-arrow-right" aria-hidden="true"></i> Acessar</a>' in html
+    assert 'href="/meus-planos"><i class="fas fa-arrow-right" aria-hidden="true"></i> Acessar</a>' in html
     c.delete_cookie('_planos_login')
     _login_govbr(c, monkeypatch)  # sessão gov.br do app
     assert '> Acessar</a>' in c.get('/').get_data(as_text=True)

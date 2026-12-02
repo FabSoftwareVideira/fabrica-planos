@@ -21,14 +21,14 @@ bp = Blueprint('administracao', __name__)
 @bp.get('/administracao')
 def pagina():
     if not eh_admin():  # quem só consulta vai para os resultados
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     return render_template('administracao.html', **administracao.contexto(email(), servicos().cfg.pdf_max_mb))
 
 
 @bp.get('/administracao/usuarios')
 def pagina_usuarios():
     if not eh_admin():
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     s = servicos()
     ctx = usuarios.contexto(s.usuarios, s.cfg.admins, usuarios.filtros(request.args), email(),
                             request.args.get('aviso', ''), s.planos.cursos())
@@ -38,7 +38,7 @@ def pagina_usuarios():
 @bp.get('/administracao/backup')
 def pagina_backup():
     if not eh_admin():
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     return render_template('backup.html', aviso=request.args.get('aviso', ''),
                            **backup_pagina.contexto(servicos().backup))
 
@@ -46,7 +46,7 @@ def pagina_backup():
 @bp.post('/administracao/backup')
 def criar_backup():
     if not eh_admin():
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     if not mesma_origem():
         return 'Origem inválida', 403
     if not servicos().backup.iniciar('manual'):
@@ -57,7 +57,7 @@ def criar_backup():
 @bp.get('/administracao/backup/<nome>')
 def baixar_backup(nome):
     if not eh_admin():
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     servico = servicos().backup
     if not servico.caminho(nome):
         return texto('Backup não encontrado.', 404)
@@ -67,7 +67,7 @@ def baixar_backup(nome):
 @bp.post('/administracao/backup/<nome>/restaurar')
 def restaurar_backup(nome):
     if not eh_admin():
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     if not mesma_origem():
         return 'Origem inválida', 403
     try:
@@ -90,7 +90,7 @@ def restaurar_backup(nome):
 @bp.post('/administracao/backup/<nome>/excluir')
 def excluir_backup(nome):
     if not eh_admin():
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     if not mesma_origem():
         return 'Origem inválida', 403
     aviso = 'excluido' if servicos().backup.excluir(nome) else 'inexistente'
@@ -100,7 +100,7 @@ def excluir_backup(nome):
 @bp.post('/administracao/usuarios/ativo')
 def alterar_ativo():
     if not eh_admin():
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     voltar = request.form.get('voltar', '')
     if not voltar.startswith('/administracao/usuarios'):
         voltar = '/administracao/usuarios'
@@ -123,7 +123,7 @@ def alterar_ativo():
 def alterar_papel():
     """Dá ou tira de um usuário o papel de coordenação, NDE ou NDB num curso (quem pode revisar os planos dele)."""
     if not eh_admin():
-        return redirect('/dashboard')
+        return redirect('/meus-planos')
     voltar = request.form.get('voltar', '')
     if not voltar.startswith('/administracao/usuarios'):
         voltar = '/administracao/usuarios'

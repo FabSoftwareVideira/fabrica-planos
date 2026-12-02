@@ -31,17 +31,38 @@ class Validador:
         self.trava = threading.Lock()
         self._fila = []
         self._executar = executar
+        # Chamado com (nome, status da IA) a cada plano avaliado: sorteio do revisor (servicos/colegiado.py)
+        self.ao_avaliar = None
 
     # Disparo ------------------------------------------------------------------------------------
 
     def _disparar(self, alvo, *args):
         """Roda a avaliação e, ao terminar, começa o próximo plano da fila. Chamar fora da trava."""
+        nomes = args[-1] if isinstance(args[-1], list) else [args[-1]]
+
         def tarefa():
             try:
                 alvo(*args)
+                self._avisar(nomes)
             finally:
                 self.proximo_da_fila()
         self._executar(tarefa)
+
+    def _avisar(self, nomes):
+        """Depois da avaliação, chama ao_avaliar(nome, status da IA) de cada plano avaliado (sorteio do revisor
+        e e-mail). Uma falha aqui não afeta a validação."""
+        if not self.ao_avaliar:
+            return
+        try:
+            status = {l.get('Arquivo'): l.get('Status Geral', '') for l in csvsaida.ler_csv(self.cfg.csv_path)}
+        except OSError:
+            status = {}
+        for nome in nomes:
+            if nome in status:
+                try:
+                    self.ao_avaliar(nome, status[nome])
+                except Exception:
+                    log.exception('Falha ao designar o revisor de %s', nome)
 
     def iniciar_lote(self):
         """Valida todos os PDFs da pasta. Devolve None se iniciou, ou o motivo ('ocupado' / 'sem_planos')."""

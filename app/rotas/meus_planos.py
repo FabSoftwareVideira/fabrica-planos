@@ -27,9 +27,16 @@ def _dono():
 def pagina():
     cfg = servicos().cfg
     nivel = assinatura_api.pode_assinar(cfg, servicos().usuarios.nivel_govbr(email())) if email() else 'ok'
-    return render_template('meus_planos.html', **meus_planos.contexto(
-        email(), cfg.pdf_max_mb, cfg.assinatura_api_ativa, homologacao=cfg.assinatura_ambiente == 'homologacao',
-        nivel=nivel))
+    s = servicos()
+    # Sem disciplina vinculada, a página explica os passos; quem é do NDE/NDB vê o aviso do sorteio e os planos
+    # que esperam o parecer dele
+    ctx = meus_planos.contexto(email(), cfg.pdf_max_mb, cfg.assinatura_api_ativa,
+                               homologacao=cfg.assinatura_ambiente == 'homologacao', nivel=nivel)
+    ctx['tem_disciplinas'] = bool(s.disciplinas.do_professor(_dono()))
+    ctx['validar_meus'] = ctx['tem_disciplinas']  # sem disciplina, não há o que validar
+    ctx['colegiados'] = s.colegiado.colegiados_de(email()) if email() else []
+    ctx['para_revisar'] = s.colegiado.para_revisar(email()) if email() else []
+    return render_template('meus_planos.html', **ctx)
 
 
 @bp.get('/lista')

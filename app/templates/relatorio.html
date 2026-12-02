@@ -30,7 +30,9 @@
 
 {# Barra fixa no topo ao rolar: volta ao dashboard e passa de um plano para outro (atalhos Esc, ← e →). #}
 <nav class="nav" aria-label="Navegação entre os planos"><div class="container-lg">
-  <a class="br-button secondary small voltar" href="{{ url_dashboard }}" data-tecla="Escape"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span class="longo">Voltar ao dashboard</span><span class="curto">Dashboard</span></a>
+  {#- O Painel é só da administração; a coordenação volta à visão dela, e os demais (revisores, docentes) a Meus planos -#}
+  {% if acesso_admin %}{% set voltar, rotulo = url_dashboard, 'painel' %}{% elif usuario_coordenacao %}{% set voltar, rotulo = '/coordenacao', 'coordenação' %}{% else %}{% set voltar, rotulo = '/meus-planos', 'Meus planos' %}{% endif %}
+  <a class="br-button secondary small voltar" href="{{ voltar }}" data-tecla="Escape"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span class="longo">Voltar {{ 'a' if rotulo == 'Meus planos' else 'ao' if rotulo == 'painel' else 'à' }} {{ rotulo }}</span><span class="curto">Voltar</span></a>
   {{ link_plano(anterior, '‹ Anterior', 'ArrowLeft') }}
   {{ link_plano(proximo, 'Próximo ›', 'ArrowRight') }}
   <span class="pos">Plano {{ indice + 1 }} de {{ total }}</span>

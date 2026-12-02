@@ -31,6 +31,8 @@ class Revisao:
         self.revisoes = revisoes
         self.usuarios = usuarios
         self.disciplinas = disciplinas
+        # E-mail do revisor designado para o plano, ou None (servicos/colegiado.py; ligado em fabrica.py)
+        self.revisor_designado = None
 
     def assinatura(self, nome):
         """Tamanho e data do PDF atual do plano: o da pasta de planos ou, sem ele, a cópia da validação."""
@@ -81,7 +83,13 @@ class Revisao:
             return ''
         curso = ident['sigla_curso']
         papeis = [p for c, p in self.usuarios.papeis(email) if c == curso and ppc.papel_vale(curso, p)]
-        for chave in PAPEIS_CURSO:  # coordenação primeiro
+        if 'coordenador' in papeis:
+            return PAPEIS_CURSO['coordenador']
+        # Com revisor designado (sorteado ou escolhido pela coordenação), só ele dá o parecer no colegiado
+        designado = self.revisor_designado(nome) if nome is not None and self.revisor_designado else None
+        if designado and designado != email:
+            return ''
+        for chave in PAPEIS_CURSO:
             if chave in papeis:
                 return PAPEIS_CURSO[chave]
         return ''

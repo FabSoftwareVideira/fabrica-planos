@@ -58,7 +58,8 @@ def _usuario():
             govbr = servicos().usuarios.tem_govbr(usuario)
         except Exception:
             govbr = None
-    return {'usuario_email': usuario, 'usuario_nome': nome_usuario, 'usuario_admin': admin,
+    # acesso_admin: vê o Painel (por enquanto só da administração); sem login exigido (uso local), todo acesso
+    return {'usuario_email': usuario, 'usuario_nome': nome_usuario, 'usuario_admin': admin, 'acesso_admin': eh_admin(),
             'usuario_coordenacao': admin or bool(cursos_coordenados()),
             'login_simulado': servicos().cfg.login_simulado, 'usuario_govbr': govbr}
 

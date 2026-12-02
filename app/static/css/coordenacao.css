@@ -63,3 +63,18 @@ h3{font-size:var(--font-size-scale-up-01);margin:0;display:flex;align-items:cent
   .campos li{grid-template-columns:1fr 2.5em}
   .campos .trilho{grid-column:1 / -1;grid-row:2}
 }
+
+/* Revisor designado de cada plano (sorteado ou escolhido) e a troca, na tabela de planos */
+.revisor .nome-revisor{display:block;font-weight:var(--font-weight-semi-bold)}
+.revisor small{display:block;color:var(--gray-60)}
+.trocar-revisor{display:flex;flex-wrap:wrap;gap:var(--spacing-scale-half);align-items:center;margin-top:var(--spacing-scale-half)}
+.trocar-revisor select{font:inherit;font-size:var(--font-size-scale-down-01);height:32px;max-width:220px;padding:0 var(--spacing-scale-base);
+  border:1px solid var(--gray-40);border-radius:var(--surface-rounder-sm);background:var(--background);color:var(--gray-80)}
+
+/* Colegiado (NDE/NDB): membros e inclusão pelo e-mail */
+.membros td small{display:block;color:var(--gray-60)}
+.incluir-membro{display:flex;flex-wrap:wrap;gap:var(--spacing-scale-base);align-items:flex-end;margin-top:var(--spacing-scale-2x)}
+.incluir-membro .br-input{flex:1 1 280px;margin:0}
+.incluir-membro .br-input label{display:block;margin-bottom:var(--spacing-scale-half)}
+.incluir-membro .br-input input{width:100%}
+.incluir-membro select{height:40px}

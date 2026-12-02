@@ -69,8 +69,8 @@ bp = Blueprint('login_simulado', __name__)
 
 
 def _destino():
-    destino = request.values.get('rd', '') or '/dashboard'
-    return destino if destino.startswith('/') and not destino.startswith('//') else '/dashboard'
+    destino = request.values.get('rd', '') or '/meus-planos'
+    return destino if destino.startswith('/') and not destino.startswith('//') else '/meus-planos'
 
 
 def _pagina(erro='', status=200):

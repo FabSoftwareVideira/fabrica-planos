@@ -57,7 +57,7 @@ def destino(valor):
     '//outro-site'."""
     if (not valor or not valor.startswith('/') or valor.startswith('//') or '\\' in valor
             or any(ord(c) < 32 or ord(c) == 127 for c in valor)):
-        return '/dashboard'
+        return '/meus-planos'
     return valor
 
 

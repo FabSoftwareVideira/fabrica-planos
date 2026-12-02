@@ -4,10 +4,10 @@
     usuario_admin e usuario_coordenacao vêm de paginas/comum.py. O título da página fica discreto no
     alto do <main> (templates/_titulo_pagina.html). -#}
 {% include '_barra_utilidade.html' %}
-{% set itens = [] if sem_menu else [('painel', 'Painel', '/dashboard', 'chart-bar')]
+{% set itens = [] if sem_menu else [('meus', 'Meus planos', '/meus-planos', 'folder-open')]
              + ([('coordenacao', 'Coordenação', '/coordenacao', 'chart-pie')] if usuario_coordenacao else [])
-             + ([('administracao', 'Administração', '/administracao', 'cog')] if usuario_admin else [])
-             + [('meus', 'Meus planos', '/meus-planos', 'folder-open')] %}
+             + ([('painel', 'Painel', '/dashboard', 'chart-bar')] if acesso_admin else [])
+             + ([('administracao', 'Administração', '/administracao', 'cog')] if usuario_admin else []) %}
 <header class="br-header cabecalho" id="header" tabindex="-1">
   <div class="container-lg">
     <div class="topo">
@@ -58,9 +58,9 @@
       </nav>
       {#- Na página inicial, Entrar não aparece (os botões de login estão nela); quem já entrou vê Acessar #}
       {% elif ja_logado %}
-      <a class="br-button primary small entrar" href="/dashboard"><i class="fas fa-arrow-right" aria-hidden="true"></i> Acessar</a>
+      <a class="br-button primary small entrar" href="/meus-planos"><i class="fas fa-arrow-right" aria-hidden="true"></i> Acessar</a>
       {% elif request.path != '/' %}
-      <a class="br-button primary small entrar" href="/entrar?rd=/dashboard"><i class="fas fa-sign-in-alt" aria-hidden="true"></i> Entrar</a>
+      <a class="br-button primary small entrar" href="/entrar?rd=/meus-planos"><i class="fas fa-sign-in-alt" aria-hidden="true"></i> Entrar</a>
       {% endif %}
     </div>
   </div>

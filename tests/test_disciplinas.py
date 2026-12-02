@@ -367,7 +367,7 @@ def _local(r):
 def test_so_coordenacao_e_administracao_planejam(app):
     c, _, d = app
     for url in ('/disciplinas', '/disciplinas/novo'):
-        assert c.get(url, headers=NDE).headers['Location'] == '/dashboard'
+        assert c.get(url, headers=NDE).headers['Location'] == '/meus-planos'
     d.criar_planejamento('CC', '2027.1', 'x')
     for etapa in ('fases', 'disciplinas', 'docentes', 'revisao'):
         assert c.get(f'/disciplinas/CC/2027.1/{etapa}', headers=NDE).status_code == 403

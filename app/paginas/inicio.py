@@ -13,7 +13,7 @@ LEGENDA = [('OK', '#168821', 'campo completo'), ('INCOMPLETO', '#a15c00', 'falta
            ('AUSENTE', '#c51d1d', 'campo vazio ou não encontrado')]
 
 
-def contexto(rd='/dashboard', govbr=False, google=True):
+def contexto(rd='/meus-planos', govbr=False, google=True):
     """`rd`: para onde voltar depois do login; `govbr`/`google`: quais botões de login mostrar."""
     from urllib.parse import quote
     return {'passos': PASSOS, 'campos': CAMPOS_COLUNA, 'legenda': LEGENDA,

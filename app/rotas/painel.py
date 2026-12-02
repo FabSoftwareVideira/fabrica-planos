@@ -58,6 +58,8 @@ def revisaveis(idents):
 @bp.get('/dashboard')
 @bp.get('/webhook/dashboard')
 def pagina_dashboard():
+    if not eh_admin():  # por enquanto, o Painel é só da administração; os demais começam em Meus planos
+        return redirect('/meus-planos')
     cfg = servicos().cfg
     execucao, linhas, idents, docentes, revisoes = dados_da_validacao()
     # Nos planos que pode revisar, o card ganha o botão Revisar.
@@ -111,11 +113,13 @@ def revisar():
             aviso = 'desfeita'
         else:
             nome_revisor = nome_exibido()
-            s.revisao.registrar(nome, usuario, nome_revisor, ident, request.form.get('status', ''),
-                                request.form.get('comentario', ''), linha.get('Status Geral', ''))
+            parecer = s.revisao.registrar(nome, usuario, nome_revisor, ident, request.form.get('status', ''),
+                                          request.form.get('comentario', ''), linha.get('Status Geral', ''))
+            if s.colegiado:  # e-mail aos docentes: aprovado (assinar) ou ajustes (nova versão)
+                s.colegiado.parecer_registrado(nome, parecer)
             aviso = 'salva'
     except revisao.Proibido:
-        return texto('Só a coordenação, o NDE ou o NDB do curso do plano podem revisá-lo.', 403)
+        return texto('Só a coordenação do curso e o membro do NDE/NDB designado para o plano podem revisá-lo.', 403)
     except revisao.Invalido:
         aviso = 'incompleta'
     return redirect(f'/relatorio?arquivo={quote(nome)}&aviso={aviso}#revisao', 303)

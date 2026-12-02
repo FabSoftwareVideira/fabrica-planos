@@ -18,6 +18,12 @@
 <main id="main">
   <div class="container-lg py-4">
     {% include '_titulo_pagina.html' %}
+    {% if aviso %}{% set tipo, icone, texto_aviso = aviso %}
+    <div class="br-message {{ tipo }}" role="status">
+      <div class="icon"><i class="fas fa-{{ icone }} fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">{{ texto_aviso }}</span></div>
+    </div>
+    {% endif %}
     {% if not cursos %}
     <p class="msg">Nenhum curso com planos na validação atual.</p>
     {% else %}
@@ -31,6 +37,7 @@
         <a class="br-button secondary small" href="{{ url_zip }}" title="Os PDFs assinados pelos docentes ({{ n_assinados }}), na versão assinada vigente"><i class="fas fa-file-archive" aria-hidden="true"></i> {{ n_assinados }} plano{{ 's' if n_assinados != 1 }} assinado{{ 's' if n_assinados != 1 }} de {{ titulo_periodo }} (zip)</a>
       </div>{% endif %}
     </div>
+    {% if cursos|length > 1 or periodos %}
     <form class="br-card escolha" method="get" action="/coordenacao">
       {% if cursos|length > 1 %}
       <label>Curso <select name="curso" onchange="this.form.periodo.value='';this.form.submit()">
@@ -48,10 +55,39 @@
       {% endif %}
       <noscript><button class="br-button secondary small" type="submit">Ver</button></noscript>
     </form>
+    {% endif %}
 
     {% if not planos %}
-    <p class="msg">Nenhum plano de {{ nome_curso }} na validação atual.</p>
+    {% if passos %}
+    <section class="br-card primeiros-passos">
+      <div class="card-header"><h3><i class="fas fa-flag-checkered" aria-hidden="true"></i> Primeiros passos</h3>
+        <p class="nota">Ainda não há planos de {{ nome_curso }} para acompanhar. Para que os docentes enviem os planos e o {{ colegiado_rotulo }} os revise, a coordenação precisa:</p></div>
+      <div class="card-content">
+        <ol class="passos-guia">
+          {% for p in passos %}
+          <li class="{{ 'feito' if p.feito else 'pendente' }}">
+            <span class="marca" aria-hidden="true">{% if p.feito %}<i class="fas fa-check"></i>{% else %}{{ loop.index }}{% endif %}</span>
+            <div class="passo-corpo">
+              <strong>{{ p.titulo }}</strong>
+              <p>{{ p.texto }}</p>
+              <p class="situacao"><span class="sr-only">{{ 'Feito: ' if p.feito else 'Pendente: ' }}</span>{{ p.situacao }}</p>
+            </div>
+            {% if p.link %}<a class="br-button {{ 'secondary' if p.feito else 'primary' }} small" href="{{ p.link }}">{{ p.acao }}</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
     {% else %}
+    <p class="msg">Nenhum plano de {{ nome_curso }} na validação atual.</p>
+    {% endif %}
+    {% else %}
+    {% if passos and not n_membros %}
+    <div class="br-message warning" role="status">
+      <div class="icon"><i class="fas fa-exclamation-triangle fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">O {{ colegiado_rotulo }} do curso ainda não tem membros: os planos avaliados pela IA ficam sem revisor. <a href="/coordenacao/colegiado?curso={{ curso }}">Incluir membros</a>.</span></div>
+    </div>
+    {% endif %}
     <div class="indicadores">
       <div class="br-card indicador"><div class="rot">Planos</div><div class="num">{{ total }}</div></div>
       {% for s in situacoes %}{% if s.n or s.status != 'ERRO' %}
@@ -107,18 +143,34 @@
       </div>
     </section>
 
-    <section class="br-card">
+    <section class="br-card" id="planos">
       <div class="card-header"><h3><i class="fas fa-file-alt" aria-hidden="true"></i> Planos · {{ titulo_periodo }}</h3>
         <p class="nota">Primeiro os não aprovados, depois os que aguardam revisão.</p></div>
       <div class="card-content tabela">
         <table>
-          <thead><tr><th>Disciplina</th><th>Docente(s)</th><th>Situação</th><th>Revisão</th><th><span class="sr-only">Ações</span></th></tr></thead>
+          <thead><tr><th>Disciplina</th><th>Docente(s)</th><th>Situação</th><th>Revisor designado</th><th>Revisão</th><th><span class="sr-only">Ações</span></th></tr></thead>
           <tbody>
             {% for p in planos %}
             <tr>
               <td><span class="disciplina">{{ p.disciplina }}</span><small>{{ p.codigo }}{% if periodo == 'todos' %} · {{ p.ident.periodo }}{% endif %}</small></td>
               <td>{{ p.docentes|join(', ') }}</td>
               <td>{{ tag_status(p.status) }}</td>
+              {% set d = designacoes.get(p.arquivo) %}
+              <td class="revisor">
+                {% if d %}<span class="nome-revisor">{{ membros[d.revisor_email].nome if d.revisor_email in membros else d.revisor_email }}</span>
+                  <small>{{ 'sorteio' if d.designado_por == 'sorteio' else 'escolhido pela coordenação' }}{% if d.avisado_em %} · avisado em {{ d.avisado_em|data_br }}{% endif %}</small>
+                {% elif not p.revisao %}<span class="aguardando">Sem revisor</span>{% endif %}
+                {% if pode_designar and candidatos.get(p.arquivo) and not p.revisao %}
+                <form class="trocar-revisor" method="post" action="/coordenacao/revisor">
+                  <input type="hidden" name="arquivo" value="{{ p.arquivo }}"><input type="hidden" name="periodo" value="{{ periodo }}">
+                  <label class="sr-only" for="revisor-{{ loop.index }}">Revisor de {{ p.disciplina }}</label>
+                  <select id="revisor-{{ loop.index }}" name="revisor">
+                    {% for e in candidatos[p.arquivo] %}<option value="{{ e }}"{% if d and d.revisor_email == e %} selected{% endif %}>{{ membros[e].nome if e in membros else e }}{% if e in membros %} ({{ membros[e].pendentes }} pendente{{ 's' if membros[e].pendentes != 1 }}){% endif %}</option>{% endfor %}
+                  </select>
+                  <button class="br-button secondary small" type="submit">{{ 'Trocar' if d else 'Designar' }}</button>
+                </form>
+                {% endif %}
+              </td>
               <td>{% if p.revisao %}{{ p.revisao.revisor }} ({{ p.revisao.papel }}){% else %}<span class="aguardando">Aguardando</span>{% endif %}{% if p.assinatura %} <span class="assinado" title="Assinado via gov.br por {{ p.assinatura.signatario }}{% if p.assinatura.aviso %}. Atenção: {{ p.assinatura.aviso }}{% endif %}"><i class="fas fa-file-signature" aria-hidden="true"></i> Assinado{% if p.assinatura.aviso %} <i class="fas fa-exclamation-triangle" aria-label="O nome do certificado não confere"></i>{% endif %}</span>{% endif %}</td>
               <td class="acoes">
                 {% if p.url_revisar %}<a class="revisar" href="{{ p.url_revisar }}"><i class="fas fa-{{ 'edit' if p.revisao else 'user-check' }}" aria-hidden="true"></i> {{ 'Alterar parecer' if p.revisao else 'Revisar' }}</a>{% endif %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{#- Colegiado que revisa os planos do curso: NDE (graduação) ou NDB (integrados). A coordenação inclui os membros
+    pelo e-mail institucional, mesmo antes do primeiro acesso deles, e pode tirá-los a qualquer momento
+    (rotas/coordenacao.py, servicos/colegiado.py). -#}
+
+{% block titulo %}Colegiado · Coordenação · Validação de Planos de Ensino{% endblock %}
+
+{% block estilos %}
+{% include '_ds.html' %}
+  <link rel="stylesheet" href="{{ estatico('css/coordenacao.css') }}">
+{% endblock %}
+
+{% block corpo %}
+{% set titulo_pagina = 'Visão da coordenação' %}{% set pagina_atual = 'coordenacao' %}
+{% include '_cabecalho.html' %}
+{% with aba='colegiado' %}{% include '_abas_coordenacao.html' %}{% endwith %}
+{% set nome_colegiado = rotulos.values()|join(' / ') %}
+
+<main id="main">
+  <div class="container-lg py-4">
+    {% include '_titulo_pagina.html' %}
+    {% if aviso %}{% set tipo, icone, texto_aviso = aviso %}
+    <div class="br-message {{ tipo }}" role="status">
+      <div class="icon"><i class="fas fa-{{ icone }} fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">{{ texto_aviso }}</span></div>
+    </div>
+    {% endif %}
+
+    <div class="topo-curso"><div><h2>{{ nome_colegiado }} · {{ nome_curso }}</h2>
+      <p class="meta-validacao">Quem revisa os planos do curso: {{ 'o NDE, na graduação' if papeis == ('nde',) else ('o NDB, nos cursos integrados' if papeis == ('ndb',) else 'o NDE ou o NDB') }}.</p></div></div>
+    {% if cursos|length > 1 %}
+    <form class="br-card escolha" method="get" action="/coordenacao/colegiado">
+      <label>Curso <select name="curso" onchange="this.form.submit()">
+        {% for sigla, nome_c in cursos %}<option value="{{ sigla }}"{% if sigla == curso %} selected{% endif %}>{{ nome_c }}</option>{% endfor %}
+      </select></label>
+      <noscript><button class="br-button secondary small" type="submit">Ver</button></noscript>
+    </form>
+    {% endif %}
+
+    <section class="br-card">
+      <div class="card-header"><h3><i class="fas fa-users" aria-hidden="true"></i> Membros <span class="contagem">{{ membros|length }}</span></h3>
+        <p class="nota">Quando a IA termina de avaliar um plano, um membro é sorteado para revisá-lo (entre os que têm menos planos pendentes, fora os docentes da disciplina) e recebe um e-mail. Em <a href="/coordenacao?curso={{ curso }}#planos">Situação dos planos</a> você vê e troca o revisor de cada plano.</p></div>
+      <div class="card-content tabela">
+        {% if membros %}
+        <table class="membros">
+          <thead><tr><th>Membro</th><th>Papel</th><th>Planos aguardando o parecer</th><th><span class="sr-only">Ações</span></th></tr></thead>
+          <tbody>
+            {% for m in membros %}
+            <tr>
+              <td>{{ m.nome }}<small>{% if m.nome != m.email %}{{ m.email }} · {% endif %}{% if not m.cadastrado %}ainda não entrou no sistema{% else %}já acessou o sistema{% endif %}</small></td>
+              <td>{{ m.rotulo }}</td>
+              <td>{{ m.pendentes or '–' }}</td>
+              <td class="acoes">
+                <form method="post" action="/coordenacao/colegiado" onsubmit="return confirm('Tirar {{ m.email }} do colegiado?{% if m.pendentes %} Os planos que esperam o parecer dele(a) serão sorteados para outro membro.{% endif %}')">
+                  <input type="hidden" name="curso" value="{{ curso }}"><input type="hidden" name="email" value="{{ m.email }}">
+                  <input type="hidden" name="papel" value="{{ m.papel }}"><input type="hidden" name="acao" value="remover">
+                  <button class="br-button secondary small" type="submit"><i class="fas fa-user-minus" aria-hidden="true"></i> Retirar</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="msg">Nenhum membro ainda. Sem membros, os planos avaliados pela IA ficam sem revisor, e a coordenação recebe um aviso por e-mail.</p>
+        {% endif %}
+
+        <form class="incluir-membro" method="post" action="/coordenacao/colegiado">
+          <input type="hidden" name="curso" value="{{ curso }}"><input type="hidden" name="acao" value="adicionar">
+          <div class="br-input">
+            <label for="email-membro">Incluir membro: digite o nome ou o e-mail institucional</label>
+            <input id="email-membro" name="email" type="email" required autocomplete="off" list="pessoas"
+                   placeholder="nome.sobrenome@{{ dominio }}" pattern="[^@\s]+@{{ dominio|replace('.', '\\.') }}" title="E-mail @{{ dominio }}">
+            {#- Sugestões: usuários do sistema e docentes já vinculados; qualquer outro e-mail institucional também vale -#}
+            <datalist id="pessoas">
+              {% for p in sugestoes %}<option value="{{ p.email }}">{{ p.nome or 'ainda não entrou no sistema' }}</option>{% endfor %}
+            </datalist>
+          </div>
+          {% if papeis|length > 1 %}
+          <div class="br-select"><label for="papel-membro">Papel</label>
+            <select id="papel-membro" name="papel">{% for p in papeis %}<option value="{{ p }}">{{ rotulos[p] }}</option>{% endfor %}</select></div>
+          {% endif %}
+          <button class="br-button primary" type="submit"><i class="fas fa-user-plus" aria-hidden="true"></i> Incluir</button>
+        </form>
+        <p class="nota">A lista sugere quem já usa o sistema ou é docente de alguma disciplina, mas vale qualquer e-mail @{{ dominio }}: quem ainda não entrou no sistema já fica com o papel e, no primeiro acesso, vê os planos que deve revisar.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+{% include '_rodape.html' %}
+{% endblock %}

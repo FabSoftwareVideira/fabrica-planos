@@ -116,3 +116,58 @@ def contexto(execucao, linhas, idents, docentes, revisoes, cursos, curso, period
         'n_assinados': n_assinados,
     })
     return ctx
+
+
+def primeiros_passos(curso, tipo, colegiado, n_membros, planejamentos):
+    """O que a coordenação precisa fazer para os planos do curso chegarem (mostrado enquanto não há planos):
+    montar o colegiado, planejar e publicar as disciplinas, vincular os docentes e esperar os envios.
+    `colegiado`: 'NDE' ou 'NDB'; `planejamentos`: os do curso, do mais recente (Disciplinas.planejamentos)."""
+    unidade = 'ano' if tipo == 'anual' else 'semestre'
+    publicado = next((p for p in planejamentos if p['situacao'] == 'publicado'), None)
+    rascunho = next((p for p in planejamentos if p['situacao'] != 'publicado'), None)
+    atual = publicado or rascunho
+    passos = [{
+        'titulo': f'Monte o {colegiado} do curso',
+        'texto': f'Inclua pelo e-mail institucional os membros do {colegiado}, mesmo quem ainda não entrou no sistema. '
+                 'Cada plano avaliado pela IA é sorteado para um deles revisar.',
+        'feito': n_membros > 0,
+        'situacao': f'{n_membros} membro{"s" if n_membros != 1 else ""}' if n_membros else 'Nenhum membro ainda',
+        'link': f'/coordenacao/colegiado?curso={curso}', 'acao': 'Ver membros' if n_membros else 'Incluir membros',
+    }]
+    if publicado:
+        n = publicado['disciplinas']
+        situacao = f'{publicado["periodo"]} publicado ({n} disciplina{"s" if n != 1 else ""})'
+        link, acao = '/disciplinas', 'Ver planejamentos'
+    elif rascunho:
+        situacao = f'Rascunho de {rascunho["periodo"]} ainda não publicado: os docentes ainda não veem as disciplinas'
+        link, acao = f'/disciplinas/{curso}/{rascunho["periodo"]}/revisao', 'Continuar e publicar'
+    else:
+        situacao, link, acao = 'Nenhum período planejado', f'/disciplinas/novo?curso={curso}', f'Planejar o {unidade}'
+    passos.append({
+        'titulo': f'Planeje as disciplinas do {unidade}',
+        'texto': f'A partir da matriz do PPC, escolha as {"séries" if tipo == "anual" else "fases"} que terão turma, '
+                 'ajuste as disciplinas e publique.',
+        'feito': bool(publicado), 'situacao': situacao, 'link': link, 'acao': acao,
+    })
+    sem_docente = atual['sem_docente'] if atual else 0
+    passos.append({
+        'titulo': 'Vincule os docentes de cada disciplina',
+        'texto': 'Pelo e-mail institucional. Cada docente vê as suas disciplinas em Meus planos, mesmo no primeiro acesso.',
+        'feito': bool(atual and atual['disciplinas'] and not sem_docente),
+        'situacao': ('Planeje as disciplinas primeiro' if not atual or not atual['disciplinas'] else
+                     f'{sem_docente} disciplina{"s" if sem_docente != 1 else ""} sem docente' if sem_docente else
+                     'Todas as disciplinas têm docente'),
+        'link': f'/disciplinas/{curso}/{atual["periodo"]}/docentes' if atual and atual['disciplinas'] else '',
+        'acao': 'Vincular docentes',
+    })
+    enviados = publicado['enviados'] if publicado else 0
+    passos.append({
+        'titulo': 'Os docentes enviam os planos',
+        'texto': 'Cada docente envia o PDF do plano em Meus planos. A IA avalia, um membro do colegiado é sorteado e '
+                 'recebe um e-mail para revisar; aprovado, o docente assina com o gov.br. Os planos aparecem aqui.',
+        'feito': enviados > 0,
+        'situacao': (f'{enviados} de {publicado["disciplinas"]} planos enviados' if publicado else
+                     'Depois de publicar as disciplinas'),
+        'link': '', 'acao': '',
+    })
+    return passos

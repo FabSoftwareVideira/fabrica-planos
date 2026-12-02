@@ -236,6 +236,32 @@ class Usuarios:
                         'ON CONFLICT DO NOTHING', (email, curso, papel))
             return True
 
+    def membros(self, curso, papeis=None):
+        """[(email, papel)] de quem tem papel no curso (cadastrado ou não), opcionalmente só destes papéis."""
+        with self._conexao() as con:
+            linhas = con.execute('SELECT email, papel FROM papeis_curso WHERE curso = %s ORDER BY papel, email',
+                                 (curso,)).fetchall()
+        return [(l['email'], l['papel']) for l in linhas if papeis is None or l['papel'] in papeis]
+
+    def sugestoes(self):
+        """[{'email', 'nome'}] para escolher pessoas pelo nome ou e-mail (autocompletar): os usuários ativos e os
+        docentes já vinculados a disciplinas, mesmo os que ainda não entraram no sistema (sem nome)."""
+        with self._conexao() as con:
+            docentes = con.execute("SELECT to_regclass('oferta_docentes') AS t").fetchone()['t']
+            consulta = 'SELECT email, nome FROM usuarios WHERE ativo = 1'
+            if docentes:
+                consulta += (" UNION SELECT DISTINCT email, '' FROM oferta_docentes "
+                             'WHERE email NOT IN (SELECT email FROM usuarios)')
+            linhas = con.execute(f'SELECT email, nome FROM ({consulta}) AS p ORDER BY nome = \'\', lower(nome), email')
+            return [{'email': l['email'], 'nome': l['nome']} for l in linhas]
+
+    def adicionar_membro(self, email, curso, papel):
+        """Dá o papel no curso pelo e-mail, mesmo a quem ainda não entrou no sistema (a coordenação monta o
+        NDE/NDB antes do primeiro acesso dos membros). Devolve False se já tinha o papel."""
+        with self._trava, self._conexao() as con:
+            return con.execute('INSERT INTO papeis_curso (email, curso, papel) VALUES (%s, %s, %s) '
+                               'ON CONFLICT DO NOTHING', (email, curso, papel)).rowcount > 0
+
     def remover_papel(self, email, curso, papel):
         with self._trava, self._conexao() as con:
             return con.execute('DELETE FROM papeis_curso WHERE email = %s AND curso = %s AND papel = %s',

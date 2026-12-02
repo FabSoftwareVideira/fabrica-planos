@@ -92,3 +92,16 @@ h2{font-size:var(--font-size-scale-up-02);margin:0}
 /* Assinatura bloqueada pelo nível da conta gov.br (bronze ou desconhecido) */
 .assinatura .aviso-nivel{display:flex;gap:var(--spacing-scale-base);align-items:baseline}
 .assinatura .aviso-nivel .fa-exclamation-triangle{color:var(--texto-aviso-medio)}
+
+/* Membro do NDE/NDB: aviso do sorteio e os planos que esperam o parecer */
+.aviso-colegiado{border-left:4px solid var(--interactive)}
+.aviso-colegiado h2{display:flex;align-items:center;gap:var(--spacing-scale-base);font-size:var(--font-size-scale-up-01)}
+.aviso-colegiado h3{font-size:var(--font-size-scale-base);margin:var(--spacing-scale-2x) 0 var(--spacing-scale-base)}
+.aviso-colegiado p{margin:var(--spacing-scale-base) 0 0;color:var(--gray-70)}
+.aviso-colegiado .nada{font-size:var(--font-size-scale-down-01);color:var(--gray-60)}
+.para-revisar{list-style:none;margin:0;padding:0}
+.para-revisar li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-scale-base);
+  padding:var(--spacing-scale-base) 0;border-top:1px solid var(--gray-10)}
+.para-revisar small{display:block;color:var(--gray-60);font-size:var(--font-size-scale-down-01)}
+.primeiros-passos h2{display:flex;align-items:center;gap:var(--spacing-scale-base)}
+.primeiros-passos .nota{margin:var(--spacing-scale-half) 0 0;color:var(--gray-60);font-size:var(--font-size-scale-down-01)}

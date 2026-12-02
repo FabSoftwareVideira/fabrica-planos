@@ -27,7 +27,7 @@ def test_destino_do_login_so_neste_site():
     from app.rotas.govbr import destino
     for ruim in ('//evil.com', '/\evil.com', '/\t/evil.com', '/\n/evil.com', '/\r/evil.com', '/\x00x',
                  '/\x7f/evil.com', 'https://evil.com', 'evil.com', '', None):
-        assert destino(ruim) == '/dashboard', repr(ruim)
+        assert destino(ruim) == '/meus-planos', repr(ruim)
     for bom in ('/meus-planos', '/relatorio?arquivo=a.pdf', '/transparencia/12'):
         assert destino(bom) == bom
 
