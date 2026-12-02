@@ -7,7 +7,7 @@ const CORES = { OK: '#168821', PENDENTE: '#a15c00', INCOMPLETO: '#a15c00' };
 const ROTULOS_REVISAO = { OK: 'Aprovado', PENDENTE: 'Ajustes necessários', REPROVADO: 'Reprovado' };
 let timerLista, planos = [], periodoEscolhido = '', filtro = '', busca = '', voltarPara = '';
 const abertos = new Set();  // disciplinas abertas (oferta_id), mantidas quando a lista recarrega
-const ETAPAS = [['fazer', 'A fazer'], ['andamento', 'Em andamento'], ['assinados', 'Assinados'], ['todas', 'Todas']];
+const ETAPAS = [['todas', 'Todas'], ['fazer', 'A fazer'], ['andamento', 'Em andamento'], ['assinados', 'Assinados']];
 const BUSCA_A_PARTIR_DE = 7;  // com mais disciplinas no período que isso, aparece a busca
 
 function selo(texto, cor) { const s = document.createElement('span'); s.className = 'br-tag status-plano'; s.style.background = cor; s.textContent = texto; return s; }
@@ -328,7 +328,7 @@ function escolher(per) {
 // Filtros por etapa (com a contagem) e a busca, quando o período tem muitas disciplinas
 function desenharFiltros(doPeriodo) {
   const conta = e => e === 'todas' ? doPeriodo.length : doPeriodo.filter(p => etapa(p) === e).length;
-  if (!filtro) filtro = conta('fazer') ? 'fazer' : 'todas';
+  if (!filtro) filtro = 'todas';  // todas as disciplinas por padrão; os filtros por etapa são opcionais
   const area = $('filtros');
   area.hidden = doPeriodo.length < 2;
   const botoes = ETAPAS.map(([e, rotulo]) => {
