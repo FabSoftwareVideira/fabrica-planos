@@ -123,3 +123,19 @@ h3{font-size:var(--font-size-scale-up-01);margin:0;display:flex;align-items:cent
 .lembrete .destinatarios ul{margin:var(--spacing-scale-base) 0 0;padding-left:var(--spacing-scale-3x);max-height:160px;overflow:auto}
 @media (max-width:767px){.planos-coord thead{display:none}.planos-coord tr{display:block;padding:var(--spacing-scale-base) 0;border-bottom:1px solid var(--gray-10)}
   .planos-coord td{display:block;border:0;padding:2px 0}}
+
+/* E-mails do curso: uma chave (liga/desliga) por tipo de e-mail */
+.tipos-email{list-style:none;margin:0;padding:0}
+.tipos-email li{padding:var(--spacing-scale-2x) 0;border-top:1px solid var(--gray-10)}
+.tipos-email li:first-child{border-top:0;padding-top:0}
+.chave-email{display:flex;align-items:flex-start;gap:var(--spacing-scale-2x);cursor:pointer;margin:0}
+.chave-email input{position:absolute;opacity:0;width:1px;height:1px}
+.trilho-chave{flex:none;position:relative;width:44px;height:24px;margin-top:2px;border-radius:12px;background:var(--gray-20);transition:background .15s}
+.trilho-chave::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--background);
+  box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.chave-email input:checked+.trilho-chave{background:var(--interactive)}
+.chave-email input:checked+.trilho-chave::after{transform:translateX(20px)}
+.chave-email input:focus-visible+.trilho-chave{outline:2px solid var(--focus-color,#c2850c);outline-offset:2px}
+.texto-chave small{display:block;color:var(--gray-60);font-size:var(--font-size-scale-down-01);margin-top:2px}
+.acoes-emails{display:flex;flex-wrap:wrap;gap:var(--spacing-scale-base);justify-content:flex-end;margin-top:var(--spacing-scale-2x)}
+.lembrete-info{font-size:var(--font-size-scale-down-01);color:var(--gray-60);align-self:center}

@@ -6,6 +6,7 @@ from flask import Flask
 
 from . import rotas
 from .paginas import comum as paginas
+from .armazenamento.config_emails import ConfigEmails
 from .armazenamento.designacoes import Designacoes
 from .armazenamento.ofertas import Ofertas
 from .armazenamento.pareceres import Pareceres
@@ -41,6 +42,7 @@ class Servicos:
     transparencia: Transparencia = None
     colegiado: Colegiado = None
     avisos: Avisos = None
+    config_emails: ConfigEmails = None
 
 
 def criar_app(cfg=None, executar=None):
@@ -68,16 +70,18 @@ def criar_app(cfg=None, executar=None):
     designacoes = Designacoes(banco)
     pareceres = Pareceres(banco)  # histórico de todos os pareceres, por plano e versão
     correio = Correio(cfg)
-    colegiado = Colegiado(cfg, usuarios, disciplinas, revisao, designacoes, correio, pareceres=pareceres)
-    avisos = Avisos(cfg, disciplinas, usuarios, correio)  # e-mails aos docentes: publicação e lembrete
+    config_emails = ConfigEmails(banco)  # a coordenação liga e desliga cada tipo de e-mail do curso
+    colegiado = Colegiado(cfg, usuarios, disciplinas, revisao, designacoes, correio, pareceres=pareceres,
+                          config_emails=config_emails)
+    avisos = Avisos(cfg, disciplinas, usuarios, correio, config_emails)  # e-mails aos docentes: publicação e lembrete
     validador.ao_avaliar = colegiado.plano_avaliado
     revisao.revisor_designado = colegiado.revisor_designado
     # Depois de restaurar um backup, as tabelas voltam como estavam nele: reaplica esquemas e migrações
     backup.ao_restaurar = [usuarios.preparar_esquema, disciplinas.ofertas.preparar_esquema,
                            revisoes.preparar_esquema, versoes.preparar_esquema, designacoes.preparar_esquema,
-                           pareceres.preparar_esquema]
+                           pareceres.preparar_esquema, config_emails.preparar_esquema]
     app.extensions['servicos'] = Servicos(cfg, validador, planos, usuarios, revisao, assinaturas, backup, disciplinas,
-                                          transparencia, colegiado, avisos)
+                                          transparencia, colegiado, avisos, config_emails)
     limites.iniciar(app, cfg.limites)  # limite de requisições (Flask-Limiter, app/limites.py)
     paginas.registrar(app)
     rotas.registrar(app)

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{#- E-mails do curso (rotas/coordenacao.py): a coordenação liga e desliga cada tipo de e-mail que o sistema envia
+    (armazenamento/config_emails.py). Desligado, o fluxo continua igual; só o e-mail deixa de sair. -#}
+
+{% block titulo %}E-mails · Coordenação · Validação de Planos de Ensino{% endblock %}
+
+{% block estilos %}
+{% include '_ds.html' %}
+  <link rel="stylesheet" href="{{ estatico('css/coordenacao.css') }}">
+{% endblock %}
+
+{% block corpo %}
+{% set titulo_pagina = 'Visão da coordenação' %}{% set pagina_atual = 'coordenacao' %}
+{% include '_cabecalho.html' %}
+{% with aba='emails' %}{% include '_abas_coordenacao.html' %}{% endwith %}
+
+<main id="main">
+  <div class="container-lg py-4">
+    {% include '_titulo_pagina.html' %}
+    {% if aviso %}{% set tipo, icone, texto_aviso = aviso %}
+    <div class="br-message {{ tipo }}" role="status">
+      <div class="icon"><i class="fas fa-{{ icone }} fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">{{ texto_aviso }}</span></div>
+    </div>
+    {% endif %}
+    {% if not smtp %}
+    <div class="br-message info" role="status">
+      <div class="icon"><i class="fas fa-info-circle fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">O servidor de e-mail (SMTP) não está configurado: por enquanto, nenhum e-mail sai do sistema, mesmo os ligados aqui.</span></div>
+    </div>
+    {% endif %}
+
+    <div class="topo-curso"><div><h2>E-mails · {{ nome_curso }}</h2>
+      <p class="meta-validacao">Escolha quais e-mails automáticos o sistema envia neste curso. Desligado, o fluxo continua igual (sorteio do revisor, pareceres, listas nas telas); só o e-mail deixa de sair.</p></div></div>
+    {% if cursos|length > 1 %}
+    <form class="br-card escolha" method="get" action="/coordenacao/emails">
+      <label>Curso <select name="curso" onchange="this.form.submit()">
+        {% for sigla, nome_c in cursos %}<option value="{{ sigla }}"{% if sigla == curso %} selected{% endif %}>{{ nome_c }}</option>{% endfor %}
+      </select></label>
+      <noscript><button class="br-button secondary small" type="submit">Ver</button></noscript>
+    </form>
+    {% endif %}
+
+    <form class="br-card" method="post" action="/coordenacao/emails">
+      <input type="hidden" name="curso" value="{{ curso }}">
+      <div class="card-content">
+        <ul class="tipos-email">
+          {% for t in tipos %}
+          <li>
+            <label class="chave-email" for="email-{{ t.chave }}">
+              <input type="checkbox" id="email-{{ t.chave }}" name="ligado" value="{{ t.chave }}"{% if t.ligado %} checked{% endif %}>
+              <span class="trilho-chave" aria-hidden="true"></span>
+              <span class="texto-chave"><strong>{{ t.rotulo }}</strong><small>{{ t.descricao }}</small></span>
+            </label>
+          </li>
+          {% endfor %}
+        </ul>
+        <div class="acoes-emails">
+          <button class="br-button secondary small" type="button" onclick="this.form.querySelectorAll('[name=ligado]').forEach(c => c.checked = false)"><i class="fas fa-bell-slash" aria-hidden="true"></i> Desligar todos</button>
+          <button class="br-button secondary small" type="button" onclick="this.form.querySelectorAll('[name=ligado]').forEach(c => c.checked = true)"><i class="fas fa-bell" aria-hidden="true"></i> Ligar todos</button>
+          <button class="br-button primary" type="submit"><i class="fas fa-save" aria-hidden="true"></i> Salvar</button>
+        </div>
+        {% if config.alterado_em %}<p class="nota">Alterado em {{ config.alterado_em|data_br }}{% if config.alterado_por %} por {{ config.alterado_por }}{% endif %}.</p>{% endif %}
+      </div>
+    </form>
+  </div>
+</main>
+
+{% include '_rodape.html' %}
+{% endblock %}

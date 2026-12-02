@@ -10,7 +10,8 @@ from flask import Blueprint, redirect, render_template, request, send_file
 from ..armazenamento.usuarios import PAPEIS_CURSO
 from ..paginas import coordenacao
 from ..paginas import meus_planos
-from ..servicos.avisos import CAMPOS_LEMBRETE, Invalido as AvisoInvalido
+from ..armazenamento.config_emails import TIPOS as TIPOS_EMAIL
+from ..servicos.avisos import CAMPOS_LEMBRETE, Invalido as AvisoInvalido, LembreteDesligado, LembreteJaEnviado
 from ..servicos.colegiado import Invalido
 from .comum import cursos_coordenados, eh_admin, email, mesma_origem, servicos, texto
 from .painel import dados_da_validacao, revisaveis
@@ -123,7 +124,11 @@ def pagina():
         ctx['lembrete'] = {'destinatarios': [{'nome': nomes.get(e, e), 'disciplinas': [o['nome'] for o in os_]}
                                              for e, os_ in sorted(sem_plano.items(), key=lambda par: nomes.get(par[0], par[0]))],
                            'prazo': prazo, 'assunto': assunto, 'mensagem': mensagem,
-                           'campos': ', '.join(CAMPOS_LEMBRETE)}
+                           'campos': ', '.join(CAMPOS_LEMBRETE),
+                           # Desligado pela coordenação, ou já enviado hoje (no máximo um por dia)
+                           'desligado': not s.config_emails.ativo(curso, 'lembrete'),
+                           'hoje': s.config_emails.lembrete_hoje(curso, periodo) if periodo else None,
+                           'ultimo': s.config_emails.ultimo_lembrete(curso, periodo) if periodo else None}
     return render_template('coordenacao.html', **ctx)
 
 
@@ -146,6 +151,10 @@ def lembrete():
         n = servicos().avisos.lembrar(curso, periodo, request.form.get('assunto'), request.form.get('mensagem'),
                                       request.form.get('prazo', ''), email() or 'coordenação')
         voltar.update(aviso='lembrete', n=n)
+    except LembreteJaEnviado:
+        voltar['aviso'] = 'lembrete_hoje'
+    except LembreteDesligado:
+        voltar['aviso'] = 'lembrete_desligado'
     except AvisoInvalido:
         voltar['aviso'] = 'lembrete_invalido'
     return redirect(f'/coordenacao?{urlencode(voltar)}', 303)
@@ -161,6 +170,9 @@ AVISOS = {
                                             'aprovação (você pode trocar o revisor em Situação dos planos).'),
     'invalido': ('danger', 'times-circle', 'E-mail inválido: use o e-mail institucional.'),
     'lembrete_invalido': ('danger', 'times-circle', 'Lembrete não enviado: preencha o assunto, a mensagem e uma data limite válida.'),
+    'lembrete_hoje': ('warning', 'exclamation-triangle', 'Lembrete não enviado: já houve um lembrete hoje neste período (o limite é um por dia).'),
+    'lembrete_desligado': ('warning', 'exclamation-triangle', 'Lembrete não enviado: o e-mail de lembrete está desligado em Coordenação → E-mails.'),
+    'emails': ('success', 'check-circle', 'Configuração de e-mails do curso salva.'),
 }
 
 
@@ -279,3 +291,30 @@ def zip_assinados():
     arquivo.seek(0)
     return send_file(arquivo, mimetype='application/zip', as_attachment=True,
                      download_name=f"planos-assinados-{_slug(curso)}-{periodo or 'todos'}.zip")
+
+
+@bp.get('/coordenacao/emails')
+def emails():
+    """Quais e-mails o sistema envia no curso: a coordenação liga e desliga cada tipo (todos ligados por padrão)."""
+    cursos = _cursos_gerenciaveis()
+    if not cursos:
+        return redirect('/meus-planos')
+    curso = request.args.get('curso', '')
+    curso = curso if curso in cursos else next(iter(cursos))
+    s = servicos()
+    config = s.config_emails.obter(curso)
+    tipos = [{'chave': t, 'rotulo': r, 'descricao': d, 'ligado': t not in config['desligados']} for t, r, d in TIPOS_EMAIL]
+    return render_template('coordenacao_emails.html', cursos=list(cursos.items()), curso=curso, nome_curso=cursos[curso],
+                           tipos=tipos, config=config, smtp=s.colegiado.correio.ativo,
+                           aviso=AVISOS.get(request.args.get('aviso', '')))
+
+
+@bp.post('/coordenacao/emails')
+def salvar_emails():
+    curso = request.form.get('curso', '')
+    if not mesma_origem():
+        return texto('Origem inválida', 403)
+    if not _pode_gerenciar(curso):
+        return texto('Só a coordenação do curso (ou a administração) configura os e-mails dele.', 403)
+    servicos().config_emails.salvar(curso, request.form.getlist('ligado'), email() or 'coordenação')
+    return redirect(f'/coordenacao/emails?{urlencode({"curso": curso, "aviso": "emails"})}', 303)

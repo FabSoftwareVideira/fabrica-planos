@@ -31,7 +31,8 @@ class Invalido(Exception):
 
 
 class Colegiado:
-    def __init__(self, cfg, usuarios, disciplinas, revisao, designacoes, correio, sortear=random.choice, pareceres=None):
+    def __init__(self, cfg, usuarios, disciplinas, revisao, designacoes, correio, sortear=random.choice, pareceres=None,
+                 config_emails=None):
         self.cfg = cfg
         self.usuarios = usuarios
         self.disciplinas = disciplinas
@@ -40,6 +41,7 @@ class Colegiado:
         self.correio = correio
         self._sortear = sortear
         self.pareceres = pareceres
+        self.config_emails = config_emails  # tipos de e-mail que a coordenação desligou no curso
 
     # Membros ------------------------------------------------------------------------------------------
 
@@ -231,7 +233,16 @@ class Colegiado:
         u = self.usuarios.obter(email)
         return (u or {}).get('nome') or email
 
+    def _pode_enviar(self, curso, tipo):
+        """A coordenação do curso não desligou este tipo de e-mail (Coordenação → E-mails)."""
+        if self.config_emails and not self.config_emails.ativo(curso, tipo):
+            log.info('E-mail "%s" desligado pela coordenação de %s: não enviado', tipo, curso)
+            return False
+        return True
+
     def _avisar_revisor(self, d, oferta, status_ia, nova_versao):
+        if not self._pode_enviar(oferta['curso'], 'revisor'):
+            return
         disciplina, curso = self._descricao(oferta)
         docentes = ', '.join(n['nome'] for n in self.disciplinas.nomes(oferta['docentes'])) or '—'
         nucleo = self._nucleo(oferta['curso'])
@@ -252,6 +263,8 @@ class Colegiado:
         self.correio.enviar(d['revisor_email'], assunto, texto)
 
     def _avisar_sem_membros(self, oferta, arquivo):
+        if not self._pode_enviar(oferta['curso'], 'sem_revisor'):
+            return
         disciplina, curso = self._descricao(oferta)
         coordenacao = [e for e, _ in self.usuarios.membros(oferta['curso'], ('coordenador',))]
         nucleo = self._nucleo(oferta['curso'])
@@ -269,6 +282,8 @@ class Colegiado:
             self.pareceres.registrar(arquivo, versao, revisao)
         oferta = self.disciplinas.do_arquivo(arquivo)
         if not oferta or not oferta['docentes']:
+            return
+        if not self._pode_enviar(oferta['curso'], 'parecer'):
             return
         disciplina, curso = self._descricao(oferta)
         revisor = revisao.get('revisor_nome') or revisao.get('revisor_email')

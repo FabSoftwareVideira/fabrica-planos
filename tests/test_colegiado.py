@@ -330,6 +330,8 @@ def test_lembrete_aos_docentes_sem_plano(app):
     dados = {'curso': 'CC', 'periodo': '2027.1', 'prazo': '2027-03-15', 'assunto': 'Planos de {curso}',
              'mensagem': 'Prezado(a) {nome}, faltam: {disciplinas}. Prazo: {prazo}.'}
     assert c.post('/coordenacao/lembrete', headers=FULANO, data=dados).status_code == 403
+    assert 'aviso=lembrete_invalido' in c.post('/coordenacao/lembrete', headers=COORD,
+                                               data={**dados, 'mensagem': ' '}).headers['Location']
     r = c.post('/coordenacao/lembrete', headers=COORD, data=dados)
     assert 'aviso=lembrete' in r.headers['Location'] and 'n=1' in r.headers['Location']
     [(assunto, texto)] = _caixa(enviados, 'fulano@ifc.edu.br')  # beltrano já enviou
@@ -338,8 +340,11 @@ def test_lembrete_aos_docentes_sem_plano(app):
     assert texto.startswith('[E-mail automático')
     html = c.get('/coordenacao?curso=CC&periodo=2027.1', headers=COORD).get_data(as_text=True)
     assert 'prazo para o envio dos planos: <strong>15/03/2027</strong>' in html
-    assert 'aviso=lembrete_invalido' in c.post('/coordenacao/lembrete', headers=COORD,
-                                               data={**dados, 'mensagem': ' '}).headers['Location']
+    # Um lembrete por dia em cada período
+    assert 'Lembrete enviado hoje às' in html and '<dialog id="lembrete"' not in html
+    enviados.clear()
+    assert 'aviso=lembrete_hoje' in c.post('/coordenacao/lembrete', headers=COORD, data=dados).headers['Location']
+    assert enviados == []
 
 
 def test_periodo_sem_planos_e_filtro_por_etapa(app):
@@ -374,3 +379,30 @@ def test_revisor_que_comecou_fica_com_o_plano(app):
     # Só a coordenação troca
     c.post('/coordenacao/revisor', headers=COORD, data={'arquivo': nome, 'revisor': 'nde.b@ifc.edu.br'})
     assert s.colegiado.revisor_designado(nome) == 'nde.b@ifc.edu.br'
+
+
+def test_coordenacao_liga_e_desliga_os_emails_do_curso(app):
+    c, s, enviados = app
+    html = c.get('/coordenacao/emails?curso=CC', headers=COORD).get_data(as_text=True)
+    assert html.count('name="ligado"') == 5 and html.count(' checked') == 5  # todos ligados por padrão
+    assert c.post('/coordenacao/emails', headers=FULANO, data={'curso': 'CC'}).status_code == 403
+    # Só o e-mail de parecer fica ligado
+    r = c.post('/coordenacao/emails', headers=COORD, data={'curso': 'CC', 'ligado': ['parecer']})
+    assert 'aviso=emails' in r.headers['Location']
+    assert s.config_emails.obter('CC')['desligados'] == {'publicacao', 'lembrete', 'revisor', 'sem_revisor'}
+
+    _planejar(s)
+    c.post('/disciplinas/CC/2027.1/publicar', headers=COORD, data={'confirmo': '1'})
+    assert enviados == []  # publicação desligada
+    c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'CC', 'email': 'nde.a@ifc.edu.br'})
+    oferta = dar_disciplina(c, 'fulano@ifc.edu.br')
+    enviar_plano(c, oferta, _pdf(), cab=FULANO)
+    assert s.colegiado.revisor_designado(oferta['arquivo']) == 'nde.a@ifc.edu.br'  # o sorteio continua
+    assert enviados == []  # mas o e-mail ao revisor não sai
+    c.post('/revisao', headers=NDE_A, data={'arquivo': oferta['arquivo'], 'status': 'OK', 'comentario': 'ok'})
+    assert [m['To'] for m in enviados] == ['fulano@ifc.edu.br']  # parecer continua ligado
+    r = c.post('/coordenacao/lembrete', headers=COORD, data={'curso': 'CC', 'periodo': '2027.1', 'assunto': 'a',
+                                                             'mensagem': 'b'})
+    assert 'aviso=lembrete_desligado' in r.headers['Location']
+    html = c.get('/coordenacao?curso=CC&periodo=2027.1', headers=COORD).get_data(as_text=True)
+    assert 'Lembrete desligado em' in html

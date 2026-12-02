@@ -37,7 +37,14 @@
       </div>
       <div class="acoes-topo">
         {% if pode_designar and lembrete and lembrete.destinatarios %}
+        {% if lembrete.desligado %}
+        <span class="lembrete-info"><i class="fas fa-bell-slash" aria-hidden="true"></i> Lembrete desligado em <a href="/coordenacao/emails?curso={{ curso }}">E-mails</a></span>
+        {% elif lembrete.hoje %}
+        <button class="br-button primary small" type="button" disabled title="O limite é um lembrete por dia em cada período"><i class="fas fa-check" aria-hidden="true"></i> Lembrete enviado hoje às {{ lembrete.hoje.enviado_em[11:16] }}</button>
+        {% else %}
         <button class="br-button primary small" type="button" onclick="document.getElementById('lembrete').showModal()"><i class="fas fa-paper-plane" aria-hidden="true"></i> Lembrar quem não enviou ({{ lembrete.destinatarios|length }})</button>
+        {% endif %}
+        {% if lembrete.ultimo and not lembrete.hoje %}<span class="lembrete-info">Último lembrete: {{ lembrete.ultimo.enviado_em|data_br }}</span>{% endif %}
         {% endif %}
         {% if url_zip %}<a class="br-button secondary small" href="{{ url_zip }}" title="Os PDFs assinados pelos docentes, na versão assinada vigente"><i class="fas fa-file-archive" aria-hidden="true"></i> {{ n_assinados }} assinado{{ 's' if n_assinados != 1 }} (zip)</a>{% endif %}
       </div>
@@ -196,7 +203,7 @@
     </div>
     {% endif %}
 
-    {% if pode_designar and lembrete and lembrete.destinatarios %}
+    {% if pode_designar and lembrete and lembrete.destinatarios and not lembrete.desligado and not lembrete.hoje %}
     {#- Lembrete aos docentes sem plano enviado: mensagem padrão (curso, período e data limite), que a coordenação ajusta -#}
     <dialog id="lembrete" class="br-modal lembrete" aria-labelledby="titulo-lembrete">
       <form method="post" action="/coordenacao/lembrete">

@@ -21,6 +21,14 @@ class Invalido(Exception):
     pass
 
 
+class LembreteDesligado(Invalido):
+    """A coordenação desligou o e-mail de lembrete no curso."""
+
+
+class LembreteJaEnviado(Invalido):
+    """Já houve um lembrete hoje neste curso e período (o limite é um por dia)."""
+
+
 def data_br(valor):
     """'2026-12-20' -> '20/12/2026' ('' se vazia ou inválida)."""
     try:
@@ -30,8 +38,9 @@ def data_br(valor):
 
 
 class Avisos:
-    def __init__(self, cfg, disciplinas, usuarios, correio):
+    def __init__(self, cfg, disciplinas, usuarios, correio, config_emails=None):
         self.cfg = cfg
+        self.config_emails = config_emails  # tipos de e-mail ligados no curso e registro dos lembretes
         self.disciplinas = disciplinas
         self.usuarios = usuarios
         self.correio = correio
@@ -68,6 +77,9 @@ class Avisos:
     def publicacao(self, curso, periodo, somente=None):
         """Avisa os docentes das disciplinas publicadas. `somente`: {email: {ids de oferta}} para avisar só esses
         vínculos (docente incluído depois da publicação). Devolve quantos docentes foram avisados."""
+        if self.config_emails and not self.config_emails.ativo(curso, 'publicacao'):
+            log.info('E-mail de publicação desligado pela coordenação de %s: não enviado', curso)
+            return 0
         ofertas = self.disciplinas.ofertas.listar(curso=curso, periodo=periodo)
         por = self._por_docente(ofertas)
         if somente is not None:
@@ -113,6 +125,10 @@ class Avisos:
     def lembrar(self, curso, periodo, assunto, texto, prazo, por=''):
         """Envia o lembrete a quem ainda não enviou o plano, trocando os campos da mensagem por docente, e guarda a
         data limite no planejamento. Devolve quantos docentes receberam."""
+        if self.config_emails and not self.config_emails.ativo(curso, 'lembrete'):
+            raise LembreteDesligado('O e-mail de lembrete está desligado neste curso.')
+        if self.config_emails and self.config_emails.lembrete_hoje(curso, periodo):
+            raise LembreteJaEnviado('Já foi enviado um lembrete hoje neste período.')
         assunto, texto = (assunto or '').strip()[:200], (texto or '').strip()[:5000]
         if not assunto or not texto:
             raise Invalido('Preencha o assunto e a mensagem.')
@@ -130,5 +146,7 @@ class Avisos:
             for campo, valor in valores.items():
                 corpo, titulo_msg = corpo.replace(campo, valor), titulo_msg.replace(campo, valor)
             self.correio.enviar(email, titulo_msg, corpo)
+        if self.config_emails:
+            self.config_emails.registrar_lembrete(curso, periodo, por, len(pendentes))
         log.info('Lembrete de %s %s (%s): %d docente(s)', curso, periodo, por, len(pendentes))
         return len(pendentes)
