@@ -33,10 +33,38 @@ def pagina():
     ctx = meus_planos.contexto(email(), cfg.pdf_max_mb, cfg.assinatura_api_ativa,
                                homologacao=cfg.assinatura_ambiente == 'homologacao', nivel=nivel)
     ctx['tem_disciplinas'] = bool(s.disciplinas.do_professor(_dono()))
-    ctx['validar_meus'] = ctx['tem_disciplinas']  # sem disciplina, não há o que validar
     ctx['colegiados'] = s.colegiado.colegiados_de(email()) if email() else []
-    ctx['para_revisar'] = s.colegiado.para_revisar(email()) if email() else []
+    ctx.update(_avaliacoes(s, request.args.get('periodo', ''), ctx['destaques']))
+    # Abas: "Meus planos" (como docente) e "Avaliar planos" (como membro do NDE/NDB), para quem é do núcleo docente
+    # ou já avaliou algum plano. Sem disciplina como docente, abre direto nas avaliações.
+    ctx['mostrar_abas'] = bool(ctx['colegiados'] or ctx['pendentes'] or ctx['periodos_avaliados'])
+    aba = request.args.get('aba', '')
+    if not ctx['mostrar_abas']:
+        aba = 'meus'
+    elif aba not in ('meus', 'avaliar'):
+        aba = 'meus' if ctx['tem_disciplinas'] else 'avaliar'
+    ctx['aba'] = aba
+    ctx['validar_meus'] = ctx['tem_disciplinas'] and aba == 'meus'  # sem disciplina, não há o que validar
     return render_template('meus_planos.html', **ctx)
+
+
+def _avaliacoes(s, periodo, destaques):
+    """Aba "Avaliar planos": os planos que esperam o parecer da pessoa (sempre) e os que ela avaliou, só do período
+    escolhido (por padrão, o atual; 'todos' mostra todos), para não poluir a tela."""
+    planos = s.colegiado.avaliacoes(email()) if email() else []
+    for p in planos:  # assinado pelo docente: o ciclo acabou, o parecer não muda mais
+        p['assinado'] = bool(s.assinaturas.vigente(p['arquivo']))
+    pendentes = [p for p in planos if p['pendente']]
+    avaliados = [p for p in planos if not p['pendente']]
+    periodos = []
+    for p in sorted(avaliados, key=lambda p: p['ordem']):
+        if (p['periodo'], p['titulo_periodo']) not in periodos:
+            periodos.append((p['periodo'], p['titulo_periodo']))
+    validos = [v for v, _ in periodos]
+    if periodo not in validos and periodo != 'todos':
+        periodo = next((v for v in validos if destaques.get(v) == 'Atual'), validos[0] if validos else '')
+    return {'pendentes': pendentes, 'periodos_avaliados': periodos, 'periodo_avaliados': periodo,
+            'avaliados': avaliados if periodo == 'todos' else [p for p in avaliados if p['periodo'] == periodo]}
 
 
 @bp.get('/lista')

@@ -20,27 +20,61 @@
   <div class="container-lg py-4">
     {% include '_titulo_pagina.html' %}
     {% if assinatura_api and assinatura_nivel == 'bronze' %}{% include '_aviso_bronze.html' %}{% endif %}
-    {% if colegiados %}
-    {#- Membro do NDE/NDB: pode ser sorteado para revisar planos do curso -#}
+    {% if mostrar_abas %}
+    {#- Abas: os planos da pessoa como docente e a participação dela como avaliadora (NDE/NDB) -#}
+    <nav class="abas-meus" aria-label="Seções de Meus planos">
+      <a href="/meus-planos?aba=meus"{% if aba == 'meus' %} class="ativa" aria-current="page"{% endif %}><i class="fas fa-folder-open" aria-hidden="true"></i> Meus planos <small>como docente</small></a>
+      <a href="/meus-planos?aba=avaliar"{% if aba == 'avaliar' %} class="ativa" aria-current="page"{% endif %}><i class="fas fa-user-check" aria-hidden="true"></i> Avaliar planos <small>{{ colegiados|map(attribute='papel')|unique|join('/') or 'núcleo docente' }}</small>{% if pendentes %} <span class="pendentes" title="Aguardando o seu parecer">{{ pendentes|length }}</span>{% endif %}</a>
+    </nav>
+    {% endif %}
+    {% if aba == 'avaliar' %}
+    {#- Avaliador (NDE/NDB): pendentes sempre; avaliados só do período escolhido, cada um com o histórico de pareceres -#}
     <section class="br-card aviso-colegiado" aria-labelledby="titulo-colegiado">
       <div class="card-content">
         <h2 id="titulo-colegiado"><i class="fas fa-user-check" aria-hidden="true"></i>
-          {% for c in colegiados %}{{ c.papel }} de {{ c.nome_curso }}{{ ', ' if not loop.last }}{% endfor %}</h2>
-        <p>Você faz parte do colegiado que revisa os planos de ensino. Quando a IA terminar de avaliar um plano do curso, você pode ser <strong>sorteado(a)</strong> para revisá-lo: vai receber um e-mail com o link e o plano aparece aqui. O docente só assina depois da sua aprovação.</p>
-        {% if para_revisar %}
-        <h3>Aguardando o seu parecer <span class="contagem">{{ para_revisar|length }}</span></h3>
+          {% if colegiados %}{% for c in colegiados %}{{ c.papel }} de {{ c.nome_curso }}{{ ', ' if not loop.last }}{% endfor %}{% else %}Planos que você avaliou{% endif %}</h2>
+        {% if colegiados %}<p>Você faz parte do núcleo docente que revisa os planos de ensino do curso. Quando a IA terminar de avaliar um plano, você pode ser <strong>sorteado(a)</strong> para revisá-lo: vai receber um e-mail com o link e o plano aparece aqui. O docente só assina depois da sua aprovação.</p>{% endif %}
+
+        <h3>Aguardando o seu parecer <span class="contagem">{{ pendentes|length }}</span></h3>
+        {% if pendentes %}
         <ul class="para-revisar">
-          {% for p in para_revisar %}
-          <li><span><strong>{{ p.disciplina }}</strong><small>{{ p.curso }} · designado em {{ p.designado_em|data_br }}</small></span>
-            <a class="br-button primary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}#revisao"><i class="fas fa-user-check" aria-hidden="true"></i> Revisar</a></li>
+          {% for p in pendentes %}
+          <li><div class="linha-plano"><span><strong>{{ p.disciplina }}</strong><small>{{ p.curso }} · {% if p.nova_versao %}<span class="nova-versao">nova versão enviada pelo docente</span>{% else %}designado em {{ p.designado_em|data_br }}{% endif %}</small></span>
+            <a class="br-button primary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}#revisao"><i class="fas fa-user-check" aria-hidden="true"></i> Revisar</a></div>
+            {% with historico = p.historico %}{% include '_historico_pareceres.html' %}{% endwith %}</li>
           {% endfor %}
         </ul>
         {% else %}
         <p class="nada">Nenhum plano aguardando o seu parecer no momento.</p>
         {% endif %}
+
+        {% if periodos_avaliados %}
+        <div class="cab-avaliados">
+          <h3>Avaliados por você <span class="contagem">{{ avaliados|length }}</span></h3>
+          <form method="get" action="/meus-planos" class="periodo-avaliados">
+            <input type="hidden" name="aba" value="avaliar">
+            <label for="periodo-avaliados">Período</label>
+            <select id="periodo-avaliados" name="periodo" onchange="this.form.submit()">
+              {% for valor, titulo in periodos_avaliados %}<option value="{{ valor }}"{% if valor == periodo_avaliados %} selected{% endif %}>{{ titulo }}{% if destaques.get(valor) == 'Atual' %} (atual){% endif %}</option>{% endfor %}
+              {% if periodos_avaliados|length > 1 %}<option value="todos"{% if periodo_avaliados == 'todos' %} selected{% endif %}>Todos os períodos</option>{% endif %}
+            </select>
+            <noscript><button class="br-button secondary small" type="submit">Ver</button></noscript>
+          </form>
+        </div>
+        <p class="nada">Você pode alterar o parecer até o docente enviar uma nova versão; depois de assinado, o plano está concluído.</p>
+        <ul class="para-revisar">
+          {% for p in avaliados %}
+          <li><div class="linha-plano"><span><strong>{{ p.disciplina }}</strong><small>{{ p.curso }}{% if periodo_avaliados == 'todos' %} · {{ p.titulo_periodo }}{% endif %}{% if p.revisao %} · <span class="parecer parecer-{{ p.revisao.status|lower }}">{{ p.revisao.parecer }}</span>{% if p.revisao.revisado_em %} em {{ p.revisao.revisado_em|data_br }}{% endif %}{% elif not p.designado %} · revisão com outro membro{% endif %}{% if p.assinado %} · <span class="assinado"><i class="fas fa-file-signature" aria-hidden="true"></i> assinado pelo docente</span>{% endif %}</small></span>
+            {% if p.designado and not p.assinado %}<a class="br-button secondary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}#revisao"><i class="fas fa-edit" aria-hidden="true"></i> Alterar parecer</a>
+            {% else %}<a class="br-button secondary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Ver</a>{% endif %}</div>
+            {% with historico = p.historico %}{% include '_historico_pareceres.html' %}{% endwith %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
       </div>
     </section>
     {% endif %}
+    <div class="aba-docente"{% if aba != 'meus' %} hidden{% endif %}>
     {% if not tem_disciplinas %}
     {#- Professor sem disciplina vinculada: o que acontece até o plano ser assinado -#}
     <section class="br-card primeiros-passos" aria-labelledby="titulo-passos">
@@ -83,6 +117,7 @@
         </details>
       </div>
     </section>
+    </div>
   </div>
 </main>
 

@@ -12,8 +12,10 @@ from email.utils import formataddr, make_msgid
 
 log = logging.getLogger(__name__)
 
-ASSINATURA = ('\n\n—\nSistema de Validação de Planos de Ensino · IFC Campus Videira\n'
-              'Mensagem automática: não responda a este e-mail.')
+AVISO = ('[E-mail automático do Sistema de Validação de Planos de Ensino do IFC Campus Videira. '
+         'Não responda: as respostas não são lidas.]\n\n')
+ASSINATURA = ('\n\n—\nEste e-mail foi gerado automaticamente pelo Sistema de Validação de Planos de Ensino '
+              '(IFC Campus Videira).\nNão responda a esta mensagem. Em caso de dúvida, procure a coordenação do curso.')
 
 
 def _em_thread(tarefa):
@@ -51,7 +53,8 @@ class Correio:
         msg['To'] = destino
         msg['Subject'] = assunto
         msg['Message-ID'] = make_msgid(domain=(self.cfg.smtp_remetente or 'planos@local').split('@')[-1])
-        msg.set_content(texto + ASSINATURA)
+        msg['Auto-Submitted'] = 'auto-generated'  # RFC 3834: respostas automáticas (férias etc.) não voltam
+        msg.set_content(AVISO + texto + ASSINATURA)
         return msg
 
     def _entregar(self, mensagens):

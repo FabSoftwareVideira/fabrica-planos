@@ -8,6 +8,7 @@ from . import rotas
 from .paginas import comum as paginas
 from .armazenamento.designacoes import Designacoes
 from .armazenamento.ofertas import Ofertas
+from .armazenamento.pareceres import Pareceres
 from .armazenamento.revisoes import Revisoes
 from .armazenamento.versoes import Versoes
 from .armazenamento.usuarios import Usuarios
@@ -63,12 +64,14 @@ def criar_app(cfg=None, executar=None):
     transparencia = Transparencia(cfg, disciplinas.ofertas, usuarios, assinaturas, versoes)
     # Colegiado (NDE/NDB): sorteio do revisor quando a IA avalia um plano e os e-mails do fluxo de revisão
     designacoes = Designacoes(banco)
-    colegiado = Colegiado(cfg, usuarios, disciplinas, revisao, designacoes, Correio(cfg))
+    pareceres = Pareceres(banco)  # histórico de todos os pareceres, por plano e versão
+    colegiado = Colegiado(cfg, usuarios, disciplinas, revisao, designacoes, Correio(cfg), pareceres=pareceres)
     validador.ao_avaliar = colegiado.plano_avaliado
     revisao.revisor_designado = colegiado.revisor_designado
     # Depois de restaurar um backup, as tabelas voltam como estavam nele: reaplica esquemas e migrações
     backup.ao_restaurar = [usuarios.preparar_esquema, disciplinas.ofertas.preparar_esquema,
-                           revisoes.preparar_esquema, versoes.preparar_esquema, designacoes.preparar_esquema]
+                           revisoes.preparar_esquema, versoes.preparar_esquema, designacoes.preparar_esquema,
+                           pareceres.preparar_esquema]
     app.extensions['servicos'] = Servicos(cfg, validador, planos, usuarios, revisao, assinaturas, backup, disciplinas,
                                           transparencia, colegiado)
     limites.iniciar(app, cfg.limites)  # limite de requisições (Flask-Limiter, app/limites.py)

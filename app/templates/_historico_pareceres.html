@@ -1,0 +1,14 @@
+{#- Histórico de pareceres de um plano (Meus planos → Avaliar planos), recolhido. Usa: historico (o mais recente
+    primeiro; cada um com versao, parecer, status, comentario, revisor, papel, revisado_em e meu). -#}
+{% if historico %}
+<details class="historico-pareceres">
+  <summary>Histórico de avaliações ({{ historico|length }})</summary>
+  <ol>
+    {% for h in historico %}
+    <li><span class="versao">Versão {{ h.versao }}</span> · <span class="parecer parecer-{{ h.status|lower }}">{{ h.parecer }}</span>
+      <small>{{ 'por você' if h.meu else 'por ' ~ h.revisor ~ (' (' ~ h.papel ~ ')' if h.papel else '') }}, em {{ h.revisado_em|data_br }}</small>
+      {% if h.comentario %}<blockquote>{{ h.comentario }}</blockquote>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</details>
+{% endif %}

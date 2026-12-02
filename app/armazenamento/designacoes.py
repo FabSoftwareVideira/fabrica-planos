@@ -31,6 +31,8 @@ class Designacoes:
     def preparar_esquema(self):
         with self._conexao() as con:
             con.execute(ESQUEMA)
+            # Quantas versões do plano o revisor já recebeu por e-mail (mais de uma: o docente reenviou)
+            con.execute('ALTER TABLE designacoes ADD COLUMN IF NOT EXISTS avisos INTEGER NOT NULL DEFAULT 0')
 
     def _conexao(self):
         return self.banco.conexao()
@@ -61,14 +63,14 @@ class Designacoes:
             con.execute('INSERT INTO designacoes (arquivo, curso, revisor_email, designado_em, designado_por) '
                         'VALUES (%s, %s, %s, %s, %s) ON CONFLICT (arquivo) DO UPDATE SET curso = EXCLUDED.curso, '
                         'revisor_email = EXCLUDED.revisor_email, designado_em = EXCLUDED.designado_em, '
-                        "designado_por = EXCLUDED.designado_por, assinatura = '', avisado_em = NULL",
+                        "designado_por = EXCLUDED.designado_por, assinatura = '', avisado_em = NULL, avisos = 0",
                         (arquivo, curso, revisor_email, _agora(), designado_por))
         return self.obter(arquivo)
 
     def marcar_aviso(self, arquivo, assinatura):
         """O revisor foi avisado da versão `assinatura` do plano."""
         with self._trava, self._conexao() as con:
-            con.execute('UPDATE designacoes SET assinatura = %s, avisado_em = %s WHERE arquivo = %s',
+            con.execute('UPDATE designacoes SET assinatura = %s, avisado_em = %s, avisos = avisos + 1 WHERE arquivo = %s',
                         (assinatura, _agora(), arquivo))
 
     def remover(self, arquivo):

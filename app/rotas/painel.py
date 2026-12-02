@@ -115,8 +115,9 @@ def revisar():
             nome_revisor = nome_exibido()
             parecer = s.revisao.registrar(nome, usuario, nome_revisor, ident, request.form.get('status', ''),
                                           request.form.get('comentario', ''), linha.get('Status Geral', ''))
-            if s.colegiado:  # e-mail aos docentes: aprovado (assinar) ou ajustes (nova versão)
-                s.colegiado.parecer_registrado(nome, parecer)
+            if s.colegiado:  # histórico do plano e e-mail aos docentes: aprovado (assinar) ou ajustes (nova versão)
+                versao = (s.planos.versoes.ultimos_numeros([nome]).get(nome, 0) + 1) if s.planos.versoes else 1
+                s.colegiado.parecer_registrado(nome, parecer, versao)
             aviso = 'salva'
     except revisao.Proibido:
         return texto('Só a coordenação do curso e o membro do NDE/NDB designado para o plano podem revisá-lo.', 403)

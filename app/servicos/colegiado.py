@@ -17,6 +17,8 @@ from urllib.parse import quote
 
 from ..armazenamento import ppc
 from ..armazenamento.usuarios import PAPEIS_CURSO
+from ..avaliacao.identificacao import _ordem_periodo as ordem_periodo, titulo_periodo
+from .revisao import STATUS_REVISAO, resumo as resumo_revisao
 
 log = logging.getLogger(__name__)
 
@@ -28,7 +30,7 @@ class Invalido(Exception):
 
 
 class Colegiado:
-    def __init__(self, cfg, usuarios, disciplinas, revisao, designacoes, correio, sortear=random.choice):
+    def __init__(self, cfg, usuarios, disciplinas, revisao, designacoes, correio, sortear=random.choice, pareceres=None):
         self.cfg = cfg
         self.usuarios = usuarios
         self.disciplinas = disciplinas
@@ -36,6 +38,7 @@ class Colegiado:
         self.designacoes = designacoes
         self.correio = correio
         self._sortear = sortear
+        self.pareceres = pareceres
 
     # Membros ------------------------------------------------------------------------------------------
 
@@ -81,16 +84,38 @@ class Colegiado:
         return [{'curso': c, 'nome_curso': cursos.get(c, c), 'papel': PAPEIS_CURSO.get(p, p)}
                 for c, p in self.usuarios.papeis(email) if p in ('nde', 'ndb') and p in self.papeis(c)]
 
-    def para_revisar(self, email):
-        """[{'arquivo', 'disciplina', 'curso', 'periodo', 'designado_em'}] dos planos designados para a pessoa que
-        ainda esperam o parecer dela."""
+    def avaliacoes(self, email):
+        """Planos da aba "Avaliar planos" de Meus planos: os designados para a pessoa e os que ela já avaliou (mesmo
+        se a coordenação trocou o revisor depois). Cada um: {'arquivo', 'disciplina', 'curso', 'periodo',
+        'titulo_periodo', 'ordem', 'designado' (é o revisor atual), 'pendente' (espera o parecer dela),
+        'nova_versao' (o docente reenviou depois de um parecer), 'revisao' (parecer vigente), 'historico'
+        ([{versao, status, parecer, comentario, revisor, revisado_em, meu}], o mais recente primeiro)}.
+        Os pendentes vêm primeiro; depois, do período mais recente para o mais antigo."""
+        designados = self.designacoes.do_revisor(email)
+        arquivos = list(designados) + [a for a in (self.pareceres.arquivos_do_revisor(email) if self.pareceres else [])
+                                       if a not in designados]
+        historicos = self.pareceres.de_varios(arquivos) if self.pareceres else {}
         planos = []
-        for arquivo, d in self.designacoes.do_revisor(email).items():
+        for arquivo in arquivos:
             oferta = self.disciplinas.do_arquivo(arquivo)
-            if oferta and self.pendente(arquivo):
-                disciplina, curso = self._descricao(oferta)
-                planos.append({'arquivo': arquivo, 'disciplina': disciplina, 'curso': curso,
-                               'designado_em': d['designado_em']})
+            if not oferta:
+                continue
+            ident = self.disciplinas.identificacao(oferta)
+            disciplina, curso = self._descricao(oferta)
+            d = designados.get(arquivo)
+            vigente = self.revisao.vigente(arquivo)
+            historico = [{'versao': h['versao'], 'status': h['status'], 'parecer': STATUS_REVISAO.get(h['status'], h['status']),
+                          'comentario': h['comentario'], 'revisor': h['revisor_nome'] or h['revisor_email'],
+                          'papel': h['papel'], 'revisado_em': h['revisado_em'], 'meu': h['revisor_email'] == email}
+                         for h in reversed(historicos.get(arquivo, []))]
+            planos.append({
+                'arquivo': arquivo, 'disciplina': disciplina, 'curso': curso, 'periodo': ident['periodo'],
+                'titulo_periodo': titulo_periodo(ident), 'ordem': ordem_periodo(ident), 'designado': d is not None,
+                'designado_em': d['designado_em'] if d else '', 'pendente': d is not None and vigente is None,
+                'nova_versao': d is not None and vigente is None and ((d.get('avisos') or 0) > 1 or bool(historico)),
+                'revisao': resumo_revisao(vigente), 'historico': historico,
+            })
+        planos.sort(key=lambda p: (not p['pendente'], p['ordem'], p['disciplina']))
         return planos
 
     # Designação ---------------------------------------------------------------------------------------
@@ -186,6 +211,10 @@ class Colegiado:
         codigo = f" ({ident['codigo']})" if ident.get('codigo') else ''
         return ident['disciplina'] + codigo, f"{ident['curso']} · {ident['periodo']}"
 
+    def _nucleo(self, curso):
+        """'NDE' (graduação), 'NDB' (integrados) ou 'NDE/NDB' (curso sem nível definido)."""
+        return '/'.join(PAPEIS_CURSO[p] for p in self.papeis(curso))
+
     def _nome(self, email):
         u = self.usuarios.obter(email)
         return (u or {}).get('nome') or email
@@ -193,15 +222,16 @@ class Colegiado:
     def _avisar_revisor(self, d, oferta, status_ia, nova_versao):
         disciplina, curso = self._descricao(oferta)
         docentes = ', '.join(n['nome'] for n in self.disciplinas.nomes(oferta['docentes'])) or '—'
-        quem = 'pela coordenação do curso' if d['designado_por'] != 'sorteio' else 'por sorteio entre os membros'
+        nucleo = self._nucleo(oferta['curso'])
+        quem = 'pela coordenação do curso' if d['designado_por'] != 'sorteio' else 'por sorteio'
         if nova_versao:
             assunto = f'[Planos de Ensino] Nova versão para revisar: {disciplina}'
             abertura = (f'O docente enviou uma nova versão do plano de ensino de {disciplina} ({curso}), que '
                         'você está revisando.')
         else:
             assunto = f'[Planos de Ensino] Plano para revisar: {disciplina}'
-            abertura = (f'Você foi designado(a) {quem} do colegiado para revisar o plano de ensino de '
-                        f'{disciplina} ({curso}).')
+            abertura = (f'Como membro do núcleo docente do curso ({nucleo}), você foi designado(a) {quem} para '
+                        f'revisar o plano de ensino de {disciplina} ({curso}).')
         ia = f'\nAvaliação automática (IA): {STATUS_IA.get(status_ia, status_ia)}.' if status_ia else ''
         texto = (f'Olá, {self._nome(d["revisor_email"])}.\n\n{abertura}\n\nDocente(s): {docentes}{ia}\n\n'
                  'Confira a avaliação da IA, o PDF e registre o seu parecer (aprovado, ajustes necessários ou '
@@ -212,14 +242,19 @@ class Colegiado:
     def _avisar_sem_membros(self, oferta, arquivo):
         disciplina, curso = self._descricao(oferta)
         coordenacao = [e for e, _ in self.usuarios.membros(oferta['curso'], ('coordenador',))]
-        log.warning('Nenhum membro do colegiado disponível para revisar %s (%s)', arquivo, oferta['curso'])
+        nucleo = self._nucleo(oferta['curso'])
+        log.warning('Nenhum membro do núcleo docente disponível para revisar %s (%s)', arquivo, oferta['curso'])
         self.correio.enviar(coordenacao, f'[Planos de Ensino] Plano sem revisor: {disciplina}', (
-            f'O plano de ensino de {disciplina} ({curso}) foi avaliado pela IA, mas não há membro do NDE/NDB '
-            'disponível para revisá-lo (o colegiado está vazio ou só tem docentes da disciplina).\n\n'
-            f'Cadastre os membros do colegiado ou escolha um revisor em: {self.correio.link("/coordenacao/colegiado")}'))
+            f'O plano de ensino de {disciplina} ({curso}) foi avaliado pela IA, mas não há membro do núcleo docente '
+            f'do curso ({nucleo}) disponível para revisá-lo: não há membros cadastrados, ou todos são docentes da '
+            'disciplina.\n\n'
+            f'Cadastre os membros do {nucleo} ou escolha um revisor em: {self.correio.link("/coordenacao/colegiado")}'))
 
-    def parecer_registrado(self, arquivo, revisao):
-        """Avisa os docentes do parecer: aprovado (assinar com o gov.br) ou ajustes (enviar nova versão)."""
+    def parecer_registrado(self, arquivo, revisao, versao=1):
+        """Guarda o parecer no histórico do plano (versão `versao`) e avisa os docentes: aprovado (assinar com o
+        gov.br) ou ajustes (enviar nova versão)."""
+        if self.pareceres:
+            self.pareceres.registrar(arquivo, versao, revisao)
         oferta = self.disciplinas.do_arquivo(arquivo)
         if not oferta or not oferta['docentes']:
             return

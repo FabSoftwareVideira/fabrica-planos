@@ -105,3 +105,34 @@ h2{font-size:var(--font-size-scale-up-02);margin:0}
 .para-revisar small{display:block;color:var(--gray-60);font-size:var(--font-size-scale-down-01)}
 .primeiros-passos h2{display:flex;align-items:center;gap:var(--spacing-scale-base)}
 .primeiros-passos .nota{margin:var(--spacing-scale-half) 0 0;color:var(--gray-60);font-size:var(--font-size-scale-down-01)}
+.para-revisar .parecer{font-weight:var(--font-weight-semi-bold)}
+.para-revisar .parecer-ok{color:var(--texto-sucesso)}
+.para-revisar .parecer-pendente,.para-revisar .nova-versao{color:var(--texto-aviso)}
+.para-revisar .parecer-reprovado{color:var(--danger)}
+
+/* Abas: os planos como docente e a participação como avaliador (NDE/NDB) */
+.abas-meus{display:flex;flex-wrap:wrap;margin:0 0 var(--spacing-scale-3x);border-bottom:1px solid var(--gray-20)}
+.abas-meus a{display:inline-flex;align-items:center;gap:var(--spacing-scale-base);padding:var(--spacing-scale-2x) var(--spacing-scale-3x);
+  color:var(--gray-60);font-weight:var(--font-weight-semi-bold);text-decoration:none;border-bottom:4px solid transparent;margin-bottom:-1px}
+.abas-meus a small{font-weight:var(--font-weight-regular);font-size:var(--font-size-scale-down-01);color:var(--gray-50)}
+.abas-meus a:hover{color:var(--interactive);background:var(--gray-2)}
+.abas-meus a.ativa{color:var(--interactive);border-bottom-color:var(--interactive)}
+.abas-meus .pendentes{min-width:22px;padding:0 6px;border-radius:var(--surface-rounder-pill);background:var(--fundo-aviso);color:var(--texto-aviso);
+  font-size:var(--font-size-scale-down-01);text-align:center}
+.para-revisar li{display:block}
+.para-revisar .linha-plano{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-scale-base)}
+.cab-avaliados{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-scale-base);margin-top:var(--spacing-scale-3x)}
+.cab-avaliados h3{margin:0}
+.periodo-avaliados{display:flex;align-items:center;gap:var(--spacing-scale-base)}
+.periodo-avaliados label{margin:0;font-size:var(--font-size-scale-down-01)}
+.periodo-avaliados select{height:32px;padding:0 var(--spacing-scale-base);border:1px solid var(--gray-40);border-radius:var(--surface-rounder-sm);
+  background:var(--background);color:var(--gray-80);font:inherit;font-size:var(--font-size-scale-down-01)}
+/* Histórico de pareceres de cada plano */
+.historico-pareceres{margin-top:var(--spacing-scale-half);font-size:var(--font-size-scale-down-01)}
+.historico-pareceres summary{cursor:pointer;color:var(--interactive);width:max-content}
+.historico-pareceres ol{list-style:none;margin:var(--spacing-scale-base) 0 0;padding:0 0 0 var(--spacing-scale-2x);border-left:2px solid var(--gray-10)}
+.historico-pareceres li{padding:var(--spacing-scale-half) 0}
+.historico-pareceres .versao{font-weight:var(--font-weight-semi-bold)}
+.historico-pareceres small{color:var(--gray-60)}
+.historico-pareceres blockquote{margin:var(--spacing-scale-half) 0 0;padding:var(--spacing-scale-half) var(--spacing-scale-base);
+  border-left:3px solid var(--gray-20);background:var(--gray-2);color:var(--gray-70);white-space:pre-line}

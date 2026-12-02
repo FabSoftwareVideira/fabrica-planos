@@ -90,7 +90,10 @@ def test_fluxo_de_revisao_por_email(app):
     assert s.colegiado.revisor_designado(nome) == 'nde.a@ifc.edu.br'
     [(assunto, texto)] = _caixa(enviados, 'nde.a@ifc.edu.br')
     assert assunto == '[Planos de Ensino] Plano para revisar: Desenvolvimento Web I (CCC0723)'
-    assert 'por sorteio' in texto and 'Avaliação automática (IA): com pendências' in texto
+    assert 'Como membro do núcleo docente do curso (NDE)' in texto and 'por sorteio' in texto
+    assert 'colegiado' not in texto and 'Avaliação automática (IA): com pendências' in texto
+    assert texto.startswith('[E-mail automático') and 'Não responda a esta mensagem' in texto
+    assert all(m['Auto-Submitted'] == 'auto-generated' for m in enviados)
     assert f'https://planos.teste/relatorio?arquivo={nome}#revisao' in texto
     assert _caixa(enviados, 'fulano@ifc.edu.br') == []
 
@@ -164,6 +167,7 @@ def test_sem_membros_a_coordenacao_e_avisada(app):
     assert s.colegiado.revisor_designado(oferta['arquivo']) is None
     [(assunto, texto)] = _caixa(enviados, 'coord@ifc.edu.br')
     assert assunto.startswith('[Planos de Ensino] Plano sem revisor') and '/coordenacao/colegiado' in texto
+    assert 'núcleo docente do curso (NDE)' in texto and 'colegiado está' not in texto
 
 
 def test_sem_smtp_nada_e_enviado(fabrica):
@@ -228,6 +232,59 @@ def test_meus_planos_avisa_o_membro_do_colegiado_e_lista_o_que_revisar(app):
     html = c.get('/meus-planos', headers=NDE_A).get_data(as_text=True)
     assert 'Aguardando o seu parecer' in html and 'Desenvolvimento Web I (CCC0723)' in html
     assert f'href="/relatorio?arquivo={oferta["arquivo"]}#revisao"' in html
-    # Com o parecer dado, sai da lista
-    c.post('/revisao', headers=NDE_A, data={'arquivo': oferta['arquivo'], 'status': 'OK', 'comentario': 'ok'})
-    assert 'Nenhum plano aguardando o seu parecer' in c.get('/meus-planos', headers=NDE_A).get_data(as_text=True)
+    # Com o parecer dado, o plano continua na lista do revisor, que pode alterá-lo
+    c.post('/revisao', headers=NDE_A, data={'arquivo': oferta['arquivo'], 'status': 'PENDENTE', 'comentario': 'Ajuste.'})
+    html = c.get('/meus-planos', headers=NDE_A).get_data(as_text=True)
+    assert 'Nenhum plano aguardando o seu parecer' in html and 'Avaliados por você' in html
+    assert 'Ajustes necessários' in html and 'Alterar parecer' in html
+    r = c.post('/revisao', headers=NDE_A, data={'arquivo': oferta['arquivo'], 'status': 'OK', 'comentario': 'ok'})
+    assert r.status_code == 303 and s.revisao.vigente(oferta['arquivo'])['status'] == 'OK'
+    assert '>Aprovado<' in c.get('/meus-planos', headers=NDE_A).get_data(as_text=True)
+    # O docente envia uma nova versão: volta para "aguardando", marcada como nova versão
+    enviar_plano(c, oferta, _pdf('Nova versao'), cab=FULANO)
+    html = c.get('/meus-planos', headers=NDE_A).get_data(as_text=True)
+    assert 'Aguardando o seu parecer' in html and 'nova versão enviada pelo docente' in html
+    assert 'Avaliados por você' not in html
+
+
+def test_professor_que_e_do_nde_ve_abas_periodo_e_historico(app):
+    """Docente e membro do NDE: abas separadas; os avaliados só do período escolhido; histórico por plano."""
+    c, s, _ = app
+    BELTRANO = {'X-Usuario-Email': 'beltrano@ifc.edu.br'}
+    c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'CC', 'email': 'fulano@ifc.edu.br'})
+    dar_disciplina(c, 'fulano@ifc.edu.br', codigo='CCC0701', nome='Algoritmos')  # fulano também é docente
+    atual = dar_disciplina(c, 'beltrano@ifc.edu.br', codigo='CCC0723', nome='Desenvolvimento Web I')
+    antigo = dar_disciplina(c, 'beltrano@ifc.edu.br', codigo='CCC0724', nome='Banco de Dados', periodo='2025.1')
+    for oferta in (atual, antigo):
+        enviar_plano(c, oferta, _pdf(oferta['nome']), cab=BELTRANO)
+        assert s.colegiado.revisor_designado(oferta['arquivo']) == 'fulano@ifc.edu.br'
+
+    html = c.get('/meus-planos', headers=FULANO).get_data(as_text=True)
+    assert 'class="abas-meus"' in html and 'Avaliar planos' in html and 'title="Aguardando o seu parecer">2<' in html
+    assert '<div class="aba-docente">' in html  # com disciplina, abre na aba de docente
+    assert 'Aguardando o seu parecer <span' not in html
+
+    # Ajustes, nova versão e aprovação: o histórico guarda os dois pareceres, por versão
+    c.post('/revisao', headers=FULANO, data={'arquivo': atual['arquivo'], 'status': 'PENDENTE', 'comentario': 'Inclua o cronograma.'})
+    enviar_plano(c, atual, _pdf('Com cronograma'), cab=BELTRANO)
+    c.post('/revisao', headers=FULANO, data={'arquivo': atual['arquivo'], 'status': 'OK', 'comentario': 'Completo.'})
+    c.post('/revisao', headers=FULANO, data={'arquivo': antigo['arquivo'], 'status': 'OK', 'comentario': 'ok'})
+
+    html = c.get('/meus-planos?aba=avaliar', headers=FULANO).get_data(as_text=True)
+    assert '<div class="aba-docente" hidden>' in html and 'Nenhum plano aguardando o seu parecer' in html
+    assert 'Desenvolvimento Web I' in html and 'Banco de Dados' not in html  # só o período atual
+    assert 'Histórico de avaliações (2)' in html
+    historico = html.split('Histórico de avaliações (2)')[1]
+    assert historico.index('Versão 2') < historico.index('Versão 1')  # o mais recente primeiro
+    assert 'Inclua o cronograma.' in historico and 'por você' in historico
+    html = c.get('/meus-planos?aba=avaliar&periodo=2025.1', headers=FULANO).get_data(as_text=True)
+    assert 'Banco de Dados' in html and 'Desenvolvimento Web I' not in html
+    html = c.get('/meus-planos?aba=avaliar&periodo=todos', headers=FULANO).get_data(as_text=True)
+    assert 'Banco de Dados' in html and 'Desenvolvimento Web I' in html
+
+    # A coordenação troca o revisor: o plano que ele avaliou continua visível, só para consulta
+    c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'CC', 'email': 'nde.a@ifc.edu.br'})
+    enviar_plano(c, atual, _pdf('Versao 3'), cab=BELTRANO)
+    c.post('/coordenacao/revisor', headers=COORD, data={'arquivo': atual['arquivo'], 'revisor': 'nde.a@ifc.edu.br'})
+    html = c.get('/meus-planos?aba=avaliar', headers=FULANO).get_data(as_text=True)
+    assert 'revisão com outro membro' in html and 'Histórico de avaliações (2)' in html
