@@ -13,7 +13,10 @@ import logging
 import os
 import random
 import re
+import threading
+import time
 from collections import Counter
+from datetime import datetime, timedelta
 from urllib.parse import quote
 
 from ..armazenamento import ppc
@@ -259,7 +262,7 @@ class Colegiado:
         texto = (f'Olá, {self._nome(d["revisor_email"])}.\n\n{abertura}\n\nDocente(s): {docentes}{ia}\n\n'
                  'Confira a avaliação da IA, o PDF e registre o seu parecer (aprovado, ajustes necessários ou '
                  'reprovado). O docente só assina o plano com o gov.br depois da sua aprovação.\n\n'
-                 f'Acesse: {self.correio.link("/relatorio?arquivo=" + quote(d["arquivo"]) + "#revisao")}')
+                 f'Acesse: {self.correio.link("/relatorio?arquivo=" + quote(d["arquivo"]) + "&modo=revisao#revisao")}')
         self.correio.enviar(d['revisor_email'], assunto, texto)
 
     def _avisar_sem_membros(self, oferta, arquivo):
@@ -303,3 +306,57 @@ class Colegiado:
                      'A nova versão passa pela avaliação automática e volta para o mesmo revisor.')
         for email in oferta['docentes']:
             self.correio.enviar(email, assunto, f'Olá, {self._nome(email)}.\n\n{corpo}')
+
+    # Lembrete automático ao revisor ------------------------------------------------------------------------
+
+    def lembrar_revisores(self, agora=None):
+        """Lembra por e-mail cada revisor dos planos que esperam o parecer dele há `revisor_lembrete_dias` dias ou
+        mais, contados do último aviso (ou do último lembrete). Devolve quantos lembretes saíram."""
+        agora = agora or datetime.now()
+        intervalo = timedelta(days=self.cfg.revisor_lembrete_dias)
+        enviados = 0
+        for arquivo, d in self.designacoes.todas().items():
+            desde = d.get('lembrado_em') or d.get('avisado_em')
+            if not desde or not self.pendente(arquivo):
+                continue
+            try:
+                if agora - datetime.fromisoformat(desde) < intervalo:
+                    continue
+            except ValueError:
+                continue
+            oferta = self.disciplinas.do_arquivo(arquivo)
+            if not oferta:
+                continue
+            if self._pode_enviar(oferta['curso'], 'lembrete_revisor'):
+                disciplina, curso = self._descricao(oferta)
+                dias = (agora - datetime.fromisoformat(d['avisado_em'])).days if d.get('avisado_em') else 0
+                texto = (f'Olá, {self._nome(d["revisor_email"])}.\n\n'
+                         f'O plano de ensino de {disciplina} ({curso}) espera o seu parecer há {dias} dia'
+                         f'{"s" if dias != 1 else ""}. O docente só pode assinar o plano depois da sua aprovação.\n\n'
+                         'Confira a avaliação da IA e o PDF lado a lado e registre o parecer: '
+                         f'{self.correio.link("/relatorio?arquivo=" + quote(arquivo) + "&modo=revisao#revisao")}\n\n'
+                         'Se não puder revisar este plano, avise a coordenação do curso para que ela escolha outro membro.')
+                self.correio.enviar(d['revisor_email'], f'[Planos de Ensino] Lembrete: plano aguardando o seu parecer: '
+                                                         f'{disciplina}', texto)
+                enviados += 1
+            # Marca mesmo com o e-mail desligado: religar não dispara uma rajada de lembretes atrasados
+            self.designacoes.marcar_lembrete(arquivo, agora.isoformat(timespec='seconds'))
+        if enviados:
+            log.info('Lembrete aos revisores: %d plano(s) aguardando o parecer', enviados)
+        return enviados
+
+    def iniciar_agendador(self, hora=8):
+        """Uma vez por dia, na hora dada, lembra os revisores dos planos parados (thread em segundo plano)."""
+        def rodar():
+            while True:
+                agora = datetime.now()
+                alvo = agora.replace(hour=hora, minute=0, second=0, microsecond=0)
+                if alvo <= agora:
+                    alvo += timedelta(days=1)
+                time.sleep(max(1, (alvo - agora).total_seconds()))
+                try:
+                    self.lembrar_revisores()
+                except Exception:
+                    log.exception('Falha no lembrete automático aos revisores')
+        threading.Thread(target=rodar, daemon=True).start()
+

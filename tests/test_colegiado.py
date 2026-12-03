@@ -99,7 +99,7 @@ def test_fluxo_de_revisao_por_email(app):
     assert 'colegiado' not in texto and 'Avaliação automática (IA): com pendências' in texto
     assert texto.startswith('[E-mail automático') and 'Não responda a esta mensagem' in texto
     assert all(m['Auto-Submitted'] == 'auto-generated' for m in enviados)
-    assert f'https://planos.teste/relatorio?arquivo={nome}#revisao' in texto
+    assert f'https://planos.teste/relatorio?arquivo={nome}&modo=revisao#revisao' in texto
     assert _caixa(enviados, 'fulano@ifc.edu.br') == []
 
     # 2. Só o designado (e a coordenação) dá o parecer
@@ -236,7 +236,7 @@ def test_meus_planos_avisa_o_membro_do_colegiado_e_lista_o_que_revisar(app):
     enviar_plano(c, oferta, _pdf(), cab=FULANO)
     html = c.get('/meus-planos', headers=NDE_A).get_data(as_text=True)
     assert 'Aguardando o seu parecer' in html and 'Desenvolvimento Web I (CCC0723)' in html
-    assert f'href="/relatorio?arquivo={oferta["arquivo"]}#revisao"' in html
+    assert f'href="/relatorio?arquivo={oferta["arquivo"]}&modo=revisao#revisao"' in html
     # Com o parecer dado, o plano continua na lista do revisor, que pode alterá-lo
     c.post('/revisao', headers=NDE_A, data={'arquivo': oferta['arquivo'], 'status': 'PENDENTE', 'comentario': 'Ajuste.'})
     html = c.get('/meus-planos', headers=NDE_A).get_data(as_text=True)
@@ -389,12 +389,12 @@ def test_revisor_que_comecou_fica_com_o_plano(app):
 def test_coordenacao_liga_e_desliga_os_emails_do_curso(app):
     c, s, enviados = app
     html = c.get('/coordenacao/emails?curso=CC', headers=COORD).get_data(as_text=True)
-    assert html.count('name="ligado"') == 5 and html.count(' checked') == 5  # todos ligados por padrão
+    assert html.count('name="ligado"') == 6 and html.count(' checked') == 6  # todos ligados por padrão
     assert c.post('/coordenacao/emails', headers=FULANO, data={'curso': 'CC'}).status_code == 403
     # Só o e-mail de parecer fica ligado
     r = c.post('/coordenacao/emails', headers=COORD, data={'curso': 'CC', 'ligado': ['parecer']})
     assert 'aviso=emails' in r.headers['Location']
-    assert s.config_emails.obter('CC')['desligados'] == {'publicacao', 'lembrete', 'revisor', 'sem_revisor'}
+    assert s.config_emails.obter('CC')['desligados'] == {'publicacao', 'lembrete', 'revisor', 'lembrete_revisor', 'sem_revisor'}
 
     _planejar(s)
     c.post('/disciplinas/CC/2027.1/publicar', headers=COORD, data={'confirmo': '1'})
@@ -441,3 +441,49 @@ def test_coordenacao_mostra_tempo_na_etapa_e_prazo_encerrado(app):
     assert 'ordem=parado' in html
     html = c.get('/coordenacao?curso=CC&periodo=2026.2&ordem=parado', headers=COORD).get_data(as_text=True)
     assert 'Há mais tempo na mesma etapa primeiro' in html
+
+
+def test_revisao_lado_a_lado_com_checklist(app):
+    c, s, _ = app
+    c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'CC', 'email': 'nde.a@ifc.edu.br'})
+    oferta = dar_disciplina(c, 'fulano@ifc.edu.br')
+    enviar_plano(c, oferta, _pdf(), cab=FULANO)
+    nome = oferta['arquivo']
+    html = c.get(f'/relatorio?arquivo={nome}&modo=revisao', headers=NDE_A).get_data(as_text=True)
+    assert 'class="revisao-lado-a-lado"' in html and '<iframe src="' in html
+    assert 'name="modo" value="revisao"' in html and 'id="inserir-ajustes"' in html and 'class="item-ajuste"' in html
+    # O PDF pode aparecer num iframe desta aplicação (de outros sites, não)
+    assert c.get(f'/pdf?arquivo={nome}', headers=NDE_A).headers['X-Frame-Options'] == 'SAMEORIGIN'
+    assert c.get('/meus-planos', headers=NDE_A).headers['X-Frame-Options'] == 'DENY'
+    # Quem não revisa vê o relatório normal
+    html = c.get(f'/relatorio?arquivo={nome}&modo=revisao', headers=COORD.copy() | {'X-Usuario-Email': 'nde.b@ifc.edu.br'})
+    assert 'revisao-lado-a-lado' not in html.get_data(as_text=True)
+    # Depois do parecer, continua na revisão lado a lado
+    r = c.post('/revisao', headers=NDE_A, data={'arquivo': nome, 'status': 'OK', 'comentario': 'ok', 'modo': 'revisao'})
+    assert '&modo=revisao#revisao' in r.headers['Location']
+    js = c.get('/static/js/relatorio.js').get_data(as_text=True)
+    assert "getElementById('inserir-ajustes')" in js
+
+
+def test_lembrete_automatico_ao_revisor(app):
+    from datetime import datetime, timedelta
+    c, s, enviados = app
+    c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'CC', 'email': 'nde.a@ifc.edu.br'})
+    oferta = dar_disciplina(c, 'fulano@ifc.edu.br')
+    enviar_plano(c, oferta, _pdf(), cab=FULANO)
+    enviados.clear()
+    agora = datetime.now()
+    assert s.colegiado.lembrar_revisores(agora + timedelta(days=2)) == 0  # ainda dentro do prazo (3 dias)
+    assert s.colegiado.lembrar_revisores(agora + timedelta(days=4)) == 1
+    [(assunto, texto)] = _caixa(enviados, 'nde.a@ifc.edu.br')
+    assert assunto.startswith('[Planos de Ensino] Lembrete: plano aguardando o seu parecer')
+    assert 'há 4 dias' in texto and '&modo=revisao#revisao' in texto and texto.startswith('[E-mail automático')
+    assert s.colegiado.lembrar_revisores(agora + timedelta(days=5)) == 0  # um lembrete a cada 3 dias
+    assert s.colegiado.lembrar_revisores(agora + timedelta(days=8)) == 1
+    # Desligado pela coordenação: não sai
+    c.post('/coordenacao/emails', headers=COORD, data={'curso': 'CC', 'ligado': ['revisor', 'parecer']})
+    assert s.colegiado.lembrar_revisores(agora + timedelta(days=20)) == 0
+    # Com o parecer dado, nada mais a lembrar
+    c.post('/coordenacao/emails', headers=COORD, data={'curso': 'CC', 'ligado': ['lembrete_revisor']})
+    c.post('/revisao', headers=NDE_A, data={'arquivo': oferta['arquivo'], 'status': 'OK', 'comentario': 'ok'})
+    assert s.colegiado.lembrar_revisores(agora + timedelta(days=40)) == 0

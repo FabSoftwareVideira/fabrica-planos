@@ -36,6 +36,10 @@
   {{ link_plano(anterior, '‹ Anterior', 'ArrowLeft') }}
   {{ link_plano(proximo, 'Próximo ›', 'ArrowRight') }}
   <span class="pos">Plano {{ indice + 1 }} de {{ total }}</span>
+  {% if papel_revisor %}
+  {% if modo_revisao %}<a class="br-button secondary small" href="/relatorio?arquivo={{ nome|urlencode }}"><i class="fas fa-list" aria-hidden="true"></i><span class="longo"> Relatório completo</span></a>
+  {% else %}<a class="br-button primary small" href="/relatorio?arquivo={{ nome|urlencode }}&modo=revisao#revisao"><i class="fas fa-columns" aria-hidden="true"></i><span class="longo"> Revisar lado a lado</span></a>{% endif %}
+  {% endif %}
   {% if pode_revalidar %}
   <button type="button" class="br-button primary small revalidar" id="revalidar" data-arquivo="{{ nome }}"><i class="fas fa-redo" aria-hidden="true"></i> Revalidar<span class="longo"> este plano</span></button>
   {% endif %}
@@ -62,6 +66,17 @@
       {% endif %}
     </div>
 
+    {% if modo_revisao %}
+    {#- Revisão lado a lado: o PDF fica fixo à esquerda enquanto o revisor lê a avaliação e escreve o parecer -#}
+    <div class="revisao-lado-a-lado">
+      <div class="lado-pdf">
+        {% if url_pdf_revisao %}
+        <iframe src="{{ url_pdf_revisao }}#view=FitH" title="PDF do plano {{ nome }}"></iframe>
+        <a class="abrir-pdf" href="{{ url_pdf_revisao }}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Abrir o PDF numa nova aba</a>
+        {% else %}<p class="msg">PDF não disponível.</p>{% endif %}
+      </div>
+      <div class="lado-parecer">
+    {% endif %}
     <section class="br-card revisao" id="revisao">
       <div class="card-header"><h2><i class="fas fa-user-check" aria-hidden="true"></i> Revisão da coordenação / NDE / NDB</h2></div>
       <div class="card-content">
@@ -87,6 +102,7 @@
         {% if papel_revisor %}
         <form class="form-revisao" method="post" action="/revisao">
           <input type="hidden" name="arquivo" value="{{ nome }}">
+          {% if modo_revisao %}<input type="hidden" name="modo" value="revisao">{% endif %}
           <fieldset>
             <legend>{{ 'Alterar o parecer' if revisao else 'Seu parecer' }} <span class="nota">({{ papel_revisor }}{% if curso %} · {{ curso }}{% endif %})</span></legend>
             {% set marcado = revisao.status if revisao else linha['Status Geral'] %}
@@ -94,8 +110,19 @@
             <label class="opcao" style="--cor:{{ cor(valor) }}"><input type="radio" name="status" value="{{ valor }}"{% if valor == marcado %} checked{% endif %} required> {{ rotulo }}{% if valor == linha['Status Geral'] %} <span class="nota">(avaliação da IA)</span>{% endif %}</label>
             {% endfor %}
           </fieldset>
+          {#- Checklist: os campos que precisam de ajuste viram linhas do comentário (os apontados pela IA vêm marcados) -#}
+          <details class="checklist" open>
+            <summary>O que precisa mudar <span class="nota">(marque e insira no comentário)</span></summary>
+            <ul>
+              {% for campo in campos %}
+              <li><label><input type="checkbox" class="item-ajuste" value="{{ campo.rotulo }}" data-obs="{{ campo.obs }}"{% if campo.status and campo.status != 'OK' %} checked{% endif %}>
+                {{ campo.rotulo }} {% if campo.status and campo.status != 'OK' %}<span class="ia-campo">IA: {{ campo.status }}</span>{% endif %}</label></li>
+              {% endfor %}
+            </ul>
+            <button class="br-button secondary small" type="button" id="inserir-ajustes"><i class="fas fa-level-down-alt" aria-hidden="true"></i> Inserir os itens marcados no comentário</button>
+          </details>
           <label for="comentario">Comentário para o docente</label>
-          <textarea id="comentario" name="comentario" rows="4" maxlength="2000" placeholder="Obrigatório quando o plano não é aprovado ou o parecer difere da IA: diga o que precisa mudar.">{{ revisao.comentario if revisao else '' }}</textarea>
+          <textarea id="comentario" name="comentario" rows="{{ 8 if modo_revisao else 4 }}" maxlength="2000" placeholder="Obrigatório quando o plano não é aprovado ou o parecer difere da IA: diga o que precisa mudar.">{{ revisao.comentario if revisao else '' }}</textarea>
           <div class="botoes">
             <button class="br-button primary small" type="submit"><i class="fas fa-check" aria-hidden="true"></i> Registrar parecer</button>
             {% if revisao %}<button class="br-button secondary small" type="submit" name="acao" value="desfazer" formnovalidate><i class="fas fa-undo" aria-hidden="true"></i> Desfazer revisão</button>{% endif %}
@@ -147,6 +174,10 @@
     </section>
     {% endfor %}
 
+    {% if modo_revisao %}
+      </div>
+    </div>
+    {% endif %}
     {{ bruto('Texto completo extraído do PDF', det.texto if det else '') }}
     {{ bruto('Prompt enviado à IA', det.prompt if det else '') }}
     {{ bruto('Resposta da IA (antes das regras automáticas)', resposta_ia) }}

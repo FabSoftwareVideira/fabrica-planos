@@ -39,7 +39,7 @@
         <ul class="para-revisar">
           {% for p in pendentes %}
           <li><div class="linha-plano"><span><strong>{{ p.disciplina }}</strong><small>{{ p.curso }} · {% if p.nova_versao %}<span class="nova-versao">nova versão enviada pelo docente</span>{% else %}designado em {{ p.designado_em|data_br }}{% endif %}</small></span>
-            <a class="br-button primary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}#revisao"><i class="fas fa-user-check" aria-hidden="true"></i> Revisar</a></div>
+            <a class="br-button primary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}&modo=revisao#revisao"><i class="fas fa-user-check" aria-hidden="true"></i> Revisar</a></div>
             {% with historico = p.historico %}{% include '_historico_pareceres.html' %}{% endwith %}</li>
           {% endfor %}
         </ul>
@@ -64,7 +64,7 @@
         <ul class="para-revisar">
           {% for p in avaliados %}
           <li><div class="linha-plano"><span><strong>{{ p.disciplina }}</strong><small>{{ p.curso }}{% if periodo_avaliados == 'todos' %} · {{ p.titulo_periodo }}{% endif %}{% if p.revisao %} · <span class="parecer parecer-{{ p.revisao.status|lower }}">{{ p.revisao.parecer }}</span>{% if p.revisao.revisado_em %} em {{ p.revisao.revisado_em|data_br }}{% endif %}{% elif not p.designado %} · revisão com outro membro{% endif %}{% if p.assinado %} · <span class="assinado"><i class="fas fa-file-signature" aria-hidden="true"></i> assinado pelo docente</span>{% endif %}</small></span>
-            {% if p.designado and not p.assinado %}<a class="br-button secondary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}#revisao"><i class="fas fa-edit" aria-hidden="true"></i> Alterar parecer</a>
+            {% if p.designado and not p.assinado %}<a class="br-button secondary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}&modo=revisao#revisao"><i class="fas fa-edit" aria-hidden="true"></i> Alterar parecer</a>
             {% else %}<a class="br-button secondary small" href="/relatorio?arquivo={{ p.arquivo|urlencode }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Ver</a>{% endif %}</div>
             {% with historico = p.historico %}{% include '_historico_pareceres.html' %}{% endwith %}</li>
           {% endfor %}

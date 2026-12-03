@@ -98,6 +98,7 @@ def criar_app(cfg=None, executar=None):
     validador.preparar_historico()
     if cfg.agendar:
         validador.iniciar_agendador()
+        colegiado.iniciar_agendador()  # lembrete diário (8h) ao revisor de plano parado
     if cfg.backup_agendar:
         backup.iniciar_agendador()
     return app

@@ -12,6 +12,9 @@ TIPOS = [
      'Aos docentes que ainda não enviaram o plano, quando a coordenação manda o lembrete (no máximo um por dia).'),
     ('revisor', 'Plano para revisar',
      'Ao membro do núcleo docente (NDE/NDB) sorteado ou escolhido, e a cada nova versão do plano.'),
+    ('lembrete_revisor', 'Lembrete ao revisor',
+     'Ao membro do núcleo docente, quando um plano espera o parecer dele há alguns dias (no máximo um lembrete a '
+     'cada intervalo, por plano).'),
     ('parecer', 'Parecer do revisor',
      'Aos docentes, a cada parecer: aprovado (assinar com o gov.br) ou com ajustes (enviar nova versão).'),
     ('sem_revisor', 'Plano sem revisor',

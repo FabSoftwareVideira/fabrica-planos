@@ -87,6 +87,9 @@ def pagina_relatorio():
     ctx.update(relatorio.contexto_revisao(revisao.resumo(s.revisao.vigente(nome)), s.revisao.papel(email(), ident, nome),
                                           ident, request.args.get('aviso', ''), proprio))
     ctx['assinatura'] = assinatura.resumo(s.assinaturas.vigente(nome))
+    # Revisão lado a lado: o PDF à esquerda, a avaliação e o parecer à direita (só para quem pode revisar)
+    ctx['modo_revisao'] = request.args.get('modo') == 'revisao' and bool(ctx['papel_revisor'])
+    ctx['url_pdf_revisao'] = ctx['url_pdf'] or ('/pdf?arquivo=' + quote(nome) if s.planos.existe(nome) else '')
     return render_template('relatorio.html', **ctx)
 
 
@@ -123,7 +126,8 @@ def revisar():
         return texto('Só a coordenação do curso e o membro do NDE/NDB designado para o plano podem revisá-lo.', 403)
     except revisao.Invalido:
         aviso = 'incompleta'
-    return redirect(f'/relatorio?arquivo={quote(nome)}&aviso={aviso}#revisao', 303)
+    modo = '&modo=revisao' if request.form.get('modo') == 'revisao' else ''  # continua na revisão lado a lado
+    return redirect(f'/relatorio?arquivo={quote(nome)}&aviso={aviso}{modo}#revisao', 303)
 
 
 @bp.get('/status')

@@ -57,7 +57,7 @@ def linha_plano(*, arquivo, disciplina, codigo, fase, docentes, etapa_, linha, r
         'designacao': designacao, 'revisor': revisor_nome,
         # Campos que a IA (e as regras) não aprovaram: o que mais falta nos planos do curso
         'problemas': [rotulo for rotulo, _ in CAMPOS_COLUNA if linha and linha.get(rotulo) != 'OK'],
-        'url_relatorio': relatorio, 'url_revisar': relatorio + '#revisao' if relatorio and revisavel else '',
+        'url_relatorio': relatorio, 'url_revisar': relatorio + '&modo=revisao#revisao' if relatorio and revisavel else '',
         'desde': desde, 'dias': _dias(desde) if etapa_ != 'assinado' else None,
         # Sem plano depois da data limite
         'atrasado': bool(prazo) and etapa_ in ('sem_docente', 'aguardando_envio') and date.today().isoformat() > prazo,

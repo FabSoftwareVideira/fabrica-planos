@@ -91,6 +91,8 @@ def exigir_login():
 
 @bp.after_app_request
 def cabecalhos_seguranca(resp):
+    if resp.mimetype == 'application/pdf':  # a revisão lado a lado mostra o PDF num iframe desta aplicação
+        resp.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
     for nome_, valor in CABECALHOS_SEGURANCA.items():
         resp.headers.setdefault(nome_, valor)
     # Só nas páginas: num PDF a CSP atrapalharia o visualizador do navegador

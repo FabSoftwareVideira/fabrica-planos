@@ -23,3 +23,18 @@ if (botao) botao.onclick = async () => {
   };
   esperar();
 };
+
+// Checklist da revisão: cada item marcado vira uma linha do comentário ("- Campo: observação da IA"), sem apagar
+// o que o revisor já escreveu; ele ajusta o texto antes de registrar.
+const inserir = document.getElementById('inserir-ajustes');
+if (inserir) inserir.onclick = () => {
+  const comentario = document.getElementById('comentario');
+  const linhas = [...document.querySelectorAll('.item-ajuste:checked')]
+    .map(c => `- ${c.value}: ${c.dataset.obs || 'revisar este campo.'}`)
+    .filter(l => !comentario.value.includes(l));
+  if (!linhas.length) return;
+  const atual = comentario.value.trim();
+  comentario.value = (atual ? atual + '\n' : 'Ajustes necessários:\n') + linhas.join('\n');
+  comentario.focus();
+  comentario.setSelectionRange(comentario.value.length, comentario.value.length);
+};

@@ -133,6 +133,7 @@ services:
       - SMTP_REMETENTE=${SMTP_REMETENTE:-}
       - SMTP_SEGURANCA=${SMTP_SEGURANCA:-starttls}
       - URL_PUBLICA=${URL_PUBLICA:-}
+      - REVISOR_LEMBRETE_DIAS=${REVISOR_LEMBRETE_DIAS:-3}
       - COOKIE_SECURE=${COOKIE_SECURE:-true}
       - TZ=${TZ}
     volumes:

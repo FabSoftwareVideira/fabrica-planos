@@ -60,3 +60,19 @@ pre.vazio{color:var(--danger);font-family:inherit}
 .form-revisao textarea{width:100%;font:inherit;border:1px solid var(--gray-40);border-radius:var(--surface-rounder-sm);padding:var(--spacing-scale-base)}
 .form-revisao textarea:focus{outline:2px solid var(--focus-color,#c2850c);outline-offset:2px}
 .form-revisao .botoes{display:flex;gap:var(--spacing-scale-base);flex-wrap:wrap;margin-top:var(--spacing-scale-base)}
+
+/* Revisão lado a lado: o PDF fixo à esquerda, a avaliação e o parecer à direita */
+.revisao-lado-a-lado{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--spacing-scale-3x);align-items:start}
+.lado-pdf{position:sticky;top:64px;display:flex;flex-direction:column;gap:var(--spacing-scale-half)}
+.lado-pdf iframe{width:100%;height:calc(100vh - 110px);min-height:480px;border:1px solid var(--gray-20);border-radius:var(--surface-rounder-sm);background:var(--gray-5)}
+.lado-pdf .abrir-pdf{font-size:var(--font-size-scale-down-01)}
+.lado-parecer{min-width:0}
+.lado-parecer .campo pre{max-height:220px;overflow:auto}
+@media (max-width:991px){.revisao-lado-a-lado{grid-template-columns:1fr}.lado-pdf{position:static}.lado-pdf iframe{height:70vh}}
+
+/* Checklist do parecer: os campos a ajustar viram linhas do comentário */
+.checklist{margin:var(--spacing-scale-2x) 0;padding:var(--spacing-scale-base) var(--spacing-scale-2x);border:1px solid var(--gray-10);border-radius:var(--surface-rounder-sm)}
+.checklist summary{cursor:pointer;font-weight:var(--font-weight-semi-bold)}
+.checklist ul{list-style:none;margin:var(--spacing-scale-base) 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px var(--spacing-scale-2x)}
+.checklist label{display:flex;align-items:center;gap:var(--spacing-scale-half);font-size:var(--font-size-scale-down-01);margin:0;cursor:pointer}
+.checklist .ia-campo{font-size:var(--font-size-scale-down-02);color:var(--texto-aviso);font-weight:var(--font-weight-semi-bold)}

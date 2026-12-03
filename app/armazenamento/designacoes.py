@@ -33,6 +33,8 @@ class Designacoes:
             con.execute(ESQUEMA)
             # Quantas versões do plano o revisor já recebeu por e-mail (mais de uma: o docente reenviou)
             con.execute('ALTER TABLE designacoes ADD COLUMN IF NOT EXISTS avisos INTEGER NOT NULL DEFAULT 0')
+            # Último lembrete automático ao revisor (plano esperando o parecer há dias)
+            con.execute('ALTER TABLE designacoes ADD COLUMN IF NOT EXISTS lembrado_em TEXT')
 
     def _conexao(self):
         return self.banco.conexao()
@@ -63,15 +65,20 @@ class Designacoes:
             con.execute('INSERT INTO designacoes (arquivo, curso, revisor_email, designado_em, designado_por) '
                         'VALUES (%s, %s, %s, %s, %s) ON CONFLICT (arquivo) DO UPDATE SET curso = EXCLUDED.curso, '
                         'revisor_email = EXCLUDED.revisor_email, designado_em = EXCLUDED.designado_em, '
-                        "designado_por = EXCLUDED.designado_por, assinatura = '', avisado_em = NULL, avisos = 0",
+                        "designado_por = EXCLUDED.designado_por, assinatura = '', avisado_em = NULL, avisos = 0, lembrado_em = NULL",
                         (arquivo, curso, revisor_email, _agora(), designado_por))
         return self.obter(arquivo)
 
     def marcar_aviso(self, arquivo, assinatura):
         """O revisor foi avisado da versão `assinatura` do plano."""
         with self._trava, self._conexao() as con:
-            con.execute('UPDATE designacoes SET assinatura = %s, avisado_em = %s, avisos = avisos + 1 WHERE arquivo = %s',
+            con.execute('UPDATE designacoes SET assinatura = %s, avisado_em = %s, avisos = avisos + 1, lembrado_em = NULL '
+                        'WHERE arquivo = %s',
                         (assinatura, _agora(), arquivo))
+
+    def marcar_lembrete(self, arquivo, quando):
+        with self._trava, self._conexao() as con:
+            con.execute('UPDATE designacoes SET lembrado_em = %s WHERE arquivo = %s', (quando, arquivo))
 
     def remover(self, arquivo):
         with self._trava, self._conexao() as con:
