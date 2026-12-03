@@ -1,0 +1,1745 @@
+{
+ "Algoritmos": {
+  "codigo": "CCC0701",
+  "ementa": "Conceitos em algoritmos. Raciocínio lógico para a resolução de problemas. Aspectos gerais de representação: pseudo linguagem e fluxogramas. Tipos de dados. Entrada e saída. Estruturas de controle. Modularidade, organização e abstração. Práticas em linguagem de programação.",
+  "basicas": [
+   "ASCENCIO, Ana Fernanda Gomes; CAMPOS, Edilene Aparecida Veneruchi de. Fundamentos da programação de computadores: algoritmos, Pascal, C/C++ (padrão ansi) e Java. 3. ed. São Paulo: Pearson Education do Brasil, 2012.",
+   "CORMEN, Thomas H et al. Algoritmos: teoria e prática . 2. ed. Rio de Janeiro: Elsevier, Campus, 2012.",
+   "SILVA, Osmar Quirino da. Estrutura de dados e algoritmos usando C: fundamentos e aplicações . Rio de Janeiro, RJ: Ciência Moderna, 2007."
+  ],
+  "complementares": [
+   "BORATTI, Isaias Camilo; OLIVEIRA, Álvaro Borges de. Introdução à programação: Algoritmos. 3. ed. Florianópolis: Visual Books, 2007.",
+   "DEITEL, Harvey M.; DEITEL, Paul J. . Java como programar. 8. ed. São Paulo: Pearson Prentice Hall, 2010.",
+   "FEOFILOFF, Paulo. Algoritmos em linguagem C. Rio de Janeiro: Elsevier, 2009.",
+   "FORBELLONE, André Luiz Villar; EBERSPÄCHER, Henri Frederico. Lógica de programação: a construção de algoritmos e estruturas de dados. 3. ed. São Paulo: Pearson Prentice Hall, 2005.",
+   "GUIMARÃES, Angelo de Moura; LAGES, Newton Alberto de Castilho. Algoritmos e estruturas de dados. Rio de Janeiro: Livros Técnicos e Científicos, 1994"
+  ]
+ },
+ "Fundamentos da Computação": {
+  "codigo": "CCC0702",
+  "ementa": "Histórico da Computação. Principais conceitos da computação. Organização, Estrutura e Operação de Arquivos. Diretórios: Conteúdo e Estrutura. Arquivos de Sistema. Representação Digital e Analógica. Sistemas numéricos.",
+  "basicas": [
+   "Gersting, J. L. Fundamentos matemáticos para a ciência da computação: um tratamento moderno de matemática discreta. 5. ed. Rio de Janeiro: LTC, 2004.",
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP: Cengage Learning, c2012.",
+   "SILBERSCHATZ, Abraham; GALVIN, Peter Baer; GAGNE, Greg. Fundamentos de sistemas operacionais: princípios básicos. Rio de Janeiro: LTC, 2013."
+  ],
+  "complementares": [
+   "CAPRON, H.L; JOHNSON, J.A. Introdução à Informática - 8 ed. São Paulo - SP - Pearson Prentice Hall, 2004.",
+   "DALE, Nell; LEWIS, John. Ciência da computação. 4. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2011.",
+   "FIDELI, Ricardo Daniel; POLLONI, Enrico Giulio Franco; PERES, Fernando Eduardo - Introdução à Ciência da Computação - 2 ed. São Paulo: Cengage Learning, 2010.",
+   "MONTEIRO, Mário A. Introdução a Organização de Computadores. 5 ed. Rio de Janeiro: Livros Técnicos e Científicos, 2007.",
+   "NORTON, P. Introdução à Informática. São Paulo: Makron Bocks, 1996.Pearson Makron Books, 2009."
+  ]
+ },
+ "Fundamentos Matemáticos da Computação": {
+  "codigo": "CCC0703",
+  "ementa": "Álgebra Booleana. Lógica Proposicional e de Predicados, Sintaxe e Semântica. Sistemas Dedutivos, Demonstrações e aplicações à Computação. Corretude. Completude.",
+  "basicas": [
+   "GERSTING, Judith L. Fundamentos matemáticos para a ciência da computação: um tratamento moderno de matemática discreta. 5. ed. Rio de Janeiro: LTC, 2004.",
+   "MENEZES, Paulo Blauth. Matemática discreta para computação e informática. 4. ed. Porto Alegre: Bookman, 2013.",
+   "SCHEINERMAN, Edward R. Matemática discreta: uma introdução. São Paulo, SP: Cengage Learning, 2011."
+  ],
+  "complementares": [
+   "FEDELI, Ricardo Daniel; POLLONI, Enrico Giulio Franco; PERES, Fernando Eduardo. Introdução à ciência da computação. 2. ed. São Paulo: Cengage Learning, 2010.",
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP: Cengage Learning, 2012.",
+   "HUNTER, David James. Fundamentos da matemática discreta. Rio de Janeiro: LTC, 2011.",
+   "ROSA, João Luís Garcia. Linguagens formais e autômatos. Rio de Janeiro: LTC, 2010.",
+   "SOUZA, João Nunes de. Lógica para ciência da computação: uma introdução concisa. 2. ed. rev. e atual. Rio de Janeiro: Campus, Elsevier, 2008."
+  ]
+ },
+ "Inglês Instrumental": {
+  "codigo": "CCC0704",
+  "ementa": "Pronomes pessoais, demonstrativos e possessivos. Revisão dos tempos verbais. Verbo to be. Imperativo. Vocabulário técnico. Apresentação pessoal. Compreensão oral de informações gerais. Estratégias de leitura: leitura de informações gerais e específicas; compreensão de leitura em textos de computação.",
+  "basicas": [
+   "GLENDINNING, Eric H. & McEWAN, John. Basic English for Computing - Rev Upd edition. Oxford: Oxford University Press, 2003.",
+   "GLENDINNING, Eric H. & McEWAN, John. Oxford English for Information Technology. 2nd ed. Oxford: Oxford University Press, 2006.",
+   "MARKS, John. Check Your English Vocabulary for Computers and Information Technology. 3rd edition. London: Bloomsbury Publishing, 2009."
+  ],
+  "complementares": [
+   "EMMERSON, Paul, email English. 2nd edition. Oxford: Macmillan, 2013.",
+   "ESTERAS, Santiago Remacha. Infotech - English for Computer Users - Student'S Book - Fourth Edition. Cambridge: Cambridge University Press, 2008.",
+   "MURPHY, Raymond. Basic Grammar in Use. 3rd edition. Cambridge: Cambridge University Press, 2010.",
+   "OXFORD Dictionary of Computer Science. 7th ed. Oxford: Oxford University Press, 2016.",
+   "Oxford Advanced Learner's Dictionary, 8th Edition. Oxford: Oxford University Press, 2011."
+  ]
+ },
+ "Metodologia Científica": {
+  "codigo": "CCC0705",
+  "ementa": "Ciência e Método. Estilos de Pesquisa. Preparação de um Trabalho de Pesquisa. Análise Crítica de Propostas de Trabalhos Científicos. Normas de formatação de trabalhos acadêmicos. Relatórios, artigos e monografias. Plágio.",
+  "basicas": [
+   "AZEVEDO, Celicina Borges. Metodologia científica: ao alcance de todos. 2. ed. Barueri, SP: Manole, 2009.",
+   "CERVO, Amado Luiz; BERVIAN, Pedro Alcino; SILVA, Roberto da. Metodologia científica. 6. ed. São Paulo: Pearson, 2007.",
+   "MARCONI, Marina de Andrade; LAKATOS, Eva Maria. Fundamentos de metodologia científica. 7. ed. São Paulo: Atlas, 2010."
+  ],
+  "complementares": [
+   "ALMEIDA, Mário de Souza. Elaboração de projeto, tcc, dissertação e tese: uma abordagem simples, prática e objetiva . São Paulo: Atlas, 2011.",
+   "COSTA, Eduard Montgomery Meira. Escrevendo trabalhos de conclusão de cursos: guia para escrever teses, monografias, artigos e outros textos técnicos. 2. ed., rev. e ampl. Rio de Janeiro: Ciência Moderna, 2012.",
+   "DEMO, Pedro. Introdução à metodologia da ciência. 2. ed. São Paulo, SP: Atlas, 2009.",
+   "FONSECA, Maria Hemília. Curso de metodologia na elaboração de trabalhos acadêmicos. Rio de Janeiro: Ciência Moderna, 2009.",
+   "GIL, Antônio Carlos. Como elaborar projetos de pesquisa. 5. ed. São Paulo: Atlas, 2010."
+  ]
+ },
+ "Pré-Cálculo": {
+  "codigo": "CCC0706",
+  "ementa": "Conjuntos numéricos e suas propriedades. Radiciação e potenciação. Polinômios. Produtos notáveis. Fatoração de polinômios. Expressões Fracionárias. Equações de 1º e 2º graus. Inequações. Trigonometria. Exponencial. Logaritmo. Números reais. Funções.",
+  "basicas": [
+   "BOULOS, Paulo. Pré-Cálculo. São Paulo: Pearson Education, Makron Books, 2001.",
+   "BOULOS, Paulo. Cálculo diferencial e integral. São Paulo: Pearson Makron Books, 1999.",
+   "STEWART, James. Cálculo. 7a Ed. São Paulo: Cengage Learning, 2015."
+  ],
+  "complementares": [
+   "ANTON, Howard; BIVENS, Irl; STEPHEN, Davis. Cálculo. 8a Ed. Porto Alegre: Bookman, 2007.",
+   "IEZZI, Gelson. Fundamentos de matemática elementar 3: trigonometria. 8a Ed. São Paulo, SP: Atual, 2004.",
+   "IEZZI, Gelson; MURAKAMI, Carlos. Fundamentos de matemática elementar 1: conjuntos, funções. 8a Ed. São Paulo: Atual, 2004.",
+   "IEZZI, Gelson. Fundamentos de matemática elementar 6: complexos, polinômios, equações. 7a Ed. São Paulo: Atual, 2005.",
+   "LEITHOLD, Louis. O cálculo com geometria analítica. 3. Ed. São Paulo: HARBRA, 1994."
+  ]
+ },
+ "Álgebra Linear": {
+  "codigo": "CCC0707",
+  "ementa": "Matriz. Determinantes; Matriz Inversa; Sistemas de Equações Lineares; Espaços Vetoriais; Espaços Vetoriais com produto interno; Transformações lineares; Decomposição LU; Autovalores e Autovetores. Diagonalização. Bases Ortonormais. Projeções Ortogonais. Transformações em Espaços com Produto Interno.",
+  "basicas": [
+   "BOLDRINI, José Luiz et al. Álgebra linear. 3. ed. São Paulo: Harbra, 1980.",
+   "POOLE, David; MONTEIRO, Martha Salerno. Algebra linear. São Paulo: Cenage Learning, 2004.",
+   "STEINBRUCH, Alfredo; WINTERLE, Paulo. Algebra linear. 2. ed. São Paulo: Pearson Makron Books, 1987."
+  ],
+  "complementares": [
+   "DOMINGUES, Hygino H.; IEZZI, Gelson. Álgebra moderna. 4. ed. São Paulo: Atual, 2003.",
+   "ESPINOSA, Isabel Cristina de Oliveira Navarro; BISCOLLA, Laura Maria da Cunha Canto Oliva; BARBIERI FILHO, Plinio. Álgebra linear para computação. Rio de Janeiro: LTC, 2007.",
+   "KOLMAN, Bernard; HILL, David R (Aut.). Álgebra linear com aplicações. 9. ed. Rio de Janeiro: LTC, 2013.",
+   "LAY, David C. Álgebra linear e suas aplicações. 4. ed. Rio de Janeiro: LTC, 2013.",
+   "LIPSCHUTZ, Seymour; LIPSON, Marc. Álgebra linear. 4. ed. Porto Alegre: Bookman, 2011."
+  ]
+ },
+ "Cálculo Diferencial e Integral I": {
+  "codigo": "CCC0708",
+  "ementa": "Limite e continuidade de funções. Derivada. Regras de diferenciação. Aplicações da derivada: comportamento de funções e regra de L’hôpital.",
+  "basicas": [
+   "FLEMMING, Diva Marília; GONÇALVES, Mirian Buss. Cálculo A: funções, limite, derivação e integração. 6. ed. São Paulo: Pearson Prentice Hall, 2006.",
+   "GUIDORIZZI, Hamilton L. Um curso de cálculo. 5a Ed. Rio de Janeiro: LTC, 2001.",
+   "HUGHES-HALLETT, Deborah et al. Cálculo de uma variável. 3. ed. Rio de Janeiro, LTC, 2004."
+  ],
+  "complementares": [
+   "ANTON, Howard; BIVENS, Irl; STEPHEN, Davis. Cálculo. 8. ed. Porto Alegre: Bookman, 2007.",
+   "CÁLCULO e aplicações. São Paulo E. Blücker, 1999.",
+   "IEZZI, Gelson; MURAKAMI, Carlos.; MACHADO Nilson José. Fundamentos de matemática elementar 8: limites, derivadas, noções de integral .6a Ed. São Paulo, SP: Atual, 2005.",
+   "LEITHOLD, Louis. O cálculo com geometria analítica. 3. Ed. São Paulo: HARBRA, 1994.",
+   "STEWART, James. Cálculo. 2. ed. São Paulo: Cengage Learning, 2010."
+  ]
+ },
+ "Circuitos Digitais": {
+  "codigo": "CCC0709",
+  "ementa": "Circuitos combinacionais: análise e síntese. Circuitos sequenciais: análise. Memórias, flips-flops e registradores. Osciladores. Gerador de clock.",
+  "basicas": [
+   "BOYLESTAD, R. L. Introdução à Análise de Circuitos. 10.ed. Rio de Janeiro: Prentice Hall do Brasil.",
+   "MALVINO, Albert Paul, Eletrônica. 4a. Ed. São Paulo: McGraw-Hill. vol.1. 2008.",
+   "NASHELSKY, L.; BOYLESTAD, R. Dispositivos Eletrônicos e teoria de circuitos. 8.ed. São Paulo: Pearsoned, 2004."
+  ],
+  "complementares": [
+   "IRWIN, David J. Análise de Circuitos em Engenharia. São Paulo: Makron Books do Brasil, 2000.",
+   "IDOETA, I. V.; CAPUANO, F. G. Elementos de Eletrônica Digital. 40a. Ed. São Paulo: Érica, 2008.",
+   "TOCCI, R. J.; WIDMER, N. S. Sistemas Digitais: Princípios e Aplicações.11a. Ed. Rio de Janeiro: Pearson, 2003.",
+   "TURNER, L.W. Circuitos e dispositivos eletrônicos: semicondutores, optoeletrônica, microeletrônica. Curitiba: Hemus, 2004.",
+   "BOYLESTAD, Robert L. Dispositivos eletrônicos e teoria de circuitos. 11. ed. São Paulo: Pearson Prentice Hall, 2013."
+  ]
+ },
+ "Estrutura de Dados I": {
+  "codigo": "CCC0710",
+  "ementa": "Listas encadeadas, pilhas e filas. Algoritmos para pesquisa e ordenação. Tabelas de Hash. Árvores Binárias.",
+  "basicas": [
+   "CORMEN, Thomas H; LEISERSON, Charles Eric; RIVEST, Ronald L.; STEIN, Clifford. Algoritmos: teoria e prática . 3. ed. Rio de Janeiro: Elsevier, Campus, 2012.",
+   "SILVA, Osmar Quirino da. Estrutura de dados e algoritmos usando C: fundamentos e aplicações. Rio de Janeiro, RJ: Ciência Moderna, 2007.",
+   "Pereira, S. L. Estrutura de dados fundamentais: conceitos e aplicações. 12. ed. rev. e atual. São Paulo: Érica, 2009."
+  ],
+  "complementares": [
+   "FEOFILOFF, Paulo. Algoritmos em linguagem C. Rio de Janeiro: Elsevier, 2009 [3] CASTRO, Joubert Peixoto de. Linguagem C na prática. Rio de Janeiro, RJ: Ciência Moderna, 2008.",
+   "Forbellone, A. L. V.& Eberspächer, H. F. Lógica de programação: a construção de algoritmos e estruturas de dados. 3. ed. São Paulo: Pearson Prentice Hall, 2005.",
+   "ASCENCIO, Ana Fernanda Gomes; ARAUJO, Graziela Santos de. Estruturas de dados: algoritmos, análise da complexidade e implementações em Java e C/C++. São Paulo: Pearson Prentice Hall, 2010.",
+   "DEITEL, Harvey M.; DEITEL, Paul J. Java como programar. 8. ed. São Paulo, SP: Pearson Prentice Hall, 2010.",
+   "TANENBAUM, A. M.; LANGSAM, Y.; AUGENSTEIN, M.J. Estruturas de dados usando C. Makron Books, 1995."
+  ]
+ },
+ "Ética e Legislação": {
+  "codigo": "CCC0711",
+  "ementa": "Ética e moral, direitos humanos e questões raciais. Código de ética profissional. Noções gerais de Direito. Noções de regulamentação jurídica de informática. O dano e suas consequências. Crimes por computador. Propriedade Industrial. Direito Autoral.",
+  "basicas": [
+   "BARGER, Robert N. Ética na computação: uma abordagem baseada em casos. Rio de Janeiro: Livros Técnicos e Científicos, 2011.",
+   "CRESPO, Marcelo Xavier de Freitas. Crimes digitais. São Paulo: Saraiva, 2011.",
+   "MARQUES, Jader; SILVA, Maurício Faria da; MOREIRA, Fábio Lucas. O Direito na era digital. Porto Alegre: Liv. do Advogado, 2012."
+  ],
+  "complementares": [
+   "BRASIL; [Código de processo penal (1941)]; PINTO, Antonio Luiz de Toledo; WINDT, Marcia Cristina Vaz dos Santos; CÉSPEDES, Livia. Código de processo penal e Constituição Federal. 50. ed. São Paulo: Saraiva, 2010.",
+   "BRASIL; [Código de processo civil (1973)]. Código de processo civil e Constituição Federal. 59. ed. São Paulo: Saraiva, 2008.",
+   "LENZA, Pedro. Direito Constitucional esquematizado. 19. ed. São Paulo: Ed. Saraiva, 2015.",
+   "SÁ, A. Lopes de. Ética profissional. 6. ed.; rev. e ampl. São Paulo: Atlas, 2005.",
+   "SÁNCHEZ VÁZQUEZ, Adolfo. Ética. 34. ed. Rio de Janeiro: Civilização Brasileira, 2012."
+  ]
+ },
+ "Matemática Discreta": {
+  "codigo": "CCC0712",
+  "ementa": "Indução, recorrência, combinatória, teoria dos conjuntos, relações e funções. Relações de ordem, relações de equivalência, partições, sequência e séries. Propriedades de números Inteiros.",
+  "basicas": [
+   "GERSTING, J. L. Fundamentos matemáticos para a ciência da computação: um tratamento moderno de matemática discreta. 5. ed. Rio de Janeiro: LTC, 2004.",
+   "SCHEINERMAN, E. R. Matemática discreta: uma introdução. São Paulo: Cengage Learning, 2011.",
+   "LIPSCHUTZ, S.; MARC, L. Matemática Discreta. Coleção Schaum. Bookman, 2004."
+  ],
+  "complementares": [
+   "DANTE, Luiz Roberto. Matemática: contexto e aplicações: volume único: ensino médio. 3. ed. São Paulo, SP: Ática, 2010.",
+   "HUNTER, David J. Fundamentos da matemática discreta. Rio de Janeiro, RJ: LTC, 2011.",
+   "MENEZES, Paulo Blauth. Matemática Discreta para Computação e Informática. 4ª Ed. Artmed. 2010.",
+   "POLYA, George; ARAUJO, Heitor Lisboa de (Trad). A arte de resolver problemas: um novo aspecto do método matemático. Rio de Janeiro: Interciência, 2006.",
+   "SAMPAIO, Fausto Arnaud. Matemágica: história, aplicações e jogos matemáticos : volume II . Campinas, SP: Papirus, 2009."
+  ]
+ },
+ "Programação Orientada a Objetos I": {
+  "codigo": "CCC0713",
+  "ementa": "Classe, objeto e encapsulamento. Relacionamentos entre classes: agregação, composição, dependência e associação. Generalização e polimorfismo. Interfaces. Tratamento de Erros.",
+  "basicas": [
+   "DEITEL, Harvey M.; DEITEL, Paul J. . Java como programar. 8. ed. São Paulo: Pearson Prentice Hall, 2010.",
+   "HORSTMANN, Cay S; CORNELL, Gary. Core JAVA. 8. ed. São Paulo: Pearson Prentice Hall, 2010.",
+   "SANTOS, Rafael. Introdução à programação orientada a objetos usando Java. Rio de Janeiro: Elsevier: Campus, 2003."
+  ],
+  "complementares": [
+   "ASCENCIO, Ana Fernanda Gomes; CAMPOS, Edilene Aparecida Veneruchi de. Fundamentos da programação de computadores: algoritmos, Pascal, C/C++ (padrão ansi) e Java. 3. ed. São Paulo: Pearson Education do Brasil, 2012.",
+   "BARNES, David J.; KÖLLING, Michael. Programação orientada a objetos com Java: uma introdução prática usando o BLUEJ. 4. ed. São Paulo: Prentice Hall, 2009.",
+   "DEITEL, H. M et al. C#: como programar . São Paulo: Pearson Makron Books, 2007.",
+   "SIERRA, Kathy; BATES, Bert. Use a cabeça! Java. 2. ed. Rio de Janeiro: Alta Books, 2009.",
+   "FREEMAN, Eric; FREEMAN, Elisabeth; SIERRA, Kathy; BATES, Bert. Use a cabeça: padrões e projetos. 2. ed. rev. Rio de Janeiro: Alta Books, 2009."
+  ]
+ },
+ "Arquitetura de Computadores": {
+  "codigo": "CCC0714",
+  "ementa": "Organização de computadores: memórias, unidades centrais de processamento, entrada e saída, barramento de comunicação, interfaces e periféricos. Mecanismos de interrupção e de exceção. Arquiteturas RISC e CISC. Linguagens de montagem. Tecnologias multinúcleo e multiprocessadores.",
+  "basicas": [
+   "MONTEIRO, M. A. Introdução a organização de computadores. 5. ed. Rio de Janeiro: LTC, 2007.",
+   "STALLINGS, W. Arquitetura e organização de computadores. 8. ed. São Paulo, SP: Pearson Prentice Hall, 2010.",
+   "TANENBAUM, A. S. Organização estruturada de computadores. 5. ed. São Paulo, SP: Pearson Prentice Hall, 2007."
+  ],
+  "complementares": [
+   "CARTER, N. Teoria e problemas de arquitetura de computadores. Porto Alegre: Bookman, 2003.",
+   "DELGADO, José; RIBEIRO. Carlos. Arquitetura de computadores: 2. ed. rev. atual. Rio de Janeiro: LTC, 2009.",
+   "HENNESSY, J. L.; PATTERSON, D. A. Arquitetura de computadores: uma abordagem quantitativa. 4. ed. Rio de Janeiro: Elsevier, 2008.",
+   "PARHAMI, B. Arquitetura de computadores: de microprocessadores a supercomputadores. São Paulo, SP: McGraw do Brasil, 2007.",
+   "PEREIRA, Fábio. Microcontroladores PIC: técnicas avançadas. 6. ed. São Paulo: Érica, 2008."
+  ]
+ },
+ "Banco de Dados I": {
+  "codigo": "CCC0715",
+  "ementa": "Sistemas de banco de dados. Modelo de banco de dados relacional. Modelagem entidade-relacionamento. Normalização. Linguagem SQL. Álgebra relacional e cálculo relacional.",
+  "basicas": [
+   "DATE, C. J. Introdução a Sistemas de Banco de Dados, 8 ed. Rio de Janeiro: Elsevier, 2004.",
+   "HEUSER, Carlos Alberto. Projeto de Banco de Dados. - 6. ed. Porto Alegre : Bookman, 2009.",
+   "XAVIER, Fabrício S. V. SQL: dos conceitos às consultas complexas. Rio de Janeiro: Ciência Moderna, 2009."
+  ],
+  "complementares": [
+   "COUGO, Paulo. Modelagem Conceitual e Projeto de Banco de Dados. São Paulo: Campus, 1997.",
+   "MACHADO, Felipe Nery Rodrigues. Banco de dados: Projeto e Implementação. 2. ed. São Paulo : Érica, 2008.",
+   "OLIVEIRA, Celso H. Poderoso de. SQL Curso Prático. São Paulo: Novatec, 2002.",
+   "SILBERSCHATZ, Abraham; KORTH, Henry F.; SUDARSHAN, S. Sistema de banco de dados. 5 ed. Rio de Janeiro: Elsevier, 2006.",
+   "SILBERSCHATZ, Abraham; KORTH, Henry F.; SUDARSHAN, S. Sistema de banco de dados. 6 ed. São Paulo: Pearson Makron Books, 2012."
+  ]
+ },
+ "Cálculo Diferencial e Integral II": {
+  "codigo": "CCC0716",
+  "ementa": "Funções contínuas. Integral indefinida e definida. Integrais impróprias. Teorema fundamental do cálculo. Técnicas de integração. Aplicações da integral. Coordenadas polares e suas aplicações.",
+  "basicas": [
+   "GUIDORIZZI, Hamilton L. Um curso de cálculo. 5a Ed. Rio de Janeiro: LTC, 2010.",
+   "FLEMMING, Diva M; GONÇALVES, Mirian B. Cálculo A: funções, limite, derivação, integração. São Paulo: Pearson Prentice Hall, 2006.",
+   "HUGHES-HALLETT, Deborah et al. Cálculo e aplicações. São Paulo: E. Blücher, 1999."
+  ],
+  "complementares": [
+   "ANTON, Howard; BIVENS, Irl; STEPHEN, Davis. Cálculo. 8. ed. Porto Alegre: Bookman, 2007.",
+   "CÁLCULO e aplicações. São Paulo E. Blücker, 1999.",
+   "IEZZI, Gelson; MURAKAMI, Carlos; MACHADO Nilson José. Fundamentos de matemática elementar 8: limites, derivadas, noções de integral .6a Ed. São Paulo, SP: Atual, 2005.",
+   "LEITHOLD, Louis. O cálculo com geometria analítica. 3. Ed. São Paulo: HARBRA, 1994.",
+   "STEWART, James. Cálculo. 2. ed. São Paulo: Cengage Learning, 2010."
+  ]
+ },
+ "Epistemologia e Filosofia": {
+  "codigo": "CCC0717",
+  "ementa": "Introdução à filosofia da ciência. A ciência, sua especificidade e sua relação com outras formas de conhecimento. Teorias acerca do conhecimento e seus critérios de cientificidade. Ciência, ética e tecnologia. Problemas filosóficos e ciência da computação.",
+  "basicas": [
+   "BACHELARD, Gaston. A formação do espírito científico: contribuição para uma psicanálise do conhecimento. Rio de Janeiro: Contraponto, 1996.",
+   "DEMO, Pedro. Argumento de autoridade x autoridade do argumento: interfaces da cidadania e da epistemologia. Rio de Janeiro: Tempo Brasileiro, 2005.",
+   "SERRES, Michel; JACOBINA, Eloá. Os cinco sentidos: filosofia dos corpos misturados-1. Rio de Janeiro: Bertrand Brasil, 2001."
+  ],
+  "complementares": [
+   "ALVES, Rubem. Filosofia da ciência: introdução ao jogo e a suas regras. 16. ed. São Paulo: Loyola, 2011.",
+   "ANDERY, Maria Amália. Para compreender a ciência: uma perspectiva histórica. Rio de Janeiro: Espaço e Tempo, 2007.",
+   "CAPRA, Fritjof. A teia da vida: uma nova compreensão científica dos sistemas vivos. 12. ed. São Paulo: Cultrix, 2010.",
+   "MORIN, Edgar. Ciência com consciência. 14. ed. Rio de Janeiro: Bertrand, 2010.",
+   "SÁNCHEZ VÁZQUEZ, Adolfo. Ética. 34. ed. Rio de Janeiro: Civilização Brasileira, 2012."
+  ]
+ },
+ "Estrutura de Dados II": {
+  "codigo": "CCC0718",
+  "ementa": "Árvores balanceadas. Árvores B. Grafos: conceito, representação de grafos, busca em profundidade e largura, caminhos mínimos e grafos dirigidos.",
+  "basicas": [
+   "CORMEN, Thomas H; LEISERSON, Charles Eric; RIVEST, Ronald L.; STEIN, Clifford. Algoritmos: teoria e prática. 3. ed. Rio de Janeiro: Elsevier, Campus, 2012.",
+   "GERSTING, Judith L. Fundamentos matemáticos para a ciência da computação: um tratamento moderno de matemática discreta. 5. ed. Rio de Janeiro: LTC, 2004.",
+   "PEREIRA, S. L. Estrutura de dados fundamentais: conceitos e aplicações. 12. ed. rev. e atual. São Paulo: Érica, 2009."
+  ],
+  "complementares": [
+   "ASCENCIO, Ana Fernanda Gomes; ARAUJO, Graziela Santos de. Estruturas de dados: algoritmos, análise da complexidade e implementações em Java e C/C++. São Paulo: Pearson Prentice Hall, 2010.",
+   "CASTRO, Joubert Peixoto de. Linguagem C na prática. Rio de Janeiro, RJ: Ciência Moderna, 2008.",
+   "DEITEL, Harvey M.; DEITEL, Paul J. Java como programar. 8. ed. São Paulo, SP: Pearson Prentice Hall, 2010.",
+   "FEOFILOFF, Paulo. Algoritmos em linguagem C. Rio de Janeiro: Elsevier, 2009.",
+   "FORBELLONE, A. L. V.; EBERSPÄCHEr, H. F. Lógica de programação: a construção de algoritmos e estruturas de dados. 3. ed. São Paulo: Pearson Prentice Hall, 2005."
+  ]
+ },
+ "Paradigmas de Programação": {
+  "codigo": "CCC0719",
+  "ementa": "Visão comparativa de paradigmas de programação. Problemas tratáveis pelos paradigmas. Definição e caracterização dos principais paradigmas declarativos e imperativos.",
+  "basicas": [
+   "BROOKSHEAR, J. Glenn. Ciência da computação: uma visão abrangente. 11. ed. Porto Alegre: Bookman, 2013.",
+   "CORMEN, Thomas H; LEISERSON, Charles Eric; RIVEST, Ronald L.; STEIN, Clifford. Algoritmos: teoria e prática. 3. ed. Rio de Janeiro: Elsevier, Campus, 2012.",
+   "MELO, Ana Cristina Vieira de; SILVA, Flávio Soares Corrêa da. Princípios de linguagens de programação. 1. ed. São Paulo: E. Blücher, 2003."
+  ],
+  "complementares": [
+   "FEDELI, Ricardo Daniel; POLLONI, Enrico Giulio Franco; PERES, Fernando Eduardo. Introdução à ciência da computação. 2. ed. São Paulo: Cengage Learning, 2010.",
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo: Cengage Learning, 2012.",
+   "HORSTMANN, Cay S. Conceitos de computação com Java. 5. ed. Porto Alegre: Bookman Companhia Editora, 2009.",
+   "TOSCANI, Laira Vieira; VELOSO, Paulo A. S. Complexidade de algoritmos. 2. ed. Porto Alegre: Bookman, 2008.",
+   "SOUZA, João Nunes de. Lógica para ciência da computação: uma introdução concisa. 2. ed. rev. e atual. Rio de Janeiro: Campus, Elsevier, 2008."
+  ]
+ },
+ "Programação Orientada a Objetos II": {
+  "codigo": "CCC0720",
+  "ementa": "Reusabilidade de software. Padrões de Projeto. Frameworks",
+  "basicas": [
+   "FREEMAN, Eric; FREEMAN, Elisabeth; SIERRA, Kathy; BATES, Bert. Use a cabeça: padrões de projetos. 2. ed. rev. Rio de Janeiro: Alta Books, 2007.",
+   "SIERRA, Kathy; BATES, Bert. Use a cabeça!: Java. Rio de Janeiro: Alta Books, 2010.",
+   "WAZLAWICK, Raul Sidnei. Análise e projeto de sistemas de informação orientados a objetos. 2. ed. rev. e atual. Rio de Janeiro: Elsevier, Campus, 2011."
+  ],
+  "complementares": [
+   "BARNES, David J.; KÖLLING, Michael. Programação orientada a objetos com Java: uma introdução prática usando o BLUEJ. 4. ed. São Paulo: Prentice Hall, 2009.",
+   "DEITEL, Harvey M.; DEITEL, Paul J. . Java como programar. 8. ed. São Paulo: Pearson Prentice Hall, 2010.",
+   "ENGHOLM JR., Hélio. Engenharia de software na prática. São Paulo: Novatec, 2010.",
+   "PAULA FILHO, Wilson de Pádua. Engenharia de software: fundamentos, métodos e padrões. 3. ed. Rio de Janeiro: LTC, 2009.",
+   "SANTOS, Rafael. Introdução à programação orientada a objetos usando Java. Rio de Janeiro: Elsevier: Campus, 2003."
+  ]
+ },
+ "Banco de Dados II": {
+  "codigo": "CCC0721",
+  "ementa": "Sistemas de Gerenciamento de Banco de Dados (SGBD): arquitetura e aspectos operacionais (transações, controle de concorrência, distribuição e segurança). Aplicação de banco de dados em sistemas informáticos. Aspectos avançados de consultas, otimização e análise de desempenho. Tópicos em bancos de dados não convencionais.",
+  "basicas": [
+   "HEUSER, Carlos Alberto. Projeto de Banco de Dados. 6. ed. Porto Alegre: Bookman, 2009.",
+   "MACHADO, F. N. R. Projeto e Implementação de Banco de Dados. 2 ed. São Paulo: Érica, 2008.",
+   "XAVIER, F. S. V. PEREIRA, L. B. R. SQL dos Conceitos às Consultas Complexas. Rio de Janeiro: Editora Ciência Moderna Ltda, 2009."
+  ],
+  "complementares": [
+   "COUGO, Paulo. Modelagem Conceitual e Projeto de Banco de Dados. São Paulo: Campus, 1997.",
+   "DATE, C. J. Introdução a sistemas de banco de dados, 8. ed. Rio de Janeiro: Elsevier, 2004.",
+   "MILANI, André. MySQL: guia do programador. São Paulo: Novatec, 2006.",
+   "OLIVEIRA, Celso H. Poderoso de. SQL: Curso Prático. São Paulo: Editora Novatec., 2002.",
+   "SILBERSCHATZ, Abraham; KORTH, Henry F.; SUDARSHAN, S. Sistema de banco de dados. 5 ed. Rio de Janeiro: Elsevier, 2006."
+  ]
+ },
+ "Ciência, Tecnologia e Sociedade": {
+  "codigo": "CCC0722",
+  "ementa": "Racionalização, ciência e tecnologia na sociedade moderna. Inovação tecnológica e desenvolvimento econômico. Tecnologia, trabalho e organização produtiva. Tecnologia como controle social. Compreensão do tempo e do espaço. Os efeitos da tecnologia sobre a sociabilidade, as condições de trabalho e os arranjos institucionais. Tecnologia, individualização e competência. Mundialização e tecnologia. Relações etnico-raciais. Lixo eletrônico. Modos de produção e seus modelos: taylorismo, fordismo e toyotismo.",
+  "basicas": [
+   "IANNI, Octavio. A era do globalismo. 8. ed. Rio de Janeiro: Civilização Brasileira, 2004.",
+   "IANNI, Octavio. A sociedade global. 15. ed. Rio de Janeiro: Civilização Brasileira, 2013.",
+   "GATTI, Daniel Couto. Sociedade informacional e analfabetismo digital: relações entre comunicação, computação e internet. Bauru, SP: EDUSC, 2005."
+  ],
+  "complementares": [
+   "DRUCKER, Peter F. Tecnologia, administração e sociedade. Rio de Janeiro: Elsevier, 2012.",
+   "ENCRUZILHADAS da cultura: Desenvolvimento, tecnologias e sociedade. Taubaté, SP: Cabral, 2013.",
+   "NEVES, Ricardo. O Novo mundo digital: você já está nele: oportunidades, ameaças e as mudanças que estamos vivendo. Rio de Janeiro (RJ): Relume Dumará, 2007.",
+   "FERRETTI, Celso João (Org). Novas tecnologias, trabalho e educação: um debate multidisciplinar. 12. ed. Petrópolis: Vozes, 2010.",
+   "KAISER, Jakzam; FERREIRA, Carlito. Santa Catarina Brasil: oportunidades & negócios: panorama da sociedade catarinense atual. 7. ed. Florianópolis, SC: Letras Brasileiras, 2007."
+  ]
+ },
+ "Desenvolvimento Web I": {
+  "codigo": "CCC0723",
+  "ementa": "Introdução ao modelo de arquitetura e servidores Web. Linguagem de marcação. Linguagem de scripts. Folhas de estilo. Linguagem do lado do servidor. Desenvolvimento de aplicações Web dinâmicas e banco de dados.",
+  "basicas": [
+   "HOGAN, Brian P. HTML 5 and CSS3: desenvolva hoje com o padrão de amanhã . Rio de Janeiro: Editora Ciência Moderna, 2012.",
+   "MANZANO, José Augusto N. G; TOLEDO, Suely Alves de. Guia de orientação e desenvolvimento de sites HTML, XHTML, CSS e Java Script/JScript. São Paulo: Érica, 2008.",
+   "PRESSMAN, Roger S. Engenharia web. Rio de Janeiro: Livros Técnicos e Científicos, 2009."
+  ],
+  "complementares": [
+   "DIAS, Cláudia. Usabilidade na WEB: criando portais mais acessíveis. 2. ed. Rio de Janeiro: Alta Books, 2006.",
+   "RUAS, Nilson. Criando sites com HTML 4. Florianópolis: Visual Books, 2002.",
+   "RUAS, Nilson da Silva. Criando sites web com folhas de estilo. Florianópolis: Visual Books, 2003.",
+   "WATRALL, Ethan; SIARTO, Jeff. Use a cabeça! web design . Rio de Janeiro: Alta Books, 2009.",
+   "MENASCÉ, Daniel A.; ALMEIDA, Virgilio A. F. Planejamento de capacidade para serviços na web: métricas, modelos e métodos. Rio de Janeiro: Campus, 2002."
+  ]
+ },
+ "Extensão e Pesquisa em Computação": {
+  "codigo": "CCC0724",
+  "ementa": "As definições de extensão e pesquisa segundo o Plano de Desenvolvimento Institucional do IFC. Métodos de pesquisa em computação. Modalidades de trabalhos científicos. Escrita científica. Etapas para elaboração de um projeto de pesquisa. Revisão da Literatura. Pôsteres e apresentações orais. Extensão em computação. Relação computação-acadêmia-comunidade. Projetos de computação voltados aos Arranjos Produtivos Locais.",
+  "basicas": [
+   "ACEVEDO, Cláudia Rosa. Como fazer monografias: tcc, dissertações, teses. 4 ed. rev. e atual. São Paulo, SP: Atlas, 2013.",
+   "SEVERINO, A. J. Metodologia do Trabalho Científico. 23. Ed. Rev. São Paulo: Cortez, 2007.",
+   "WAZLAWICK, Raul Sidnei. Metodologia De Pesquisa Para Ciência da Computação. Rio De Janeiro: Elsevier, 2008."
+  ],
+  "complementares": [
+   "ALMEIDA, Mário de Souza. Elaboração de projeto, tcc, dissertação e tese: uma abordagem simples, prática e objetiva. São Paulo: Atlas, 2011.",
+   "DEMO, P. Educar Pela Pesquisa. Campinas: Autores Associados, 1998.",
+   "FONSECA, Maria Hemília. Curso de metodologia na elaboração de trabalhos acadêmicos. Rio de Janeiro: Ciência Moderna, 2009.",
+   "GIL, Antônio Carlos. Como elaborar projetos de pesquisa. 5. ed. São Paulo: Atlas, 2010.",
+   "GONÇALVES, Nádia Gaiofatto; QUIMELLI, Gisele Alves de Sá. Princípios da extensão universitária: contribuições para uma discussão necessária. Editora CRV. 1ª ed. 2020."
+  ]
+ },
+ "Física": {
+  "codigo": "CCC0725",
+  "ementa": "Medidas físicas; Eletromagnetismo, Óptica.",
+  "basicas": [
+   "HALLIDAY, David; RESNICK, Robert; WALKER, Jearl. Fundamentos de física: v. 1: mecânica. 8. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2008.",
+   "HALLIDAY, David; RESNICK, Robert; WALKER, Jearl. Fundamentos de física: v. 2: gravitação, ondas e termodinâmica. 8. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2009.",
+   "JURAITIS, Klemensas Rimgaudas. Introdução ao laboratório de física experimental: métodos de obtenção, registro e análise de dados experimentais. Londrina: EDUEL, 2009."
+  ],
+  "complementares": [
+   "GRUPO DE REELABORAÇÃO DO ENSINO DE FÍSICA. Física 2: física térmica, óptica. 5. ed. São Paulo: Edusp, 2015.",
+   "FEYNMAN, Richard Phillips; LEIGHTON, Robert B; SANDS, Matthew. Feynman: lições de física: volume I . Porto Alegre: Bookman, 2008.",
+   "HEWITT, Paul G. Física conceitual. 11. ed. Porto Alegre: Bookman, 2011.",
+   "NUSSENZVEIG, H. M. Curso de física básica: 1 : mecânica. 4. ed. São Paulo: E. Blucher, 2002.",
+   "CAMPOS, Agostinho Aurélio Garcia; ALVES, Elmo Salomão; SPEZIALI, Nivaldo Lúcio. Física experimental básica na universidade. 2. ed. rev. Belo Horizonte: Ed. UFMG, 2011."
+  ]
+ },
+ "Métodos Numéricos": {
+  "codigo": "CCC0726",
+  "ementa": "Aritmética de ponto flutuante. Zeros de funções reais. Sistemas lineares. Métodos de fatoração de matrizes. Métodos de interpolação numérica. Interpolação polinomial. Ajuste de curvas. Diferenciação e integração numérica.",
+  "basicas": [
+   "BARROSO, Leônidas Conceição et al. Cálculo numérico (com aplicações). 2. ed. São Paulo: Harbra, 1987.",
+   "PRESS, William H.; FLANNERY, Brian P.; VETTERLING, William T.; TEUKOLSKY, Saul A. Métodos numéricos aplicados: rotinas em C ++. 3. ed. Porto Alegre: Bookman, 2011.",
+   "SPERANDIO, Décio; MENDES, João Teixeira; SILVA, Luiz Henry Monken e. Cálculo numérico: características matemáticas e computacionais dos métodos numéricos. São Paulo: Prentice Hall, 2003."
+  ],
+  "complementares": [
+   "BORCHE, Alejandro. Métodos numéricos. Porto Alegre: Ed. da UFGRS, 2008.",
+   "CHAPRA, Steven C.; CANALE, Raymond P. Métodos numéricos para engenharia. 5.ed. São Paulo, SP: Mc Graw Hill, 2008.",
+   "CUNHA, Maria Cristina Castro. Métodos numéricos. 2. ed. rev. ampl. Campinas, SP: Ed. da UNICAMP, 2000.",
+   "GILAT, Amos; SUBRAMANIAM, Vish. Métodos numéricos para engenheiros e cientistas: uma introdução com aplicações usando o MATLAB. Porto Alegre: Bookman, 2008.",
+   "PUGA, Leila Zardo; TARCIA, José Henrique Mendes; PAZ, Álvaro Puga. Cálculo numérico. 2. ed. São Paulo: LCTE, 2012."
+  ]
+ },
+ "Sistemas Operacionais": {
+  "codigo": "CCC0727",
+  "ementa": "O histórico, o conceito e os tipos de sistemas operacionais. A estrutura de sistemas operacionais. Gerenciamento de memória. Memória virtual. Conceito de processo. Gerência de processador: escalonamento de processos, monoprocessamento e multiprocessamento. Concorrência e sincronização de processos. Alocação de recursos e deadlocks. Gerenciamento de arquivos. Gerenciamento de dispositivos de entrada/saída.",
+  "basicas": [
+   "MACHADO, F. B.; MAIA, L. P. Arquitetura de sistemas operacionais. 4. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2007.",
+   "SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. Fundamentos de sistemas operacionais: princípios básicos. Rio de Janeiro: LTC, 2013.",
+   "SILBERSCHATZ, A. Sistemas operacionais com java. 7.ed. Rio de Janeiro: Elsevier, 2008."
+  ],
+  "complementares": [
+   "DEITEl, H. M.; DEITEl, P. J.; CHOFFNES, D. R. Sistemas operacionais. 3. ed. São Paulo, SP: Pearson Prentice Hall, 2008.",
+   "OLIVEIRA, R. S.; CARISSIMI, A. S.; TOSCANI, S. S. Sistemas operacionais. 4. ed. Porto Alegre, RS: Bookman, 2010.",
+   "TANENBAUM, A. S.; WOODHULL, A. S. Sistemas operacionais: projeto e implementação. 3. ed. Porto Alegre: Bookman, 2008.",
+   "DEITEL, H. M.; DEITEL, P. J. Java Como Programar. 8. Ed. São Paulo, SP: Pearson Prentice Hall, 2010.",
+   "SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. Fundamentos de sistemas operacionais. 8. ed. Rio de Janeiro: LTC, 2010."
+  ]
+ },
+ "Desenvolvimento Web II": {
+  "codigo": "CCC0728",
+  "ementa": "Segurança e arquitetura de sistemas Web. Serviços Web. Integração de sistemas. Tecnologias emergentes de sistemas Web.",
+  "basicas": [
+   "HOGAN, Brian P. HTML 5 and CSS3: desenvolva hoje com o padrão de amanhã . Rio de Janeiro: Editora Ciência Moderna, 2012.",
+   "LUCKOW, Décio Heinzelmann; MELO, Alexandre Altair de. Programação Java para a Web. São Paulo, SP: Novatec, 2010.",
+   "NIEDERAUER, Juliano. Desenvolvendo websites com PHP: aprenda a criar websites dinâmicos e interativos com PHP e bancos de dados. 2. ed. rev. e atual. São Paulo: Novatec, 2011."
+  ],
+  "complementares": [
+   "NIELSEN, Jakob; LORANGER, Hoa. Usabilidade na web: projetando websites com qualidade. Rio de Janeiro: Elsevier, Campus, 2007.",
+   "WATRALL, Ethan; SIARTO, Jeff. Use a cabeça! web design . Rio de Janeiro: Alta Books, 2012.",
+   "MENASCÉ, Daniel A.; ALMEIDA, Virgilio A. F. Planejamento de capacidade para serviços na web: métricas, modelos e métodos. Rio de Janeiro: Campus, 2002.",
+   "PEREIRA, Caio Ribeiro. Construindo APIs REST com Node.js. São Paulo: Casa do Código, 2017.",
+   "TEIXEIRA, Fabricio. Introdução e boas práticas em UX Design. São Paulo: Casa do Código, 2015."
+  ]
+ },
+ "Engenharia de Software I": {
+  "codigo": "CCC0729",
+  "ementa": "Introdução a Engenharia de Software. Processos de software. Engenharia de requisitos. Análise e projeto de software. Projeto de arquitetura. Projeto de interface com o usuário.",
+  "basicas": [
+   "PAULA FILHO, W. P. Engenharia de software: fundamentos, métodos e padrões. 3. ed. Rio de Janeiro: LTC, 2009.",
+   "PRESSMAN, R. S. Engenharia de software. São Paulo: Makron Bocks, 1995.",
+   "SOMMERVILLE, I. Engenharia de software. 8. ed. São Paulo: Pearson Prentice Hall, 2007."
+  ],
+  "complementares": [
+   "BEZERRA, Eduardo. Princípios de análise e projeto de sistemas com UML. Rio de Janeiro: Elsevier, 2007.",
+   "DELAMARO, M. E. MALDONADO, J. C. FILHO, M. Introdução ao Teste de Software. Rio de Janeiro: Elsevier, 2007.",
+   "ENGHOLM JR., Hélio. Engenharia de software na prática. São Paulo: Novatec, 2010.",
+   "FOWLER, M. UML Essencial. 3ª ed. Editora Bookman, 2005.",
+   "HÉLIO, E. J. Engenharia de Software na Prática. São Paulo: Novatec Editora, 2010."
+  ]
+ },
+ "Interação Humana com Dispositivos": {
+  "codigo": "CCC0730",
+  "ementa": "Introdução a interação humana com dispositivos. Ergonomia aplicada à informática. Usabilidade e os critérios ergonômicos, inclusive considerando características étnicas. Critério de usabilidade. Recomendações de acessibilidade. Navegabilidade. Projeto e avaliação de interfaces de interação humana com dispositivos.",
+  "basicas": [
+   "KRUG, S. Não me Faça Pensar: Uma Abordagem de Bom Senso À Usabilidade Na Web. 2. Ed. Rev. Rio de Janeiro: Alta Books, 2010.",
+   "NETTO, A. A. De O Ihc: Modelagem e Gerência de Interfaces com o Usuário. Florianópolis, SC: Visual Books, 2004.",
+   "PREECE, J.; ROGERS, Y.; SHARP, H. Design de Interação: Além Da Interação Homem- Computador. Porto Alegre, RS: Bookman, 2005."
+  ],
+  "complementares": [
+   "BENYON, D. Interação humano-computador. 2. ed. São Paulo: Prentice Hall, 2011.",
+   "CYBIS, W.; BETIOL, A.H.; FAUST, R. Ergonomia e usabilidade: conhecimentos, métodos e aplicações. 2. ed. rev. e ampl. São Paulo: Novatec, 2010.",
+   "DIAS, C. Usabilidade na Web: Criando Portais Mais Acessíveis. 2. Ed. Rio De Janeiro: Alta Books, 2006.",
+   "OLIVEIRA NETTO, A.A. IHC E A Engenharia Pedagógica. Florianópolis, SC: Visual Books, 2010.",
+   "PREECE, J.; ROGERS, Y.; SHARP, H.. Design de interação: além da interação homem-computador. Porto Alegre, RS: Bookman, 2005."
+  ]
+ },
+ "Probabilidade e Estatística": {
+  "codigo": "CCC0731",
+  "ementa": "Probabilidade: eventos. Independência de eventos. Experimentos aleatórios. Análise exploratória de dados. Espaços amostrais. Probabilidades em espaços amostrais discretos. Estatística descritiva. Variáveis discretas: distribuição binomial e distribuição de Poisson; Variáveis aleatórias contínuas: distribuição normal e distribuição de Student; Intervalo de confiança para a média (amostras grandes e pequenas); Correlação e regressão.",
+  "basicas": [
+   "CRESPO, A. A. Estatística fácil. 19. ed. atual. São Paulo: Saraiva, 2009.",
+   "FONSECA, J. S.; MARTINS, G. A. Curso de estatística. 6. ed. São Paulo, SP: Atlas, 1996.",
+   "LARSON, R; FARBER, E. Estatística aplicada. 4. ed. São Paulo: Pearson, 2010."
+  ],
+  "complementares": [
+   "BARBETTA, P. A. Estatística aplicada às ciências sociais. 7. ed. Florianópolis: UFSC, 2011.",
+   "MONTGOMERY, D. C.; RUNGER, G. C; HUBELE, N. F. Estatística aplicada à engenharia. 2. ed. São Paulo: LTC, 2004.",
+   "MORETTIN, P. A.; BUSSAB, W. O. Estatística básica. 6. ed., rev. e atual. São Paulo: Saraiva, 2010.",
+   "SMAILES, J.; MCGRANE, A. Estatística aplicada à administração com Excel. São Paulo; Atlas, 2002.",
+   "TRIOLA, M. F. Introdução à estatística. 10. ed. Rio de Janeiro: LTC, 2008."
+  ]
+ },
+ "Programação Lógica e Funcional": {
+  "codigo": "CCC0732",
+  "ementa": "Paradigma lógico. Linguagem de programação lógica. Cálculo lambda. Paradigma funcional. Linguagem de programação funcional. Funções recursivas.",
+  "basicas": [
+   "BROOKSHEAR, J. Glenn. Ciência da computação: uma visão abrangente. 11. ed. Porto Alegre: Bookman, 2013.",
+   "MELO, Ana Cristina Vieira de; SILVA, Flávio Soares Corrêa da. Princípios de linguagens de programação. 1. ed. São Paulo: E. Blücher, 2003.",
+   "SEBESTA, Robert W. Conceitos de linguagens de programação. 9. ed. Porto Alegre: Bookman, 2011."
+  ],
+  "complementares": [
+   "DALE, Nell; LEWIS, John. Ciência da computação. 4. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2011.",
+   "FORBELLONE, André Luiz Villar e EBERSPÄCHER, Henri Frederico. Lógica de Programação - A Construção de Algoritmos e Estrutura de Dados. 3a. Ed. Makron Books, 2005.",
+   "MEDEIROS, Luciano Frontino de. Inteligência artificial aplicada: uma abordagem introdutória. Editora Intersaberes 2018.",
+   "ALVES, William Pereira. Linguagem e lógica de programação. 1. ed. São Paulo: Érica, 2014.",
+   "SILVA, Flávio Soares Corrêa da. Modelos clássicos de computação. São Paulo Cengage Learning Editores 2006."
+  ]
+ },
+ "Projeto Aplicado I": {
+  "codigo": "CCC0733",
+  "ementa": "Desenvolvimento de ações de extensão junto aos Arranjos Produtivos Locais com vistas à curricularização da extensão, considerando os aspectos de inclusão e acessibilidade às Tecnologias de Informação e Comunicação.",
+  "basicas": [
+   "MELLO, Cleyson de Moraes; ALMEIDA, Rogério Moura de; PETRILLO, Regina Pentagna. Curricularização da Extensão Universitária. Ed. Freitas Bastos. 1a ed. 2020.",
+   "GONÇALVES, Nádia Gaiofatto; QUIMELLI, Gisele Alves de Sá. Princípios da extensão universitária: contribuições para uma discussão necessária. Editora CRV. 1a ed. 2020.",
+   "SIVERES, Luiz. A extensão universitária como princípio de aprendizagem. Editora Liber Livro. 1a. ed. 2013."
+  ],
+  "complementares": [
+   "PEIXOTO, Eduardo. Transformação Digital: uma jornada possível. Ed. Jandaíra. 1a. ed. 2021.",
+   "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6021, NBR 6022, NBR 6024, NBR 6027, NBR 10520, NBR 14724, NBR 10719. Rio de Janeiro: ABNT, 1989 a 2007.",
+   "BENDER, Willian N.; HORN, Maria da Graça Souza; RODRIGUES, Fernando de Siqueira. Aprendizagem Baseada em Projetos: Educação Diferenciada para o Século XXI. Editora Penso. 1a ed. 2014.",
+   "DO VALLE, André Bittencourt; MENDES, João Ricardo Barroca; FABRA, Marcantonio. Gerenciamento de Projetos. Editora FGV. 2a ed. 2014.",
+   "GONÇALVES, Hortência de Abreu. Manual de projetos de ex- tensão universitária. Editora Avercamp. 2008."
+  ]
+ },
+ "Redes de Computadores I": {
+  "codigo": "CCC0734",
+  "ementa": "Fundamentos de transmissão de dados. Topologias, protocolos e serviços em redes. Modelo de Referência OSI. Arquitetura TCP/IP. Interligação de redes de computadores.",
+  "basicas": [
+   "KUROSE, Jim; ROSS, Keith W. Redes de computadores e a internet: uma abordagem top-down, 8 ed. Editora Pearson, 2021 (ebook).",
+   "MAIA, Luiz P. Arquitetura de redes de computadores. Rio de Janeiro: LTC, 2009.",
+   "TANENBAUM, Andrew S.; FEAMSTER, Nick; WETHERALL, David. Redes de Computadores, 6ª ed. Bookman e Pearson, 2021 (ebook)."
+  ],
+  "complementares": [
+   "COMER, Douglas. Redes de computadores e internet: abrange transmissão de dados, ligações inter-redes, web e aplicações. 4. ed. Porto Alegre: Bookman, 2007.",
+   "RAPPAPORT, Theodore S. Comunicações sem fio: princípios e práticas - 2ª edição. Editora Pearson, 2008 (ebook).",
+   "STALLINGS, William. Redes e sistemas de comunicação de dados: [teoria e aplicações corporativas]. 5. ed. Rio de Janeiro: Elsevier, 2005.",
+   "SOUSA, Lindeberg B. Protocolos e Serviços de Redes. São Paulo: Érica, 2014 (ebook).",
+   "SOUSA, Lindeberg B. Administração de redes locais. 2ª edição. São Paulo: Érica, 2021 (ebook)."
+  ]
+ },
+ "Engenharia de Software II": {
+  "codigo": "CCC0735",
+  "ementa": "Metodologias de desenvolvimento de software. Reuso de software. Gerência de configuração. Gestão de qualidade e modelos de referência. Testes. Documentação de software.",
+  "basicas": [
+   "SOMMERVILLE, Ian. Engenharia de software. 8. ed. São Paulo: Pearson Prentice Hall, 2007.",
+   "PRESSMAN, Roger S. Engenharia de software. São Paulo: Makron Bocks, 1995.",
+   "PAULA FILHO, Wilson de Pádua. Engenharia de software: fundamentos, métodos e padrões. 3. ed. Rio de Janeiro: LTC, 2009."
+  ],
+  "complementares": [
+   "BEZERRA, Eduardo. Princípios de análise e projeto de sistemas com UML. 2. ed. rev. e atual. Rio de Janeiro: Elsevier, Campus, 2007.",
+   "ENGHOLM JR., Hélio. Engenharia de software na prática. São Paulo: Novatec, 2010.",
+   "DELAMARO, Márcio; MALDONADO, José Carlos; JINO, Mário. Introdução ao teste de software. Rio de Janeiro: Elsevier, 2007.",
+   "HÉLIO, E. J. Engenharia de Software na Prática. São Paulo: Novatec Editora, 2010.",
+   "PFLEEGER, Shari Lawrence. Engenharia de software: teoria e prática. 2. ed. São Paulo: Pearson Prentice Hall, 2004."
+  ]
+ },
+ "Inteligência Artificial": {
+  "codigo": "CCC0736",
+  "ementa": "Histórico e princípios da inteligência artificial. Busca em espaço de estados. Representação do conhecimento. Modelos e técnicas de computação simbólica, conexionista e evolucionária. Aplicações de IA.",
+  "basicas": [
+   "COPPIN, Ben. Inteligência artificial. Rio de Janeiro, RJ: Livros Técnicos e Científicos, 2010.",
+   "FACELI, Katti. Inteligência artificial: uma abordagem de aprendizado de máquina . Rio de Janeiro: LTC, 2011.",
+   "ROSA, João Luís Garcia. Fundamentos da Inteligência Artificial. São Paulo: LTC, 2011."
+  ],
+  "complementares": [
+   "ADAMS, Lee. Visualização e realidade virtual. Rio de Janeiro: Makron Books, 1994.",
+   "CASTRO, Joubert Peixoto de. Linguagem C na prática. Rio de Janeiro, RJ: Ciência Moderna, 2008.",
+   "Deitel, H. M.; Deitel, P. J.; Choffnes, D. R. Sistemas operacionais. 3. ed. São Paulo, SP: Pearson Prentice Hall, 2008.",
+   "FREITAS FILHO, Paulo José de. Introdução à modelagem e simulação de sistemas: com aplicações em Arena. 2. ed. rev. e atual. Florianópolis, SC: Visual Books, 2008.",
+   "SILVA, Osmar Quirino da. Estrutura de dados e algoritmos usando C: fundamentos e aplicações. Rio de Janeiro, RJ: Ciência Moderna, 2007."
+  ]
+ },
+ "Linguagens Formais e Autômatos": {
+  "codigo": "CCC0737",
+  "ementa": "Gramáticas. Linguagens regulares, livres de contexto e sensíveis ao contexto. Tipos de reconhecedores. Operações com linguagens. Propriedades das Linguagens. Autômatos de estados finitos determinísticos e não determinísticos. Autômatos de pilha. Hierarquia de Chomsky.",
+  "basicas": [
+   "DIVERIO, Tiarajú Asmuz; MENEZES, Paulo Blauth. Teoria da computação: máquinas universais e computabilidade . 3. ed. Porto Alegre: Instituto de Informática da UFRGS: Bookman, 2011.",
+   "MENEZES, Paulo Blauth. Linguagens formais e autômatos. 6. ed. Porto Alegre: Bookman, 2011.",
+   "ROSA, João Luís Garcia. Linguagens formais e autômatos. Rio de Janeiro, RJ: LTC, 2010."
+  ],
+  "complementares": [
+   "AHO, Alfred V. et al. Compiladores: princípios, técnicas e ferramentas. 2. ed. São Paulo, SP: Pearson Addison Wesley, 2008.",
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP: Cengage Learning, 2012.",
+   "HOPCROFT, John E.; ULLMAN, Jeffrei D.; MOTWANI, Rajeev. Introdução à Teoria de Autômatos, Linguagens e Computação. 2. ed. Rio de Janeiro: Elsevier, 2003.",
+   "LYONS, John. Linguagem e linguística: uma introdução. Rio de Janeiro: Livros Técnicos e Científicos, 1987.",
+   "SEBESTA, Robert W. Conceitos de linguagens de programação. 9. ed. Porto Alegre: Bookman, 2011."
+  ]
+ },
+ "Projeto Aplicado II": {
+  "codigo": "CCC0738",
+  "ementa": "Desenvolvimento de ações de extensão junto aos Arranjos Produtivos Locais com vistas à curricularização da extensão, considerando os aspectos de inclusão e acessibilidade às Tecnologias de Informação e Comunicação.",
+  "basicas": [
+   "MELLO, Cleyson de Moraes; ALMEIDA, Rogério Moura de; PETRILLO, Regina Pentagna. Curricularização da Extensão Universitária. Ed. Freitas Bastos. 1a ed. 2020.",
+   "GONÇALVES, Nádia Gaiofatto; QUIMELLI, Gisele Alves de Sá. Princípios da extensão universitária: contribuições para uma discussão necessária. Editora CRV. 1a ed. 2020.",
+   "SIVERES, Luiz. A extensão universitária como princípio de aprendizagem. Editora Liber Livro. 1a. ed. 2013."
+  ],
+  "complementares": [
+   "PEIXOTO, Eduardo. Transformação Digital: uma jornada possível. Ed. Jandaíra. 1a. ed. 2021.",
+   "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6021, NBR 6022, NBR 6024, NBR 6027, NBR 10520, NBR 14724, NBR 10719. Rio de Janeiro: ABNT, 1989 a 2007.",
+   "BENDER, Willian N.; HORN, Maria da Graça Souza; RODRIGUES, Fernando de Siqueira. Aprendizagem Baseada em Projetos: Educação Diferenciada para o Século XXI. Editora Penso. 1a ed. 2014.",
+   "DO VALLE, André Bittencourt; MENDES, João Ricardo Barroca; FABRA, Marcantonio. Gerenciamento de Projetos. Editora FGV. 2a ed. 2014.",
+   "GONÇALVES, Hortência de Abreu. Manual de projetos de ex- tensão universitária. Editora Avercamp. 2008."
+  ]
+ },
+ "Redes de Computadores II": {
+  "codigo": "CCC0739",
+  "ementa": "Aplicações e Serviços de rede. Protocolos de Aplicação. Qualidade de Serviço. Computação em nuvem. Segurança.",
+  "basicas": [
+   "KUROSE, Jim; ROSS, Keith W. Redes de computadores e a internet: uma abordagem top-down, 8 ed. Editora Pearson, 2021 (ebook).",
+   "STALLINGS, William. Criptografia e segurança de redes: princípios e práticas, 6ª edição. Editora Pearson, 2015 (ebook).",
+   "TANENBAUM, Andrew S.; FEAMSTER, Nick; WETHERALL, David. Redes de Computadores, 6ª ed. Bookman e Pearson, 2021."
+  ],
+  "complementares": [
+   "BURGESS, Mark. Princípios de administração de redes e sistemas, 2ª edição. Rio de Janeiro: Livros Técnicos e Científicos, 2006.",
+   "COMER, Douglas. Redes de computadores e internet: abrange transmissão de dados, ligações inter-redes, web e aplicações. 4. ed. Porto Alegre: Bookman, 2007.",
+   "MAIA, Luiz P. Arquitetura de redes de computadores. Rio de Janeiro: LTC, 2009.",
+   "STALLINGS, William. Redes e sistemas de comunicação de dados: [teoria e aplicações corporativas]. 5. ed. Rio de Janeiro: Elsevier, 2005.",
+   "SOUSA, Lindeberg B. Protocolos e Serviços de Redes. São Paulo: Érica, 2014 (ebook)."
+  ]
+ },
+ "Aprendizado de Máquina": {
+  "codigo": "CCC0740",
+  "ementa": "Introdução ao Aprendizado de Máquina. Modelos de regressão. Modelos bayesianos. Modelos conexionistas. Redução de dimensionalidade. Aplicações em classificação, agrupamento e predição. Métricas de avaliação.",
+  "basicas": [
+   "FACELI, Katti. Inteligência artificial: uma abordagem de aprendizado de máquina. Rio de Janeiro: LTC, 2011.",
+   "IZBICKI, Rafael; SANTOS, Tiago Mendonça dos. Aprendizado de máquina: uma abordagem estatística. São Carlos, SP: Editora Rafael Izbicki. 2020.",
+   "MURPHY, K. P. Machine Learning: A Probabilistic Perspective. Cambridge: MIT Press, 2012."
+  ],
+  "complementares": [
+   "DUDA, Richard O.; HART, Peter E.; STORK, David G. Pattern Classification. New York: Wiley-Interscience, 2000.",
+   "GOODFELLOW, I.; BENGIO, Y.; COURVILLE, A. Deep Learning. Cambridge: MIT Press, 2016.",
+   "HAYKIN, Simon S. Neural Networks and Learning Machines. New Jersey: Pearson Education, 2009.",
+   "NORVIG, Peter; RUSSELL, Stuart. Inteligência Artificial. Editora: Campus, 2004.",
+   "THEODORIDIS, Sergios; KOUTROUMBAS, Konstantinos. Pattern Recognition. Cambridge: Academic Press, 2008."
+  ]
+ },
+ "Compiladores": {
+  "codigo": "CCC0741",
+  "ementa": "Introdução à compilação. Análise léxica. Análise sintática. Análise semântica. Tabela de símbolos. Detecção de erros. Especificação de uma linguagem de programação para uma máquina hipotética. Geração de código. Ambientes de execução. Otimização de código. Análise e projeto de compiladores. Tópicos especiais em compiladores.",
+  "basicas": [
+   "AHO, Alfred V. et al. Compiladores: princípios, técnicas e ferramentas. 2. ed. São Paulo, SP: Pearson Addison Wesley, 2008.",
+   "MELO, Ana Cristina Vieira de; SILVA, Flávio Soares Corrêa da. Princípios de linguagens de programação. São Paulo: E. Blücher, 2003.",
+   "ROSA, João Luís Garcia. Linguagens formais e autômatos. Rio de Janeiro, RJ: LTC, 2010."
+  ],
+  "complementares": [
+   "DIVERIO, Tiarajú Asmuz; MENEZES, Paulo Blauth. Teoria da computação: máquinas universais e contabilidade. 3. ed. Porto Alegre: Instituto de Informática da UFRGS: Bookman, 2011.",
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP: Cengage Learning, 2012.",
+   "HOPCROFT, John E.; ULLMAN, Jeffrey D; MOTWANI, Rajeev. Introdução à teoria de autômatos, linguagens e computação. 2.ed. Rio de Janeiro: Elsevier, 2003.",
+   "MENEZES, Paulo Blauth. Linguagens formais e autômatos. 6. ed. Porto Alegre: Bookman, 2011.",
+   "SEBESTA, Robert W. Conceitos de linguagens de programação. 9. ed. Porto Alegre: Bookman, 2011."
+  ]
+ },
+ "Computação Gráfica": {
+  "codigo": "CCC0742",
+  "ementa": "Computação gráfica: origem e definição. Conceitos básicos de computação gráfica Fundamentos da computação gráfica bidimensional e tridimensional. Transformações geométricas em duas e três dimensões; coordenadas homogêneas e matrizes de transformação. Transformação entre sistemas de coordenadas 2D. Recorte. Fontes de luz. Remoção de linhas e superfícies ocultas. Modelos de tonalização (shading). Renderização, modelagem geométrica e animação computacional.",
+  "basicas": [
+   "AMMERAAL, Leen; ZHANG, Kang. Computação gráfica para programadores java. Editora LTC, 2008.",
+   "AZEVEDO, Eduardo. Computação Gráfica - Teoria e Prática. Editora Campus, 2003.",
+   "AZEVEDO, Eduardo; CONCI, Aura; LETA, Fabiana. Computação Gráfica. Editora Campus, 2007, vol. 2."
+  ],
+  "complementares": [
+   "DEITEL, H. M. DEITEL, P. J. Java Como Programar. 8. Ed. São Paulo, SP: Pearson Prentice Hall, 2010.",
+   "GERSTING, Judith L. Fundamentos matemáticos para a ciência da computação: um tratamento moderno de matemática discreta. 5. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2004.",
+   "LACOURT, H. Helena. Noções e fundamentos de geometria descritiva: ponto, reta, planos, métodos descritivos, figuras em planos. Rio de Janeiro: Guanabara Koogan, 1995.",
+   "MANZANO, José Augusto N. G. Estudo dirigido de linguagem C. 13. ed. rev. São Paulo: Érica, 2010.",
+   "WOODS, Richards; GONZALEZ, Rafael C. Processamento de Imagens. Editora Edgard Blucher, 2000."
+  ]
+ },
+ "Projeto de Trabalho de Conclusão de Curso": {
+  "codigo": "CCC0743",
+  "ementa": "As fases preparatórias para a elaboração de um projeto de pesquisa. Partes constitutivas de um projeto. Conceitos e técnicas para proceder à revisão bibliográfica. Desenvolvimento de pré-projeto na área de informática, a ser desenvolvido na disciplina de Trabalho de Curso.",
+  "basicas": [
+   "ACEVEDO, Cláudia Rosa. Como fazer monografias: tcc, dissertações, teses. 4 ed. rev. e atual. São Paulo, SP: Atlas, 2013.",
+   "SEVERINO, A. J. Metodologia do Trabalho Científico. 23. Ed. Rev. São Paulo: Cortez, 2007.",
+   "WAZLAWICK, Raul Sidnei. Metodologia De Pesquisa Para Ciência da Computação. Rio De Janeiro: Elsevier, 2008."
+  ],
+  "complementares": [
+   "ALMEIDA, Mário de Souza. Elaboração de projeto, tcc, dissertação e tese: uma abordagem simples, prática e objetiva. São Paulo: Atlas, 2011.",
+   "DEMO, Pedro. Educar pela pesquisa. 8. ed. Campinas: Autores Associados, 2007.",
+   "FONSECA, Maria Hemília. Curso de metodologia na elaboração de trabalhos acadêmicos. Rio de Janeiro: Ciência Moderna, 2009.",
+   "GIL, Antônio Carlos. Como elaborar projetos de pesquisa. 5. ed. São Paulo: Atlas, 2010.",
+   "MEDEIROS, João Bosco. Redação científica: a prática de fichamentos, resumos, resenhas. 11 ed. São Paulo, SP: Atlas, 2009."
+  ]
+ },
+ "Sistemas Embarcados": {
+  "codigo": "CCC0744",
+  "ementa": "Introdução aos sistemas embarcados. Aplicações de sistemas embarcados. Programação de microcontroladores. Sistemas de memória. Interfaces de comunicação. Sensores e atuadores. Dispositivos de entrada e saída.",
+  "basicas": [
+   "SOUZA, D. J. Desbravando o PIC. São Paulo: Editora Érica: 5a Ed, 2000.",
+   "SOUSA, Daniel Rodrigues de; SOUZA, David José de. Desbravando o PIC24: conheça os micro controladores de 16 bits. São Paulo, SP: Érica, 2008.",
+   "ZEXSEL, Roberto A. Sistemas digitais e microprocessadores. Curitiba: UFPR, 2012."
+  ],
+  "complementares": [
+   "MCROBERTS, Michael. Arduino básico. São Paulo: Novatec, 2011.",
+   "PEREIRA, Fábio. Microcontroladores PIC: técnicas avançadas. 6. ed. São Paulo: Érica, 2008.",
+   "ZANCO, Wagner da Silva. Microcontroladores PIC16F628A/648A: uma abordagem prática e objetiva. 2. ed. São Paulo: Erica, 2005.",
+   "PEREIRA, Fábio. Micro controladores PIC: programação em C. 7. ed. São Paulo, SP: Érica, 2003.",
+   "NICOLOSI, Denys Emílio Campion; SANTOS, Robson Clayson Battellocchi dos. Micontrolador PSoC: uma nova tecnologia, uma nova tendência . São Paulo, SP: Érica, 2006."
+  ]
+ },
+ "Ciência de Dados": {
+  "codigo": "CCC0745",
+  "ementa": "Fundamentos de ciência de dados e big data. Estatística para ciência de dados. Ambientes de programação e análise de dados. Pré-processamento dos dados. Técnicas de visualização. Comunicação de Resultados.",
+  "basicas": [
+   "GRUS, Joel. Data Science do Zero: Noções Fundamentais com Python. 2. ed. Rio de Janeiro: Alta Books, 2020.",
+   "McKINNEY, Wes. Python para Análise de Dados. Tratamento de dados com Pandas, Numpy e IPython. São Paulo: Novatec, 2018.",
+   "PROVOST, Foster; FAWCETT, Tom. Data science para negócios. Rio de Janeiro: Alta Books, 2016."
+  ],
+  "complementares": [
+   "BRUCE, Peter; BRUCE Andrew. Estatística Prática para Cientistas de Dados: 50 conceitos essenciais. Rio de Janeiro: Alta Books, 2019.",
+   "FOREMAM, John W. Data Smart: Usando Data Science Para Transformar Informação em Insight. Rio de Janeiro: Alta Books, 2016.",
+   "HARRISON, Matt. Machine Learning: Guia de Referência Rápida. São Paulo: Novatec, 2020.",
+   "MORETTIN, Pedro Alberto; BUSSAB, Wilton de Oliveira. Estatística básica. 8.ed. São Paulo: Saraiva, 2014.",
+   "WICKHAM, Hadley. R Para Data Science. Rio de Janeiro: Alta Books, 2019."
+  ]
+ },
+ "Empreendedorismo": {
+  "codigo": "CCC0746",
+  "ementa": "Gestão e estrutura organizacional. Atividades administrativas, gerenciais e processos de planejamento. Organização, direção e controle. Empreendedorismo e papel do empreendedor. Canvas, pitch e plano de negócio. Cases de sucesso.",
+  "basicas": [
+   "DORNELAS, José Carlos Assis. Empreendedorismo: transformando ideias em negócios. Rio de Janeiro: Campus, 2008.",
+   "DRUCKER, Peter F. Inovação e espírito empreendedor: prática e princípios. São Paulo: Editora Pioneira, 2001.",
+   "HISRICH, Robert D.; PETERS, Michael P; SHEPERD, Dean A. Empreendedorismo. 7. ed. Porto Alegre: Bookman, 2009."
+  ],
+  "complementares": [
+   "BERNARDI, Luiz Antônio. Manual de empreendedorismo e gestão: fundamentos, estratégias e dinâmica. 2. ed. São Paulo: Atlas, 2012.",
+   "BUSINESSWEEK. Empreendedorismo: as regras do jogo - Como os empreendedores mais dinâmicos do mundo alcançaram o topo. São Paulo: Nobel, 2009.",
+   "DOLABELA, Fernando. O segredo de Luísa: uma ideia, uma paixão e um plano de negócios: como nasce o empreendedor e se cria uma empresa. Rio de Janeiro: Sextante, 2008.",
+   "DORNELAS, José Carlos Assis. Empreendedorismo na prática: mitos e verdades do empreendedor de sucesso. Rio de Janeiro: Elsevier, 2007.",
+   "FELIPINI, Dailton. Empreendedorismo na internet: como encontrar e avaliar um lucrativo nicho de mercado. Rio de Janeiro: Brasport, 2010."
+  ]
+ },
+ "Segurança em Sistemas": {
+  "codigo": "CCC0747",
+  "ementa": "Princípios da segurança. Sistemas criptográficos. Problemas de Segurança. Tecnologias e soluções de proteção. Política de Segurança. Auditoria.",
+  "basicas": [
+   "STALLINGS, William. Segurança de computadores: princípios em práticas. 2. ed. Rio de Janeiro: Elsevier, 2014.",
+   "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR ISO/IEC 27001: Segurança da informação, segurança cibernética e proteção à privacidade - sistemas de gestão de segurança da informação - requisitos. 3ª ed. Rio de Janeiro. 2022.",
+   "STALLINGS, William. Criptografia e segurança de redes: princípios e práticas. 6. ed. São Paulo: Pearson, 2015."
+  ],
+  "complementares": [
+   "FERREIRA, Fernando N. F.; ARAÚJO, Márcio T. Política de segurança da informação: guia prático para elaboração e implementação. 2ª edição. Rio de Janeiro: Ciência Moderna, 2008.",
+   "RUFINO, Nelson M. Segurança em redes sem fio: aprenda a proteger suas informações em ambientes Wi-fi e Bluetooth. 4ª edição. São Paulo: Novatec, 2015.",
+   "ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR ISO/IEC 27002: Segurança da informação, segurança cibernética e proteção à privacidade - Controles de segurança da informação requisitos. 3ª ed. Rio de Janeiro. 2022. Componente Curricular",
+   "KOLBE JÚNIOR, Armando. Computação em Nuvem. Curitiba: Contentus, 2020.",
+   "NAKAMURA, Emilio T.; GEUS, Paulo L. Segurança de redes: em ambientes cooperativos. São Paulo: Novatec, 2007."
+  ]
+ },
+ "Teoria da Computação": {
+  "codigo": "CCC0748",
+  "ementa": "Programas, máquinas e computações. Máquinas universais. Computabilidade. Decidibilidade. Análise e complexidade de algoritmos. Classes e complexidade de problemas computacionais.",
+  "basicas": [
+   "DIVERIO, Tiarajú Asmuz; MENEZES, Paulo Blauth. Teoria da computação: máquinas universais e computabilidade. 3. ed. Porto Alegre: Instituto de Informática da UFRGS: Bookman, 2011.",
+   "HOPCROFT, John E.; ULLMAN, Jeffrey D; MOTWANI, Rajeev. Introdução à teoria de autômatos, linguagens e computação. 2.ed. Rio de Janeiro: Elsevier, 2003.",
+   "MENEZES, Paulo Blauth. Linguagens formais e autômatos. 6. ed. Porto Alegre: Bookman, 2011."
+  ],
+  "complementares": [
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP: Cengage Learning, 2012.",
+   "GERSTING, Judith L. Fundamentos matemáticos para a ciência da computação: um tratamento moderno de matemática discreta. 5. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2004.",
+   "MENEZES, Paulo Blauth. Matemática discreta para computação e informática. 4. ed. Porto Alegre: Bookman, 2013.",
+   "ROSA, João Luís Garcia. Linguagens formais e autômatos. Rio de Janeiro, RJ: LTC, 2010.",
+   "SEBESTA, Robert W. Conceitos de linguagens de programação. 9. ed. Porto Alegre: Bookman, 2011."
+  ]
+ },
+ "Trabalho de Conclusão de Curso": {
+  "codigo": "CCC0749",
+  "ementa": "Execução do Projeto de Trabalho de Curso. Implementação, prova e análise de resultados. Produção técnica e científica em consonância com as linhas de pesquisa do curso.",
+  "basicas": [
+   "ACEVEDO, Cláudia Rosa. Como fazer monografias: tcc, dissertações, teses. 4 ed. rev. e atual. São Paulo, SP: Atlas, 2013.",
+   "SEVERINO, A. J. Metodologia do Trabalho Científico. 23. Ed. Rev. São Paulo: Cortez, 2007.",
+   "WAZLAWICK, Raul Sidnei. Metodologia De Pesquisa Para Ciência da Computação. Rio De Janeiro: Elsevier, 2008."
+  ],
+  "complementares": [
+   "ALMEIDA, Mário de Souza. Elaboração de projeto, tcc, dissertação e tese: uma abordagem simples, prática e objetiva. São Paulo: Atlas, 2011.",
+   "DEMO, Pedro. Educar pela pesquisa. 8. ed. Campinas: Autores Associados, 2007.",
+   "FONSECA, Maria Hemília. Curso de metodologia na elaboração de trabalhos acadêmicos. Rio de Janeiro: Ciência Moderna, 2009.",
+   "GIL, Antônio Carlos. Como elaborar projetos de pesquisa. 5. ed. São Paulo: Atlas, 2010.",
+   "MEDEIROS, João Bosco. Redação científica: a prática de fichamentos, resumos, resenhas. 11 ed. São Paulo, SP: Atlas, 2009."
+  ]
+ },
+ "Avaliação de Desempenho": {
+  "codigo": "",
+  "ementa": "Análise de Algoritmos. Medidas de Complexidade. Problemas NP-completos. Análise Assintótica de Limites de Complexidade, Técnicas de Prova de Cotas Inferiores. Notação “Big O”, “Little o”, “Omega” e “Theta”. Medidas Empíricas de Performance. O Uso de Relações de Recorrência para Análise de Algoritmos Recursivos. Análise de Algoritmos Iterativos e Recursivos. Processos Estocásticos. Técnicas de Aferição: “Benchmarking”, Prototipação e Monitoramento. Técnicas de Modelagem Analítica: Cadeias de Markov e Teoria de Filas. Técnicas de Modelagem por Simulação. Ferramentas.",
+  "basicas": [
+   "ASCENCIO, Ana Fernanda Gomes; CAMPOS, Edilene Aparecida Veneruchi de. Fundamentos da programação de computadores: algoritmos, Pascal, C/C++ (padrão ansi) e Java. 3.ed. São Paulo: Pearson Education do Brasil, 2012.",
+   "CORMEN, Thomas H; LEISERSON, Charles Eric; RIVEST, Ronald L.; STEIN, Clifford. Algoritmos: teoria e prática. 3. ed. Rio de Janeiro: Elsevier, Campus, 2012.",
+   "FREITAS FILHO, Paulo José de. Introdução à modelagem e simulação de sistemas: com aplicações em Arena. 2. ed. rev. e atual. Florianópolis, SC: Visual Books, 2008."
+  ],
+  "complementares": [
+   "FORBELLONE, André Luiz Villar; EBERSPÄCHER, Henri Frederico. Lógica de programação: a construção de algoritmos e estruturas de dados. 3. ed. São Paulo: Pearson Prentice Hall, 2005.",
+   "DIVERIO, Tiarajú Asmuz; MENEZES, Paulo Blauth. Teoria da computação: máquinas universais e computabilidade. 3. ed. Porto Alegre: Instituto de Informática da UFRGS: Bookman, 2011.",
+   "GERSTING, Judith L. Fundamentos matemáticos para a ciência da computação: um tratamento moderno de matemática discreta. 5. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2004.",
+   "MENEZES, Paulo Blauth. Matemática discreta para computação e informática. 4. ed. Porto Alegre: Bookman, 2013.",
+   "SCHEINERMAN, Edward R. Matemática discreta: uma introdução. São Paulo, SP: Cengage Learning, 2011."
+  ]
+ },
+ "Desenvolvimento de Aplicações Mobile": {
+  "codigo": "",
+  "ementa": "Aplicações mobile nativas, Aplicações mobile híbridas. Progressive Web Apps. Aplicações mobile com sincronização de dados na nuvem.",
+  "basicas": [
+   "DALL'OGLIO, Pablo. PHP: programando com orientação a objetos. 2. ed. São Paulo: Novatec, 2009.",
+   "LECHETA, Ricardo R. Google android: aprenda a criar aplicações para dispositivos móveis com o Android SDK. 2. ed. São Paulo: Novatec, 2010.",
+   "MANZANO, José Augusto N. G.; TOLEDO, Suely Alves de. Guia de orientação e desenvolvimento de sites HTML, XHTML, CSS e Java Script/JScript. São Paulo: Érica, 2008."
+  ],
+  "complementares": [
+   "DALL'OGLIO, Pablo. PHP: programando com orientação a objetos. 2. ed. São Paulo: Novatec, 2009.",
+   "DEITEL, H. M et al. C#: como programar. São Paulo: Pearson Makron Books, 2007.",
+   "DEITEL, Harvey M.; DEITEL, Paul J. Java como programar. 6. ed. São Paulo: Pearson Prentice Hall, 2005.",
+   "HOGAN, Brian P. HTML 5 and CSS3: desenvolva hoje com o padrão de amanhã. Rio de Janeiro:Editora Ciência Moderna, 2012.",
+   "WATRALL, Ethan; SIARTO, Jeff. Use a cabeça! web design. Rio de Janeiro: Alta Books, 2009."
+  ]
+ },
+ "Gerência de Redes": {
+  "codigo": "",
+  "ementa": "Definição de gerenciamento de redes. Histórico das estruturas de gerência existentes. Formas de gerenciamento (Centralizada – Hierárquica – Distribuída). Monitoramento de redes por meio local e remoto. Controle de desempenho de rede. Gerenciamento de acesso. Restrições de acesso. Proxy, Firewall. SNMP. Segurança. Controle de permissões. Monitoramento de invasões. Técnicas administrativas de gerência de redes de computadores.",
+  "basicas": [
+   "BURGESS, Mark. Princípios de administração de redes e sistemas. 2. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2006.",
+   "COMER, Douglas. Interligação de redes com TCP/IP: volume 1: princípios, protocolos e arquitetura. 5. ed. rev. e atual. Rio de Janeiro: Elsevier, 2006.",
+   "COMER, Douglas E. Redes de computadores e internet: abrange transmissão de dados, ligações inter-redes, web e aplicações. 4. ed. Porto Alegre: Bookman, 2007."
+  ],
+  "complementares": [
+   "CARISSIMI, Alexandre da Silva; ROCHOL, Juergen; GRANVILLE, Lisandro Zambenedetti. Redes de computadores. Porto Alegre: Bookman, 2009. 25] COSTA, Felipe. Ambiente de redes monitorado com Nagios e Cacti. Rio de Janeiro: Ciência Moderna, 2008.",
+   "KUROSE, Jim; ROSS, Keith W. Redes de computadores e a internet: uma abordagem top-down, 8 ed. Editora Pearson, 2021 (ebook).",
+   "SOUSA, Lindeberg Barros de. Projetos e implementação de redes: fundamentos, arquiteturas, soluções e planejamento. 2.ed. São Paulo, SP: Erica, 2009.",
+   "TANENBAUM, Andrew S.; FEAMSTER, Nick; WETHERALL, David. Redes de Computadores, 6ª ed. Bookman e Pearson, 2021 (ebook)."
+  ]
+ },
+ "Gestão de Projetos": {
+  "codigo": "",
+  "ementa": "Introdução ao Gerenciamento de Projetos: conceitos básicos, identificação/estabelecimento das necessidades e formulação de propostas, ciclo de vida e organização de projetos, processos de gestão de projetos. Áreas de Conhecimento em Gestão de Projetos: Gestão de Integração, escopo, tempo, custo, qualidade, recursos humanos. Comunicações, riscos, aquisições. Ferramentas e Metodologias para Gerência de Projetos.",
+  "basicas": [
+   "FREEMAN, Eric; FREEMAN, Elisabeth; SIERRA, Kathy; BATES, Bert. Use a cabeça: padrões e projetos. 2. ed. rev. Rio de Janeiro: Alta Books, 2009.",
+   "HELDMAN, Kim. Gerência de projetos: guia para o exame oficial do PMI . 5. ed., atual. Rio de Janeiro: Elsevier, 2009.",
+   "PAULA FILHO, Wilson de Pádua. Engenharia de software: fundamentos, métodos e padrões. 3. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2009."
+  ],
+  "complementares": [
+   "MARTINS, José Carlos Cordeiro; RAMIREZ, Fabricio. Gerenciando projetos de desenvolvimento de software com PMI, RUP E UML. 5. ed. Rio de Janeiro: Brasport, 2010.",
+   "NOGUEIRA, Marcelo. Engenharia de Software: um framework para a gestão de riscos em projetos de software. Rio de Janeiro: Ciência Moderna, 2009.",
+   "PFLEEGER, Shari Lawrence. Engenharia de software: teoria e prática. 2. ed. São Paulo: Pearson Prentice Hall, 2004.",
+   "SOMMERVILLE, Ian. Engenharia de software. 8. ed. São Paulo: Pearson Prentice Hall, 2007.",
+   "WOILER, Samsão; MATHIAS, Washington Franco. Projetos: planejamento, elaboração, análise. 2. ed. São Paulo, SP: Atlas, 1983."
+  ]
+ },
+ "Gestão de Tecnologia da Informação": {
+  "codigo": "",
+  "ementa": "Aspectos gerais da governança de tecnologia da informação. Introdução a ferramentas de governança em TI. Gerência de software, de serviços, de hardware, de recursos humanos. TI Verde, Gestão de resíduos e de questões ambientais.",
+  "basicas": [
+   "CASSARRO, Antônio Carlos. Sistemas de informações para tomada de decisões. 4. ed. rev. e ampl. São Paulo: Pioneira Thomson Learning, Cengage Learning, 2011.",
+   "FERNANDES, Aguinaldo Aragon; ABREU, Vladimir Ferraz de. Implantando a governança de TI: da estratégia à gestão de processos e serviços. 3. ed. Rio de Janeiro: Brasport, 2012.",
+   "MONTANA, Patrick J; CHARNOV, Bruce H. Administração. 3. ed. Carga Horária São Paulo: Saraiva, 2010."
+  ],
+  "complementares": [
+   "HELDMAN, Kim. Gerência de projetos: guia para o exame oficial do PMI . 5. ed., atual. Rio de Janeiro: Elsevier, 2009.",
+   "MATTOS, Antônio Carlos Marques. Sistemas de informação: uma visão executiva. 2. ed. São Paulo: Saraiva, 2010.",
+   "OLIVEIRA, Djalma de Pinho Rebouças de. Sistemas de informações gerenciais: estratégicas, táticas, operacionais. 14. ed. São Paulo: Atlas, 2011.",
+   "TURBAN, Efraim; VOLONINO, Linda. Tecnologia da informação para gestão: em busca do melhor desempenho estratégico e operacional. 8. ed. Porto Alegre: Bookman, 2013.",
+   "WEILL, Peter; ROSS, Jeanne W. Conhecimento em TI: o que os executivos precisam saber para conduzirem com sucesso TI em suas empresas. São Paulo: M. Books, 2010."
+  ]
+ },
+ "Infraestrutura e Serviços Web": {
+  "codigo": "",
+  "ementa": "Conceitos de computação em nuvem. Conteinerização. Infraestrutura como código. Serviços web, APIs e microsserviços.",
+  "basicas": [
+   "GONÇALVES, Edson. Desenvolvendo aplicações web com JSP, Servlets, JavaServer Faces, Hibernate, EJB 3 Persistence e AJAX. Rio de Janeiro: Ciência Moderna, 2007.",
+   "KALIN, Martin. Java web services: implementando. Rio de Janeiro: Alta Books, 2010.",
+   "MORRIS, Kief. Infrastructure as code. 2. ed. O'Reilly Media, 2020."
+  ],
+  "complementares": [
+   "DEITEL, Harvey M.; DEITEL, Paul J. Java como programar. 6. ed. São Paulo, SP: Pearson Prentice Hall, 2005.",
+   "KUROSE, J. Ross, K. Redes De Computadores e a Internet: Uma abordagem Top-Down. 5 Ed. Editora Addison-Wesley, 2010.",
+   "KUSNETZKY, Dan. Virtualization: a manager`s guide. Sebastopol, Calif.: O`Reilly, 2011.",
+   "SANTOS, Rafael. Introdução à programação orientada a objetos usando Java. Rio de Janeiro, RJ: Elsevier: Campus, 2003.",
+   "SOSINSKY, Barrie. Cloud Computing Bible. Indianapolis, IN: Wiley Publishing, 2011."
+  ]
+ },
+ "Libras": {
+  "codigo": "",
+  "ementa": "Comunidades surdas: história, culturas e identidades. Educação de surdos: políticas linguísticas e educacionais. Surdez e aquisição da linguagem. Educação bilíngue e metodologias de ensino para surdos. Introdução à estrutura linguística da Libras. Noções básicas da Libras: estudo do léxico, dêiticos, produção e compreensão de sentenças simples do cotidiano.",
+  "basicas": [
+   "CAPOVILLA, Fernando César; RAPHAEL, Walkiria Duarte (Ed.). Dicionário enciclopédico ilustrado trilíngue da língua de sinais brasileira. 3. ed. São Paulo: EDUSP, 2008.",
+   "FERNANDES, Eulália (Org.). Surdez e bilinguismo. 2. ed. Porto Alegre: Mediação, 2008.",
+   "SOUZA, Regina Maria de. Educação de surdos: pontos e contrapontos. São Paulo: Summus, 2007."
+  ],
+  "complementares": [
+   "CUNHA, Maria Clementina Pereira. Libras. Conhecimento além dos Sinais. São Paulo: Pearson Educations.",
+   "GESSER, Audrei. Libras: que língua é essa? São Paulo: Parábola Editorial, 2009.",
+   "HONORA, Márcia. Livro ilustrado de língua brasileira de sinais: desvendando à comunicação usada pelas pessoas com surdez. São Paulo: Ciranda Cultural, 2009.",
+   "QUADROS, Ronice Muller de. Educação de surdos: aquisição da linguagem. Porto Alegre: Artes Médicas, 1997.",
+   "SOUZA, Regina Maria de. Que palavra que te falta? Linguística, Educação e Surdez. São Paulo: Martins Fontes, 1998."
+  ]
+ },
+ "Mineração de Dados": {
+  "codigo": "",
+  "ementa": "Sistemas de aprendizado. Descoberta de conhecimento. Aprendizado de máquina e a mineração de dados. Fases da mineração de dados. Aplicações de aprendizado de máquina na mineração de dados.",
+  "basicas": [
+   "BRAGA, Luis Paulo Vieira Braga., Introdução à Mineração de Dados. 2.ed. E-papers, 2005.",
+   "KAUFMANN, Morgan. Data Mining: Concepts and Techniques. J. Han & M. Kamber, 2nd Edition, 2004.",
+   "PINHEIRO, Carlos André Reis., Inteligência Analítica: Mineração de Dados e Descoberta de Conhecimento, Ciência Moderna, 2008."
+  ],
+  "complementares": [
+   "HAN, Jiawei., KAMBER, Micheline. Data Mining Concept and Techniques. 2nd Edition, Elsevier, 2006.",
+   "LEDOLTER, Johannes. Data Mining and Business Analytics with R. Wiley, 2013.",
+   "MITCHELL, Tom M. Machine Learning. MacGraw-Hill, 1997.",
+   "RUSSEL, Matthew A. Mining Social Web - Analyzing Data from Facebook, Twitter, LinkedIn, and Other Social Media Sites - O’Reilly Media, 2011.",
+   "WITTEN, I. H., FRANK, E.. Data Mining. 2nd Edition, Morgan-Kaufmann, 2005."
+  ]
+ },
+ "Multimídia e Hipermídia": {
+  "codigo": "",
+  "ementa": "Comunicação humana com dispositivos. Autoria: plataformas para multimídia; ferramentas de desenvolvimento. Processamento de Imagens. Áudio: propriedades físicas do som; representação digital. Processamento e síntese do som. Imagens: representação digital, dispositivos gráficos, processamento. Desenhos: representação de figuras. Vídeo: interfaces, processamento. Animação.",
+  "basicas": [
+   "BUGAY, Edson; ULBRITCH, Vânia. Hipermídia. Visual Books, 2001.",
+   "COLLARO, Antônio Celso. Produção Gráfica - Arte e Técnica da Mídia Impressa. Editora: Prentice Hall, 2007.",
+   "PAULA FILHO, Wilson de Pádua. Multimídia Conceitos e Aplicações. LTC, 2000."
+  ],
+  "complementares": [
+   "BADGETT, Tom; SANDLER, Corey. Criando multimídia em seu PC. São Paulo: Makron Bocks, 1994.",
+   "GONZALEZ, Rafael C; WOODS, Richard E. Processamento de imagens digitais. São Paulo: Blücher, 2000.",
+   "WATRALL, Ethan; SIARTO, Jeff. Use A Cabeça Web Design. Alta Books, 2009.",
+   "PEREIRA, Valéria Arriero. Multimídia Computacional: Produção, Planejamento & Distribuição. Visual Books, 2001.",
+   "PREECE, Jennifer; ROGERS, Yvonne; SHARP, Helen. Design de interação: além da interação homem-computador. Porto Alegre: Bookman, 2005."
+  ]
+ },
+ "Processamento Digital de Imagens": {
+  "codigo": "",
+  "ementa": "Conceitos de digitalização e representação de imagens. Elementos de um sistema de processamento digital de imagens. Técnicas de modificação da escala de cinza. Técnicas de modificação por histograma. Operações aritméticas com imagens. Pseudo coloração. Suavização de imagens. Aguçamento de bordas. Filtros espaciais.",
+  "basicas": [
+   "CONCI, Aura; AZEVEDO, Eduardo; LETA, Fabiana R. Computação gráfica: teoria e prática. Rio de Janeiro: Elsevier, 2008.",
+   "GONZALEZ, Rafael C.; Woods Richard E. Processamento digital de imagens, 3 ed. São Paulo: Pearson Prentice Hall, 2010.",
+   "PEDRINI, Hélio; SCHWARTZ, William Robson. Análise de imagens digitais: princípios, algoritmos e aplicações. São Paulo: Thomson Learning, 2008."
+  ],
+  "complementares": [
+   "DAMAS, Luís. Linguagem C. 10.ed. Rio de Janeiro, RJ: LTC, 2007.",
+   "KELBY, Scott. Ilumine, fotografe, retoque: esquemas de luz, configurações de câmera e pós-processamento de imagens. Rio de Janeiro: Alta Books, 2013.",
+   "LEITHOLD, Louis. O cálculo com geometria analítica. 3. ed. São Paulo: Harbra, 1994.",
+   "MIZRAHI, Victorine Viviane. Treinamento em linguagem C. 2. ed. São Paulo, SP: Pearson Prentice Hall, c 2008.",
+   "SOLOMON, Chris; BRECKON, Toby. Fundamentos de Processamento Digital de Imagens: Uma Abordagem Prática com Exemplos em Matlab. LTC 2013."
+  ]
+ },
+ "Programação de Alto Desempenho": {
+  "codigo": "",
+  "ementa": "Conceitos de programação paralela e concorrente. Processos, threads e semáforos. Comunicação entre processos. Programação multi-processamento. Aplicações de programação paralela e multi-processamento.",
+  "basicas": [
+   "DEITEL, H. M. DEITEL, P. J. Java Como Programar. 8. Ed. São Paulo, SP: Pearson Prentice Hall, 2010.",
+   "GOETZ, Brian; GUIMARÃES, Petula. Java: concorrente na prática . Rio de Janeiro, RJ: Alta Books, 2008.",
+   "HORSTMANN, C.S.; CORNELL, G. Core Java. 8. ed. São Paulo, SP: Pearson Prentice, 2010."
+  ],
+  "complementares": [
+   "CAROLI, Alésio de; CALLIOLI, Carlos A; FEITOSA, Miguel Oliva. Matrizes, vetores, geometria analítica: teoria e exercícios. São Paulo: Nobel, 1984.",
+   "HERLIHY, Maurice; SHAVIT, Nir. The art of multiprocessor programming. Waltham, MA: Morgan Kaufmann, Oxford: Elsevier, 2012.",
+   "OLIVEIRA, Rômulo Silva de; CARISSIMI, Alexandre da Silva; TOSCANI, Simão Sirineo. Sistemas operacionais. 3.ed. Porto Alegre: Instituto de Informática da UFRGS, 2008.",
+   "PACHECO, Peter S. An introduction to parallel programming. Amsterdam: Boston: Morgan Kaufmann, 2011.",
+   "SANDERS, Jason; KANDROT, Edward. CUDA by example: an introduction to general-purpose GPU programming. Upper Saddle River, NJ: Addison-Wesley, 2011."
+  ]
+ },
+ "Programação de Jogos Digitais": {
+  "codigo": "",
+  "ementa": "Princípios do desenvolvimento de jogos. Roteiro. Personagens. Animação. Detecção de colisão. Som e Música. Movimentos. Estados em espaço de busca. Multiplayer.",
+  "basicas": [
+   "FERNANDES, Maicris. Programação de Jogos com Visual Basic 6 usando DirectX. Editora Relativa.",
+   "SANTEE, André. Programação de Jogos com C++ e Direct. Editora Novatec, 2005.",
+   "STELKO, Michelle, AZEVEDO, Eduardo, MEYER, Homero & Et al. Desenvolvimento de Jogos 3D e Aplicações em Realidade Virtual. Editora Campus, 2007."
+  ],
+  "complementares": [
+   "BROOKSHEAR, J. Glenn. Ciência da computação: uma visão abrangente. 11. ed. Porto Alegre: Bookman, 2013.",
+   "LECHETA, Ricardo R. Google Android: aprenda a criar aplicações para dispositivos móveis com o Android SDK. 2. ed. São Paulo: Novatec, 2010.",
+   "NEIL, Theresa. Padrões de design para aplicativos móveis. São Paulo: Novatec, 2012.",
+   "SILVA, João Carlos da; AGUIAR, Fabio Calciolari. Modelagem de personagem para jogos 3ds max 8. São Paulo, SP: Érica, 2005.",
+   "SWEIGART, Albert. Making Games with Python & Pygame."
+  ]
+ },
+ "Reconhecimento de Padrões": {
+  "codigo": "",
+  "ementa": "Introdução à análise de padrões. Extração de características e redução de dimensionalidade. Modelos lineares e não-lineares. Aprendizado supervisionado, não-supervisionado e semi-supervisionado.. Detecção de novidades. Análise e comparação de desempenho.",
+  "basicas": [
+   "BISHOP, Christopher M. Pattern Recognition and Machine Learning. New York: Springer-Verlag, 2006.",
+   "DUDA, Richard O.; HART, Peter E.; STORK, David G. Pattern Classification. New York: Wiley-Interscience, 2000.",
+   "FACELI, Katti. Inteligência artificial: uma abordagem de aprendizado de máquina. Rio de Janeiro: LTC, 2011."
+  ],
+  "complementares": [
+   "GOODFELLOW, I.; BENGIO, Y.; COURVILLE, A. Deep Learning. Cambridge: MIT Press, 2016.",
+   "HAYKIN, Simon S. Neural Networks and Learning Machines. New Jersey: Pearson Education, 2009.",
+   "MURPHY, K. P. Machine Learning: A Probabilistic Perspective. Cambridge: MIT Press, 2012.",
+   "RUSSELL, Stuart J.; NORVIG, Peter. Inteligência artificial. Rio de Janeiro: Campus, Elsevier, 2013.",
+   "THEODORIDIS, Sergios; KOUTROUMBAS, Konstantinos. Pattern Recognition. Cambridge: Academic Press, 2008."
+  ]
+ },
+ "Sistemas Distribuídos": {
+  "codigo": "",
+  "ementa": "Comunicação, coordenação e sincronização de processos. Exclusão Mútua. Difusão de mensagens. Transações Distribuídas. Tolerância a faltas. Memória compartilhada. Computação ubíqua. Middleware para a concepção de sistemas distribuídos. Aplicações de Sistemas Distribuídos.",
+  "basicas": [
+   "COULOURIS, George; KINDBERG, Tim; DOLLIMORE, Jean. Sistemas Distribuídos: Conceitos e Projeto. 4.ed. Editora Bookman, 2007.",
+   "STALLINGS, William. Redes e sistemas de comunicação de dados: [teoria e aplicações corporativas]. 5. ed. Rio de Janeiro: Elsevier, 2005.",
+   "TANENBAUM, Andrew; VAN STEEN, Maarten. Sistemas Distribuídos - Princípios e Paradigmas. Editora Prentice Hall, 2008."
+  ],
+  "complementares": [
+   "KUROSE, Jim; ROSS, Keith W. Redes de computadores e a internet: uma abordagem top-down, 8 ed. Editora Pearson, 2021 (ebook).",
+   "TANENBAUM, Andrew S.; FEAMSTER, Nick; WETHERALL, David. Redes de Computadores, 6ª ed. Bookman e Pearson, 2021 (ebook).",
+   "KUSNETZKY, Dan. Virtualization: a manager`s guide. Sebastopol, Calif.: O`Reilly, 2011.",
+   "SOSINSKY, Barrie. Cloud Computing Bible. Indianapolis, IN: Wiley Publishing, 2011.",
+   "BURGESS, Mark. Princípios de administração de redes e sistemas. 2. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2006."
+  ]
+ },
+ "Tópicos Especiais em Computação I": {
+  "codigo": "",
+  "ementa": "Tópicos especiais em desenvolvimento de aplicações para internet.",
+  "basicas": [
+   "BELL, Michael. Modelação orientada ao serviço - SOA: análise, design e arquitetura de serviços. Rio de Janeiro: Alta Books, 2008.",
+   "LECHETA, Ricardo R. Google Android: aprenda a criar aplicações para dispositivos móveis com o Android SDK. 2. ed. São Paulo: Novatec, 2010.",
+   "LUCKOW, Décio Heinzelmann; MELO, Alexandre Altair de. Programação Java para a Web. São Paulo, SP: Novatec, 2010."
+  ],
+  "complementares": [
+   "DIAS, Cláudia. Usabilidade na WEB: criando portais mais acessíveis. 2. ed. Rio de Janeiro: Alta Books, 2006.",
+   "KALIN, Martin. Java web services: implementando. Rio de Janeiro: Alta Books, 2010.",
+   "MORRIS, Kief. Infrastructure as code. 2. ed. O'Reilly Media, 2020.",
+   "RUAS, Nilson. Criando sites com HTML 4. Florianópolis: Visual Books, 2002.",
+   "WATRALL, Ethan; SIARTO, Jeff. Use a cabeça! web design . Rio de Janeiro: Alta Books, 2009."
+  ]
+ },
+ "Tópicos Especiais em Computação II": {
+  "codigo": "",
+  "ementa": "Tópicos especiais em desenvolvimento de aplicações.",
+  "basicas": [
+   "BELL, Michael. Modelação orientada ao serviço - SOA: análise, design e arquitetura de serviços. Rio de Janeiro: Alta Books, 2008.",
+   "LECHETA, Ricardo R. Google Android: aprenda a criar aplicações para dispositivos móveis com o Android SDK. 2. ed. São Paulo: Novatec, 2010.",
+   "LUCKOW, Décio Heinzelmann; MELO, Alexandre Altair de. Programação Java para a Web. São Paulo, SP: Novatec, 2010."
+  ],
+  "complementares": [
+   "ASCENCIO, Ana Fernanda Gomes; CAMPOS, Edilene Aparecida Veneruchi de. Fundamentos da programação de computadores: algoritmos, Pascal, C/C++ (padrão ansi) e Java. 3. ed. São Paulo: Pearson Education do Brasil, 2012.",
+   "BARNES, David J.; KÖLLING, Michael. Programação orientada a objetos com Java: uma introdução prática usando o BLUEJ. 4. ed. São Paulo: Prentice Hall, 2009.",
+   "DEITEL, H. M et al. C#: como programar. São Paulo: Pearson Makron Books, 2007.",
+   "DEITEL, Harvey M.; DEITEL, Paul J. . Java como programar. 8. ed. São Paulo: Pearson Prentice Hall, 2010. xl, 1110 p. + 1 CD-ROM.",
+   "HORSTMANN, Cay S; CORNELL, Gary. Core JAVA. 8. ed. São Paulo: Pearson Prentice Hall, 2010."
+  ]
+ },
+ "Tópicos Especiais em Computação III": {
+  "codigo": "",
+  "ementa": "Tópicos especiais em sistemas operacionais.",
+  "basicas": [
+   "MACHADO, F. B.; MAIA, L. P. Arquitetura de sistemas operacionais. 4. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2007.",
+   "SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. Fundamentos de sistemas operacionais: princípios básicos. Rio de Janeiro: LTC, 2013.",
+   "SILBERSCHATZ, A. Sistemas operacionais com java. 7.ed. Rio de Janeiro: Elsevier, 2008."
+  ],
+  "complementares": [
+   "DEITEl, H. M.; DEITEl, P. J.; CHOFFNES, D. R. Sistemas operacionais. 3. ed. São Paulo, SP: Pearson Prentice Hall, 2008.",
+   "OLIVEIRA, R. S.; CARISSIMI, A. S.; TOSCANI, S. S. Sistemas operacionais. 4. ed. Porto Alegre, RS: Bookman, 2010.",
+   "TANENBAUM, A. S.; WOODHULL, A. S. Sistemas operacionais: projeto e implementação. 3. ed. Porto Alegre: Bookman, 2008.",
+   "DEITEL, H. M.; DEITEL, P. J. Java Como Programar. 8. Ed. São Paulo, SP: Pearson Prentice Hall, 2010.",
+   "SILBERSCHATZ, A.; GALVIN, P. B.; GAGNE, G. Fundamentos de sistemas operacionais. 8. ed. Rio de Janeiro: LTC, 2010."
+  ]
+ },
+ "Tópicos Especiais em Computação IV": {
+  "codigo": "",
+  "ementa": "Tópicos especiais em infraestrutura lógica e física de redes de computadores.",
+  "basicas": [
+   "TANENBAUM, Andrew S.; FEAMSTER, Nick; WETHERALL, David. Redes de Computadores, 6ª ed. Bookman e Pearson, 2021 (ebook).",
+   "KUROSE, James F.; ROSS, Keith W. Redes de computadores e a internet: uma abordagem top-down. 5. ed. São Paulo: Pearson Addison Wesley, 2010.",
+   "BURGESS, Mark. Princípios de administração de redes e sistemas. 2. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2006."
+  ],
+  "complementares": [
+   "COAR, Ken; BOWEN, Richard Cooper. Apache: guia prático. Rio de Janeiro: Alta Books, 2009.",
+   "COMER, Douglas. Redes de computadores e internet: abrange transmissão de dados, ligações inter-redes, web e aplicações. 4. ed. Porto Alegre: Bookman, 2007.",
+   "SOUSA, Lindeberg Barros de. Projetos e implementação de redes: fundamentos, arquiteturas, soluções e planejamento. 2. ed. São Paulo: Érica, 2009.",
+   "SUNGAILA, Marcos. Autenticação centralizada com OpenLDAP: integrando serviços de forma simples e rápida. São Paulo: Novatec, 2008.",
+   "STEVENS, W. Richard; FENNER, Bill; RUDOFF, Andrew M. Programação de rede Unix: API para soquetes de rede. 3. ed. Porto Alegre: Bookman, 2005."
+  ]
+ },
+ "Tópicos Especiais em Computação V": {
+  "codigo": "",
+  "ementa": "Tópicos especiais em multimídia e desenho técnico.",
+  "basicas": [
+   "ADOBE SYSTEMS. Adobe flash professional CS5: classroom in a book: guia de treinamento oficial. Porto Alegre: Bookman, 2011.",
+   "PAULA FILHO, Wilson de Pádua. Multimídia: conceitos e Aplicações. 2. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2011.",
+   "PREECE, Jennifer; ROGERS, Yvonne; SHARP, Helen. Design de interação: além da interação homem-computador. Porto Alegre: Bookman, 2005.",
+   "ADOBE SYSTEMS. Adobe flash professional CS5: classroom in a book: guia de treinamento oficial. Porto Alegre: Bookman, 2011.",
+   "PAULA FILHO, Wilson de Pádua. Multimídia: conceitos e Aplicações. 2. ed. Rio de Janeiro: Livros Técnicos e Científicos, 2011."
+  ],
+  "complementares": [
+   "BADGETT, Tom; SANDLER, Corey. Criando multimídia em seu PC. São Paulo: Makron Books, 1994. [2 ]LACOURT, H. Helena. Noções e fundamentos de geometria descritiva: ponto, reta, planos, métodos descritivos, figuras em planos . Rio de Janeiro: Guanabara Koogan, 1995.",
+   "PEREIRA, Valéria Arriero. Multimídia Computacional: Produção, Planejamento & Distribuição. Visual Books, 2001.",
+   "WATRALL, Ethan; SIARTO, Jeff. Use A Cabeça Web Design. Alta Books, 2009.",
+   "WOODS, Richards; GONZALEZ, Rafael C. Processamento de Imagens. Editora Edgard Blucher, 2000."
+  ]
+ },
+ "Tópicos Especiais em Computação VI": {
+  "codigo": "",
+  "ementa": "Tópicos especiais em Inteligência Artificial.",
+  "basicas": [
+   "BISHOP, Christopher M. Pattern Recognition and Machine Learning. New York: Springer-Verlag, 2006.",
+   "FACELI, Katti. Inteligência artificial: uma abordagem de aprendizado de máquina. Rio de Janeiro: LTC, 2011.",
+   "MURPHY, K. P. Machine Learning: A Probabilistic Perspective. Cambridge: MIT Press, 2012."
+  ],
+  "complementares": [
+   "DUDA, Richard O.; HART, Peter E.; STORK, David G. Pattern Classification. New York: Wiley-Interscience, 2000.",
+   "GOODFELLOW, I.; BENGIO, Y.; COURVILLE, A. Deep Learning. Cambridge: MIT Press, 2016.",
+   "HAYKIN, Simon S. Neural Networks and Learning Machines. New Jersey: Pearson Education, 2009.",
+   "RUSSELL, Stuart J.; NORVIG, Peter. Inteligência artificial. Rio de Janeiro: Campus, Elsevier, 2013.",
+   "THEODORIDIS, Sergios; KOUTROUMBAS, Konstantinos. Pattern Recognition. Cambridge: Academic Press, 2008."
+  ]
+ },
+ "Tópicos Especiais em Computação VII": {
+  "codigo": "",
+  "ementa": "Tópicos especiais em desenvolvimento de jogos.",
+  "basicas": [
+   "FERNANDES, Maicris. Programação de Jogos com Visual Basic 6 usando DirectX. Editora Relativa.",
+   "SANTEE, André. Programação de Jogos com C++ e Direct. Editora Novatec, 2005.",
+   "STELKO, Michelle, AZEVEDO, Eduardo, MEYER, Homero & Et al. Desenvolvimento de Jogos 3D e Aplicações em Realidade Virtual. Editora Campus, 2007."
+  ],
+  "complementares": [
+   "BROOKSHEAR, J. Glenn. Ciência da computação: uma visão abrangente. 11. ed. Porto Alegre: Bookman, 2013.",
+   "LECHETA, Ricardo R. Google Android: aprenda a criar aplicações para dispositivos móveis com o Android SDK. 2. ed. São Paulo: Novatec, 2010.",
+   "NEIL, Theresa. Padrões de design para aplicativos móveis. São Paulo: Novatec, 2012.",
+   "SILVA, João Carlos da; AGUIAR, Fabio Calciolari. Modelagem de personagem para jogos 3ds max 8. São Paulo, SP: Érica, 2005.",
+   "SWEIGART, Albert. Making Games with Python & Pygame."
+  ]
+ },
+ "Tópicos Especiais em Computação VIII": {
+  "codigo": "",
+  "ementa": "Tópicos especiais em informática na saúde.",
+  "basicas": [
+   "COLICCHI, Tiago Kuse. Introdução à Informática em Saúde: Fundamentos, Aplicações e Lições Aprendidas com a Informatização do Sistema de Saúde Americano, Editora: Grupo A Selo: Artmed, 2019.",
+   "CAETANO, Karen Cardoso. Informática em Saúde - Uma Perspectiva Multiprofissional, Editora: Yendis, Ano: 2012,",
+   "LOTTENBERG, Claudio; SILVA, Patrícia Ellen; KLAJNER, Sidney. A Revolução Digital na Saúde: Como a inteligência artificial e a internet das coisas tornam o cuidado mais humano, eficiente e sustentável, Editora dos Editores, 2019."
+  ],
+  "complementares": [
+   "TURBAN, Efraim; RAINER JÚNIOR, R. Kelly; POTTER, Richard E. Administração de tecnologia da informação. Rio de Janeiro: Elsevier, 2005.",
+   "ALBERTIN, Alberto Luiz. Administração de informática: funções e fatores críticos de sucesso. 4. ed., atual. e ampl. São Paulo, SP: Atlas, 2002.",
+   "LAUDON, Kenneth C.; LAUDON, Jane P. Sistemas de informação gerenciais. 7. ed. São Paulo, SP: Pearson, 2010.",
+   "FACELI, Katti. Inteligência artificial: uma abordagem de aprendizado de máquina. Rio de Janeiro: LTC, 2011.",
+   "RUSSELL, Stuart J.; NORVIG, Peter. Inteligência artificial. Rio de Janeiro: Campus, Elsevier, 2013."
+  ]
+ },
+ "Tópicos Especiais em Segurança em Sistemas": {
+  "codigo": "",
+  "ementa": "Tópicos Especiais em Segurança de Sistemas e Auditoria.",
+  "basicas": [
+   "FERREIRA, Fernando Nicolau Freitas; ARAÚJO, Márcio Tadeu de. Política de segurança da informação: guia prático para elaboração e implementação. 2. ed. rev. e ampl. Rio de Janeiro, RJ: Ciência Moderna, 2008.",
+   "STALLINGS, William. Segurança de computadores: princípios em práticas. 2. ed. Rio de Janeiro: Elsevier, 2014.",
+   "STALLINGS, William. Criptografia e segurança de redes: princípios e práticas. 4. ed. São Paulo: Pearson Prentice Hall, 2008."
+  ],
+  "complementares": [
+   "NAKAMURA, Emilio Tissato; GEUS, Paulo Lício de. Segurança de redes: em ambientes cooperativos. São Paulo: Novatec, 2007.",
+   "RUFINO, Nelson Murilo de O. Segurança em redes sem fio: aprenda a proteger suas informações em ambientes Wi-fi e Bluetooth . 4. ed. São Paulo, SP: Novatec, 2015.",
+   "SOUSA, Lindeberg Barros de. Projetos e implementação de redes: fundamentos, arquiteturas, soluções e planejamento. 2. ed. São Paulo: Érica, 2009.",
+   "TANENBAUM, Andrew S.; WETHERALL, David. Redes de computadores. 5. ed. São Paulo: Pearson Prentice Hall, 2011.",
+   "TEIXEIRA FILHO, Sócrates Arantes. Segurança Da Informação Descomplicada.1 ed. Clube de Autores: Brasília, 2015."
+  ]
+ },
+ "Web Service": {
+  "codigo": "",
+  "ementa": "Contextualização, importância, implementação, testes e implantação de serviços na Web.",
+  "basicas": [
+   "BELL, Michael. Modelação orientada ao serviço - SOA: análise, design e arquitetura de serviços. Rio de Janeiro: Alta Books, 2008.",
+   "GONÇALVES, Edson. Desenvolvendo aplicações web com JSP, Servlets, JavaServer Faces, Hibernate, EJB 3 Persistence e AJAX. Rio de Janeiro: Ciência Moderna, 2007.",
+   "KALIN, Martin. Java web services: implementando. Rio de Janeiro: Alta Books, 2010."
+  ],
+  "complementares": [
+   "DEITEL, Harvey M.; DEITEL, Paul J. Java como programar. 6. ed. São Paulo, SP: Pearson Prentice Hall, 2005.",
+   "KUROSE, Jim; ROSS, Keith W. Redes de computadores e a internet: uma abordagem top-down, 8 ed. Editora Pearson, 2021 (ebook).",
+   "KUSNETZKY, Dan. Virtualization: a manager`s guide. Sebastopol, Calif.: O`Reilly, 2011.",
+   "SANTOS, Rafael. Introdução à programação orientada a objetos usando Java. Rio de Janeiro, RJ: Elsevier: Campus, 2003.",
+   "SOSINSKY, Barrie. Cloud Computing Bible. Indianapolis, IN: Wiley Publishing, 2011."
+  ]
+ },
+ "Antropologia": {
+  "codigo": "",
+  "ementa": "A constituição da Antropologia como disciplina e seu campo de estudo. As interpretações antropológicas da cultura e da sociedade no Brasil. A crítica ao etnocentrismo e ao relativismo cultural. Etnia-raça, classe social e gênero na constituição social. Estudos antropológicos sobre educação e a escola no Brasil. Concepções de família/criança/infância como construção histórica/social.",
+  "basicas": [
+   "COHN, Clarice. Antropologia da criança. Rio de Janeiro: Jorge Zahar, 2004.",
+   "DAMATTA, Roberto. Relativizando: uma introdução à antropologia social. Rio de Janeiro, Rocco, 1991.",
+   "MOSCAL, Janaina & FRIGO, Simone. Algumas questões de Antropologia Contemporânea. Curitiba: Ed. Intersaberes, 2020."
+  ],
+  "complementares": [
+   "ARIÈS, Philippe. História social da criança e da família. 2. ed. Rio de Janeiro: LTC, 2011.",
+   "RIBEIRO, Djamila. Pequeno manual antirracista. São Paulo: Cia das Letras, 2019.",
+   "LAPLANTINE, François. Aprender Antropologia. São Paulo,Brasiliense, 1988.",
+   "OLIVEIRA, Roberto Cardoso de. Sobre o pensamento antropológico.Rio de Janeiro, Tempo Brasileiro,1988.",
+   "OLIVEIRA, Roberto Cardoso de. O trabalho do antropólogo. 2. ed. Brasília: Paralelo 15; SãoPaulo: UNESP, 2000."
+  ]
+ },
+ "Desenho Assistido Por Computador": {
+  "codigo": "",
+  "ementa": "Execução de desenhos pela ferramenta CAD (Computer Aided Design). Desenho de entidades geométricas bidimensionais; sistemas de coordenadas; camadas de trabalho; estilos e espessuras de linhas; padrões de hachuras; comandos de averiguação; cotagem; criação e utilização de bibliotecas; plotagem e Impressão do desenho técnico. Execução de plantas baixas de um projeto elétrico residencial.",
+  "basicas": [
+   "BALDAM, Roquemar de Lima; COSTA, Lourenço. Autocad 2010: utilizando totalmente. São Paulo, SP: Érica, c2009.",
+   "OMURA, George. Aprendendo AutoCad 2009 e AutoCad LT 2009. Rio de Janeiro: Alta Books, 2008.",
+   "SILVEIRA, Samuel João da. Aprendendo AutoCAD 2008: simples e rápido. Florianópolis: Visual Books, 2008."
+  ],
+  "complementares": [
+   "BALDAM, Roquemar de Lima; COSTA, Lourenço. AutoCAD 2006: utilizando totalmente. 5. ed. São Paulo: Érica, 2008.",
+   "CORAINI, Ana Lúcia Saad; SIHN, Ieda Maria Nolla. Curso de AutoCAD 13: um guia para windows e DOS . São Paulo: Makron Bocks: Makron Bocks, 1996.",
+   "LIMA, Cláudia Campos Netto Alves de. Estudo dirigido de AutoCAD 2010. São Paulo: Érica, 2009.",
+   "SPECK, H. J. et al. Manual básico de desenho técnico.Florianópolis: Ed. da UFSC, 1997.",
+   "VENDITTI, Marcus Vinicius dos Reis. Desenho técnico sem prancheta com AutoCAD 2008. 2. ed. Florianópolis: Visual Books,2007."
+  ]
+ },
+ "Educação a Distância": {
+  "codigo": "",
+  "ementa": "Aspectos históricos e culturais da Educação a Distância (EaD). Legislação e políticas públicas da EaD no Brasil. Docência e mediação pedagógica na EaD. Ambientes virtuais de ensino-aprendizagem e produção de conteúdos para a EaD.",
+  "basicas": [
+   "LÉVY, Pierre. Cibercultura. 3.ed. São Paulo: Editora 34, 2010.",
+   "LITTO, Fredric Michael; FORMIGA, Manuel Marcos Maciel (orgs).Educação a Distância: o estado da arte. São Paulo: Pearson Education do Brasil, 2009.",
+   "MILL, Daniel Ribeiro Silva; PIMENTEL, Nara Maria. Educação a Distância: desafios contemporâneos. São Carlos: EdUFSCar, 2013."
+  ],
+  "complementares": [
+   "FEITOSA, Girlene. Formação de professores e as tecnologias digitais: a contextualização da prática na aprendizagem. Jundiaí: Paco Editorial, 2019.",
+   "MATTAR, João. Tutoria e interação em educação à distância. São Paulo: Cengage Learning, 2012.",
+   "LITTO, Fredric Michael; MATTAR, João (orgs.). Educação aberta online: pesquisar, remixar e compartilhar. São Paulo: Artesanato Educacional, 2017.",
+   "GIOLO Jaime. Educação a Distância: tensões entre o público e o privado. Educ. Soc., Campinas, v. 31, n. 113, p. 1271-1298, out./dez. 2010. Disponível em: <http://www.scielo.br/pdf/es/v31n113/12.pdf>.",
+   "Revista EmRede. ISSN 2359-6082. Periódico publicado pela UniRede, associação que reúne instituições de ensino público e que atuam na Educação a Distância. Disponível em: <https://www.aunirede.org.br/revista/index.php/emrede>."
+  ]
+ },
+ "Educação do Campo, Indígena e Quilombola": {
+  "codigo": "",
+  "ementa": "Pressupostos teóricos e metodológicos na modalidade. Políticas públicas e legislação na modalidade. Trajetória da Educação do Campo, Educação Quilombola e Educação Indígena no Brasil. Especificidades da docência na modalidade Educação do Campo, Educação Quilombola e Educação Indígena.",
+  "basicas": [
+   "ARROYO, Miguel Gonzales; CALDART, Roseli Salete; MOLINA, Mônica Castagna (Org.). Por uma educação do campo. Petrópolis: Vozes, 2004.",
+   "CALDART, Roseli Salete (org.). Caminhos para transformação da escola: reflexões desde práticas da licenciatura em educação do campo. 1.ed. São Paulo: Expressão Popular, 2010.",
+   "MARÇAL, José Antônio; LIMA, Silvia Maria Amorim. Educação escolar das relações étnico-raciais: história e cultura afro-brasileira e indígena no Brasil. Curitiba, PR: Editora Intersaberes, 2012."
+  ],
+  "complementares": [
+   "AUED. Bernardete Wrubleviski; VENDRAMINI, Célia Regina (Org.) Educação do campo: desafios teóricos e práticos.Florianópolis: Insular,2009.",
+   "CALDART, Roseli Salete. Escola é mais do que escola na pedagogia do movimento sem-terra. 2. ed. Rio de Janeiro: Vozes, 2000.",
+   "CANDAU, Vera (Org.). Diferenças culturais e educação: construindo caminhos. Rio de Janeiro: 7 Letras, 2011.",
+   "CERIOLI, Paulo Ricardo; KOLLING, Edgar Jorge; CALDART, Roseli alete (org.). Educação do campo: identidade e políticas públicas. 2. ed.São Paulo: ANCA, 2002.",
+   "KOLLING, Edgar G; CERIOLI, Paulo R.; CALDART, Roseli S. (Org.).Por uma educação do campo: identidade e políticas públicas. Caderno 4.Brasília: Articulação Nacional Por Uma Educação do Campo, 2002."
+  ]
+ },
+ "Educação, Sociedade e Trabalho": {
+  "codigo": "",
+  "ementa": "Reestruturação produtiva e seus impactos na educação do trabalhador: manufatura, taylorismo-fordismo e acumulação flexível. As relações entre trabalho, sociedade e educação. Formação omnilateral dos sujeitos: o trabalho docente na perspectiva da emancipação humana.",
+  "basicas": [
+   "ANTUNES, Ricardo e SILVA, Moraes A. Maria (Orgs). O avesso do trabalho. São Paulo: Expressão Popular, 2004.",
+   "ANTUNES, Ricardo. O privilégio da servidão: o novo proletariado de serviços na era digital. São Paulo: Boitempo, 2020.",
+   "POCHMANN, Marcio. Desigualdade econômica no Brasil. São Paulo: Ideias e Letras, 2015."
+  ],
+  "complementares": [
+   "ANTUNES, Ricardo. A fábrica de educação: da especialização Taylorista à flexibilização Toyotista. São Paulo: Cortez, 2017.",
+   "LOMBARDI, José Claudinei, SAVIANI, Dermeval; SANFELICE, José Luís (Orgs). Capitalismo, trabalho e educação. Campinas: Editores Associados, 2003.",
+   "POCHMANN, Marcio. O mito da grande classe média: capitalismo e estrutura social. São Paulo: Boitempo, 2014.",
+   "MÉSZÁROS, István. A educação para além do capital. Boitempo,2005.",
+   "ALMEIDA, Silvio Luiz de. Racismo estrutural/feminismos plurais.São Paulo: Jandaira, 2020."
+  ]
+ },
+ "Formação e Desenvolvimento da Sociedade Brasileira": {
+  "codigo": "",
+  "ementa": "A Formação da Sociedade Brasileira: intérpretes, conceitos e teorias. Questões étnicas raciais. A mentalidade desenvolvimentista e a industrialização brasileira. A Cidadania: Histórico e Concepções Filosóficas. A Cidadania no Brasil. Ética e Cidadania nas relações entre o Público e o Privado e entre Liberdade e Responsabilidade. Abordagem de temas transversais das Relações Étnico-Raciais e da História da Cultura Afro-Brasileira no contexto da disciplina e da atualidade. Direitos humanos.",
+  "basicas": [
+   "CARVALHO, José Murilo de. Cidadania no Brasil: o Longo Caminho. 15ª. Ed. Rio de Janeiro: Civilização Brasileira, 2012.",
+   "SOUZA, Jessé. A Ralé Brasileira: quem é e como vive. Belo Horizonte: UFMG, 2009.",
+   "TRENNEPOHL, V. L. Formação e Desenvolvimento da Sociedade Brasileira. 1ª. Ed. Ijuí: Editora Unijuí, 2014."
+  ],
+  "complementares": [
+   "CHAUÍ, Marilena. Convite à Filosofia. São Paulo: Ática, 2012.",
+   "DIMENSTEIN, Gilberto. O Cidadão de Papel: a Infância, a Adolescência e os Direitos Humanos no Brasil. 24ª. Ed. São Paulo:Ática, 2012.",
+   "SANTOS, Boaventura de Sousa. Pela Mão de Alice: o Social e o Político na Pós-Modernidade. 13ª. Ed. São Paulo: Cortez, 2010.",
+   "VASQUEZ, Adolfo S. Ética. 34ª Ed. Rio de Janeiro: Civilização Brasileira, 2012.",
+   "BRESSAN, Suimar (Org.). Introdução à Teoria da Sociedade e do Estado. Ijuí: Livraria Unijuí, 1997."
+  ]
+ },
+ "Introdução à Robótica": {
+  "codigo": "",
+  "ementa": "Introdução à robótica. Classificação de robôs. Componentes e estruturas dos robôs fixos e móveis. Aplicações em uma célula de trabalho. Funções e especificações dos robôs. Descrição espaciais e transformações. Cinemática direta dos manipuladores. Cinemática inversa dos manipuladores. Sistemas de controle e sensores. Controle de posição e de velocidade. Geração de trajetórias e programação de robôs móveis e fixos.",
+  "basicas": [
+   "DORF, Richard C; BISHOP, Robert H. Sistemas de controle modernos. 12ª. ed. Rio de Janeiro, RJ: LTC, 2013.",
+   "NIKU, S. Introdução à Robótica. 2ª Ed. Rio de Janeiro. LTC.2013.",
+   "ROMERO, R., PRESTES, E., OSÓRIO, F. WOLF, D. Robótica Móvel. 1ª Ed. Rio de Janeiro. LTC. 2014."
+  ],
+  "complementares": [
+   "NISE, Norman S. Engenharia de sistemas de controle. 6ª. ed. Rio de Janeiro: LTC, 2012.",
+   "OGATA, Katsuhiko. Engenharia de controle moderno. 5ª. ed.São Paulo: Pearson Prentice Hall, 2010.",
+   "CASTRUCCI. P.; BITTAR, A.; SALES, R. Controle Automático. 1ª ed. Rio de Janeiro. 2011.",
+   "MONK, S. Projetos com Arduíno e Androide. Porto Alegre.2014.",
+   "MONK, S. 30 Projetos com Arduíno. 2ª ed. Porto Alegre. 2014."
+  ]
+ },
+ "Leitura e Produção Textual": {
+  "codigo": "",
+  "ementa": "Análise de texto, leitura e redação. Elementos da comunicação, gêneros e tipos textuais. Língua padrão e variação linguística. Aspectos gramaticais relevantes: pontuação, acentuação, concordância nominal e verbal. Produção de textos acadêmicos: resumo e relatório.",
+  "basicas": [
+   "KOCH, Ingedore Grunfeld Villaça; ELIAS, Vanda Maria. Ler e compreender: os sentidos do texto . 3.ed. São Paulo: Contexto, 2011.",
+   "VAL, Maria da Graça Costa. Redação e textualidade. 3. ed. São Paulo: Martins Fontes, 2006.",
+   "FIORIN, José Luiz; SAVIOLI, Francisco Platão. Lições de texto:leitura e redação. 5. ed. São Paulo: Ática, 2010."
+  ],
+  "complementares": [
+   "KOCH, Ingedore Grunfeld Villaça; TRAVAGLIA, Luiz Carlos.A coerência textual. 18.ed. São Paulo: Contexto, 2011.",
+   "BECHARA, Evanildo. Gramática escolar da língua portuguesa.ed. ampl. e atual. pelo novo Acordo Ortográfico. Rio de Janeiro:Nova Fronteira, 2010.",
+   "CEGALLA, Domingos Paschoal. Dicionário de dificuldades da língua portuguesa. 3. ed. Rio de Janeiro: lexikon., 2009.",
+   "BAGNO, Marcos. A língua de Eulália: novela sociolinguística.17. ed. São Paulo: Contexto, 2011.",
+   "BIANCHETTI, Lucidio; MACHADO, Ana Maria Netto. A bússola do escrever: desafios e estratégias na orientação de teses e dissertações. 2. ed. Florianópolis: São Paulo: 2006."
+  ]
+ },
+ "Libras Básico I": {
+  "codigo": "",
+  "ementa": "Comunidades surdas: história, culturas e identidades. Educação de surdos: políticas linguísticas e educacionais. Surdez e aquisição da linguagem. Educação bilíngue e metodologias de ensino para surdos. Introdução à estrutura linguística da Libras. Noções básicas da Libras: estudo do léxico, dêiticos, produção e compreensão de sentenças simples do cotidiano.",
+  "basicas": [
+   "CAPOVILLA, Fernando César; RAPHAEL, Walkiria Duarte (Ed.). Dicionário enciclopédico ilustrado trilíngue da língua de sinais brasileira. 3. ed. São Paulo: EDUSP, 2008.",
+   "FERNANDES, Eulália (Org.). Surdez e bilinguismo. 2. ed. PortoAlegre: Mediação, 2008.",
+   "SOUZA, Regina Maria de. Educação de surdos: pontos e contrapontos. São Paulo: Summus, 2007."
+  ],
+  "complementares": [
+   "CUNHA, Maria Clementina Pereira. Libras. Conhecimento além dos Sinais. São Paulo: Pearson Educations.",
+   "GESSER, Audrei. Libras: que língua é essa? São Paulo: Parábola Editorial, 2009.",
+   "HONORA, Márcia. Livro ilustrado de língua brasileira de sinais: desvendando à comunicação usada pelas pessoas com surdez. São Paulo: Ciranda Cultural, 2009.",
+   "QUADROS, Ronice Muller de. Educação de surdos: aquisição da linguagem. Porto Alegre: Artes Médicas, 1997.",
+   "SOUZA, Regina Maria de. Que palavra que te falta? Linguística, Educação e Surdez. São Paulo: Martins Fontes, 1998."
+  ]
+ },
+ "Meio Ambiente e Sustentabilidade": {
+  "codigo": "",
+  "ementa": "Componentes do Meio Ambiente. Problemas e Impactos Ambientais. Consumo e o Uso Sustentável dos Recursos Naturais. Gestão Ambiental. Energias alternativas. O Meio Ambiente e o Desenvolvimento Sustentável. Geração e Tratamento de Resíduos. Legislação, licenciamento e certificação ambiental (EIA/RIMA). Aplicação de conceitos fundamentais de temas transversais em Meio Ambiente e Sustentabilidade, correlatas à Formação e ao Desenvolvimento Ético e Profissional do Engenheiro Eletricista e da Sociedade.",
+  "basicas": [
+   "GOLDEMBERG, José. Energia, Meio Ambiente &amp;Desenvolvimento. São Paulo: EDUSP, 2008.",
+   "REIS, Lineu Belico dos; CUNHA, Eldis Camargo Neves.Energia Elétrica e Sustentabilidade - Col. Ambiental. 2ª Ed.São Paulo: Manole, 2014.",
+   "BARBIERI, José Carlos. Desenvolvimento e meio ambiente: as estratégias de mudanças da agenda 21. 11. ed. ampl. e rev. Petrópolis: Vozes, 2009."
+  ],
+  "complementares": [
+   "BRANCO, Samuel Murgel. O meio ambiente em debate.3.ed.rev. e amp. São Paulo: Moderna, 2004.",
+   "CAPRA, Fritjof. A teia da vida: uma nova compreensão científica dos sistemas vivos. São Paulo: Cultrix, 2006.",
+   "CONTI, José Bueno. Clima e Meio Ambiente. 7 ed. São Paulo:Atual, 2011.",
+   "GOLDEMBERG, José. População e Ambiente: desafios à sustentabilidade. São Paulo: Blucher, 2010.",
+   "PHILIPPI, Arlindo Jr.; ROMÉRO, Marcelo de Andrade;BRUNA, Gilda Collet. Curso de Gestão Ambiental. Barueri, SP:Manole, 2004."
+  ]
+ },
+ "Processamento de Sinais": {
+  "codigo": "",
+  "ementa": "Introdução às técnicas de processamento de sinais. Aplicações de processamento de sinais: processamento de sinais de voz e de imagem, filtros adaptativos e outras aplicações. Representação de sinais e sistemas discretos em domínios transformados. Processamento digital de sinais contínuos: amostragem de sinais contínuos, projeto de filtros analógicos de anti-alising e de reconstrução, conversões A/D e D/A. Estruturas de filtragem digital: estruturas de filtros FIR e IIR. Projeto e implementação de filtros digitais FIR e IIR.",
+  "basicas": [
+   "DINIZ, P. S. R; SILVA, E. A. B; LIMA NETTO, S.Processamento digital de sinais: Projeto e análise de sistemas.BOOKMAN, 2004.",
+   "HAYES, M. H. Processamento Digital de Sinais. 1ª. ed. São Paulo: Bookman Companhia, 2006.",
+   "OPPENHEIM, A. V; SCHAFER, R. W; BUCK, J.R. Discrete-Time Signal Processing. 2ª. ed. New Jersey: PrenticeHall, 1999."
+  ],
+  "complementares": [
+   "DORF, Richard C; BISHOP, Robert H. Sistemas de controle modernos. 12ª. ed. Rio de Janeiro, RJ: LTC, 2013.",
+   "NISE, Norman S. Engenharia de sistemas de controle. 6ª. ed. Rio de Janeiro: LTC, 2012.",
+   "OGATA, Katsuhiko. Engenharia de controle moderno. 5ª. ed.São Paulo: Pearson Prentice Hall, 2010.",
+   "NIKU, S. Introdução à Robótica. 2ª Ed. Rio de Janeiro. LTC.2013.",
+   "CASTRUCCI. P.; BITTAR, A.; SALES, R. Controle Automático. 1ª ed. Rio de Janeiro. 2011."
+  ]
+ },
+ "Programação de CLPs": {
+  "codigo": "",
+  "ementa": "Controlador Lógico Programável: introdução à automação industrial e a processos industriais, evolução, funcionamento e arquitetura básica; norma IEC61131-3 aplicada ao CLP; Elementos comuns: identificadores, dados, variáveis, POUs; Linguagens textuais: ST e IL; Linguagens gráficas: ladder, FBD e SFC. Aplicações práticas.",
+  "basicas": [
+   "PRUDENTE, Francesco. Automação industrial PLC : programação e instalação. 1.ed. Rio de Janeiro : LTC, 2010.",
+   "NATALE, F. Automação Industrial. 7a Ed. Editora Érica, 2005, 234p. RIBEIRO, M. A. Automação Industrial, 4a Ed. Salvador: Tek Treinamento & Consultoria Ltda. 2001.",
+   "GEORGINI, Marcelo. Automação aplicada: descrição e implementação de sistemas sequenciais com PLCs."
+  ],
+  "complementares": [
+   "GROOVER, Mikell P. Automação Industrial e Sistema de Manufatura. 3.ed. São Paulo: Pearson, 2011.",
+   "SILVEIRA, Paulo Rogério da, Automação e controle discreto / 7. Ed. - São Paulo: Érica, 2006.",
+   "FRANCHI, C. M. Controle de Processos Industriais. 1. ed. São Paulo: Érica, 2011.",
+   "BEGA, E. A. Instrumentação Industrial. 3. ed. Rio de Janeiro: Interciência, 2011.",
+   "THOMAZINE, D; ALBUQUERQUE, P. U. Sensores Industriais. 8ª ed. São Paulo. 2011."
+  ]
+ },
+ "Sistemas Supervisórios": {
+  "codigo": "",
+  "ementa": "Sistema Supervisório: estrutura, desenvolvimento de telas de processos, norma ISA101 aplicada à interfaces homem-máquina, comunicação com equipamentos de automação industrial, simulações, configurações de alarmes, aplicações práticas.",
+  "basicas": [
+   "PRUDENTE, Francesco. Automação industrial PLC : programação e instalação. 1.ed. Rio de Janeiro : LTC, 2010.",
+   "NATALE, F. Automação Industrial. 7a Ed. Editora Érica, 2005, 234p. RIBEIRO, M. A. Automação Industrial, 4a Ed. Salvador: Tek Treinamento & Consultoria Ltda. 2001.",
+   "GEORGINI, Marcelo. Automação aplicada: descrição e implementação de sistemas sequenciais com PLCs."
+  ],
+  "complementares": [
+   "GROOVER, Mikell P. Automação Industrial e Sistema de Manufatura. 3.ed. São Paulo: Pearson, 2011.",
+   "SILVEIRA, Paulo Rogério da, Automação e controle discreto / 7. Ed. - São Paulo: Érica, 2006.",
+   "FRANCHI, C. M. Controle de Processos Industriais. 1. ed. São Paulo: Érica, 2011.",
+   "BEGA, E. A. Instrumentação Industrial. 3. ed. Rio de Janeiro: Interciência, 2011.",
+   "THOMAZINE, D; ALBUQUERQUE, P. U. Sensores Industriais. 8ª ed. São Paulo. 2011."
+  ]
+ },
+ "Sistemas a Eventos Discretos": {
+  "codigo": "",
+  "ementa": "Sistemas e modelos; Redes de Petri; Autômatos; Verificação formal; Controle Supervisório; Modelagem de sistemas e processos; Implementação de autômatos com CLPs; Aplicações práticas em processos industriais.",
+  "basicas": [
+   "ROSA, João. Linguagens Formais e Autômatos. 1ª.ed. Rio de Janeiro: LTC, 2010.",
+   "HOPCROFT, John. Introdução à Teoria de Autômatos, Linguagens e Computação. 2ª Ed. Editora Campus, 2002.",
+   "MENEZES, Paulo. Linguagens Formais e Autômatos. 6ª Ed. Rio de Janeiro: Bookman. 2011."
+  ],
+  "complementares": [
+   "GROOVER, Mikell P. Automação Industrial e Sistema de Manufatura. 3.ed. São Paulo: Pearson, 2011.",
+   "SILVEIRA, Paulo. Automação e controle discreto / 7. Ed. - São Paulo: Érica, 2006.",
+   "FRANCHI, C. M. Controle de Processos Industriais. 1. ed. São Paulo: Érica, 2011.",
+   "BEGA, E. A. Instrumentação Industrial. 3. ed. Rio de Janeiro: Interciência, 2011.",
+   "THOMAZINE, D; ALBUQUERQUE, P. U. Sensores Industriais. 8ª ed. São Paulo. 2011."
+  ]
+ },
+ "Desenvolvimento de Software para Startups": {
+  "codigo": "",
+  "ementa": "Estudo das práticas de desenvolvimento ágil e enxuto de software voltadas para o ambiente de startups. Análise de modelos de negócios, definição de MVP (produto mínimo viável), validação de hipóteses, metodologias de prototipação rápida e pitch técnico.",
+  "basicas": [
+   "RIES, Eric. A startup enxuta: como usar a inovação contínua para criar negócios radicalmente bem-sucedidos. Tradução de Talita Macedo. Rio de Janeiro: Sextante, 2019.",
+   "MAURYA, Ash. Running lean: iterate from plan A to a plan that works. 2nd ed. Sebastopol: O’Reilly Media, 2012.",
+   "KNAPP, Jake; ZERATSKY, John; KOWITZ, Braden. Sprint: o método usado no Google para testar e aplicar novas ideias em apenas cinco dias. Tradução de Cássia Zanon. 1st ed. Rio de Janeiro: Intrínseca, 2017."
+  ],
+  "complementares": [
+   "BEZERRA, Eduardo. Princípios de análise e projeto de sistemas com UML. Rio de Janeiro: Elsevier, 2007.",
+   "DELAMARO, M. E. MALDONADO, J. C. FILHO, M. Introdução ao Teste de Software. Rio de Janeiro: Elsevier, 2007.",
+   "ENGHOLM JR., Hélio. Engenharia de software na prática. São Paulo: Novatec, 2010.",
+   "FOWLER, M. UML Essencial. 3ª ed. Editora Bookman, 2005.",
+   "HÉLIO, E. J. Engenharia de Software na Prática. São Paulo: Novatec Editora, 2010."
+  ]
+ },
+ "Ergonomia e Trabalho": {
+  "codigo": "",
+  "ementa": "Noções de Ergonomia. Ergonomia da Atividade.Ambientes de trabalho. Riscos de acidentes e adoecimentos. Prevenção ao adoecimento mental no trabalho.Assédio no trabalho.Práticas de segurança: Análise de acidentes",
+  "basicas": [
+   "FALZON, Pierre (Ed.). Ergonomia. São Paulo: Blucher, 2007.",
+   "GUÉRIN, F. et al. Compreender o Trabalho para Transformá-lo: a prática da ergonomia. 1. ed., 6. reimpressão. São Paulo: Blucher, 2001.",
+   "MENDES, R. et al. (Org.). Dicionário de saúde e segurança do trabalhador: conceitos, definições, história, cultura. Novo Hamburgo (RS): Proteção Publicações Ltda, 2018."
+  ],
+  "complementares": [
+   "ANTUNES, Ricardo. Os sentidos do trabalho: ensaio sobre a afirmação e a negação do trabalho. 2. ed. São Paulo: Boitempo, 2009.",
+   "BRAATZ, D.; ROCHA, R.; GEMMA, S. (Orgs.). Engenharia do trabalho: saúde, segurança, ergonomia e projeto. Santana de Parnaíba, SP: Ex Libris Comunicação, 2021.",
+   "CLOT, Yves. A função psicológica do trabalho. 2. ed. Petrópolis, RJ: Vozes, 2007.",
+   "DEJOURS, Christophe. A banalização da injustiça social. Rio de Janeiro: Editora FGV, 2007.",
+   "MINAYO-GOMEZ, C.; THEDIM-COSTA, S. M. F. A construção do campo da saúde do trabalhador: percurso e dilemas. Cad. Saúde Pública, Rio de Janeiro, v. 13, supl. 2, p. 21–32, 1997. Ministério do Trabalho e Previdência Social. Normas Regulamentadoras. Disponível em: https://www.gov.br/trabalho-e-emprego/pt-br/ assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/no rmas-regulamentadoras-nrs. Acesso em: jul. 2025."
+  ]
+ },
+ "Fundamentos de Linux": {
+  "codigo": "",
+  "ementa": "Introdução ao sistema operacional Linux.",
+  "basicas": [
+   "RAMOS, Atos. Administração de servidores Linux. Rio de Janeiro: Ciência Moderna, 2013.",
+   "NEVES, Julio Cezar. Bombando o Shell: caixa de ferramentas gráficas do Shell Linux. Rio de Janeiro: Brasport, 2011.",
+   "ROBBINS, Arnold; BEEBE, Nelson H. F. Classic shell scripting. Porto Alegre: Bookman, 2008."
+  ],
+  "complementares": [
+   "SIQUEIRA, Luciano Antonio. Certificação LPI-1: 101-102. 4. ed. São Paulo: Linux Magazine, 2014. (Coleção Linux Pro)",
+   "Certificação Linux LPI: rápido e prático: nível 1: exames 101 e 102. 2. ed. rev. Rio de Janeiro: Alta Books, 2010.",
+   "SOBELL, Mark G. Um guia prático Linux de comandos, editores e programação de shell. Rio de Janeiro: Alta Books, 2009.",
+   "LUNARDI, Marco Agisander. Comandos Linux: prático e didático. Rio de Janeiro: Ciência Moderna, 2007.",
+   "JARGAS, Aurélio Marinho. Shell script profissional. São Paulo: Novatec, 2008."
+  ]
+ },
+ "Linux: Comandos Básicos e Automação de Processos com Shell Script": {
+  "codigo": "",
+  "ementa": "Navegação no terminal e manipulação de arquivos. Permissões e gerenciamento de processos. Utilização de ferramentas de linha de comando. Criação e edição de scripts Shell. Automação de tarefas e gerenciamento de sistemas utilizando cron jobs, acesso remoto via SSH e ferramentas adicionais.",
+  "basicas": [
+   "RAMOS, Atos. Administração de servidores Linux. Rio de Janeiro: Ciência Moderna, 2013.",
+   "NEVES, Julio Cezar. Bombando o Shell: caixa de ferramentas gráficas do Shell Linux. Rio de Janeiro: Brasport, 2011.",
+   "ROBBINS, Arnold; BEEBE, Nelson H. F. Classic shell scripting. Porto Alegre: Bookman, 2008."
+  ],
+  "complementares": [
+   "SIQUEIRA, Luciano Antonio. Certificação LPI-1: 101-102. 4. ed. São Paulo: Linux Magazine, 2014.",
+   "Certificação Linux LPI: rápido e prático: nível 1: exames 101 e 102. 2. ed. rev. Rio de Janeiro: Alta Books, 2010.",
+   "SOBELL, Mark G. Um guia prático Linux de comandos, editores e programação de shell. Rio de Janeiro: Alta Books, 2009.",
+   "LUNARDI, Marco Agisander. Comandos Linux: prático e didático. Rio de Janeiro: Ciência Moderna, 2007.",
+   "JARGAS, Aurélio Marinho. Shell script profissional. São Paulo: Novatec, 2008."
+  ]
+ },
+ "Segurança e Saúde no Trabalho": {
+  "codigo": "",
+  "ementa": "O que é Trabalho. Noções históricas e evolução da Segurança e Saúde do Trabalho no mundo e no Brasil.Normas regulamentadoras brasileiras. Prevenção de acidentes.Insalubridade e periculosidade. Práticas de segurança: prevenção e combate a princípios de incêndio, uso de extintores e hidrantes. Sistemas e práticas de evacuação.Contatos de emergência.",
+  "basicas": [
+   "FALZON, Pierre (Ed.). Ergonomia. São Paulo: Blucher, 2007.",
+   "GUÉRIN, F. et al. Compreender o trabalho para transformá-lo: a prática da ergonomia. 1. ed., 6. reimpressão. São Paulo: Blucher, 2001.",
+   "MENDES, R. et al. (Orgs.). Dicionário de saúde e segurança do trabalhador: conceitos, definições, história, cultura. Novo Hamburgo (RS): Proteção Publicações Ltda, 2018."
+  ],
+  "complementares": [
+   "ANTUNES, Ricardo. Os sentidos do trabalho: ensaio sobre a afirmação e a negação do trabalho. 2. ed. São Paulo: Boitempo, 2009.",
+   "BRAATZ, D.; ROCHA, R.; GEMMA, S. (Orgs.). Engenharia do trabalho: saúde, segurança, ergonomia e projeto. Santana de Parnaíba, SP: Ex Libris Comunicação, 2021.",
+   "CLOT, Yves. A função psicológica do trabalho. 2. ed. Petrópolis, RJ: Vozes, 2007.",
+   "CLOT, Yves. Trabalho e poder de agir. Belo Horizonte: Fabrefactum, 2010.",
+   "SELIGMANN-SILVA, Edith. Trabalho e desgaste mental: o direito de ser dono de si mesmo. São Paulo: Cortez, 2011."
+  ]
+ },
+ "Tópicos Especiais em Computação": {
+  "codigo": "",
+  "ementa": "Estudo de temas avançados e emergentes, abordando conteúdos que reflitam os avanços tecnológicos, as demandas do mercado e as tendências de pesquisa na área da Computação.",
+  "basicas": [
+   "Gersting, J. L. Fundamentos matemáticos para a ciência da computação: um tratamento moderno de matemática discreta. 5. ed. Rio de Janeiro: LTC, 2004.",
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP: Cengage Learning, 2012.",
+   "SILBERSCHATZ, Abraham; GALVIN, Peter Baer; GAGNE, Greg. Fundamentos de sistemas operacionais: princípios básicos. Rio de Janeiro: LTC, 2013."
+  ],
+  "complementares": [
+   "LIMA, José Carlos. Fundamentos da Computação. São Paulo: Érica, 2018.",
+   "LOPES, Silvio Romero de Lemos Meira. Software: estrutura e desenvolvimento. Recife: EdUFPE, 2006.",
+   "LEMOS, Leandro Nunes de Castro. Redes neurais artificiais: fundamentos e aplicações. Rio de Janeiro: LTC, 2009.",
+   "ZIVIANI, Nivio. Projeto de algoritmos com implementações em Pascal e C. Rio de Janeiro: LTC, 2009.",
+   "CAMPOS, Vinícius da Silva. Computação em Nuvem: conceitos, tecnologias, aplicações e desafios. São Paulo: Novatec, 2019."
+  ]
+ },
+ "Tópicos Especiais em Inovação Tecnológica": {
+  "codigo": "",
+  "ementa": "Estudo de temas avançados e emergentes, selecionados de acordo com as tendências e demandas atuais da área.",
+  "basicas": [
+   "DIVERIO, Tiarajú Asmuz; MENEZES, Paulo Blauth. Teoria da computação: máquinas universais e computabilidade. 3. ed. Porto Alegre: Instituto de Informática da UFRGS: Bookman, 2011.",
+   "HOPCROFT, John E.; ULLMAN, Jeffrey D; MOTWANI, Rajeev. Introdução à teoria de autômatos, linguagens e computação. 2.ed. Rio de Janeiro: Elsevier, 2003.",
+   "MENEZES, Paulo Blauth. Linguagens formais e autômatos. 6. ed. Porto Alegre: Bookman, 2011."
+  ],
+  "complementares": [
+   "PLONSKE, V. C. Gestão da Inovação Tecnológica: conceitos, estratégias e mecanismos. São Paulo: Saraiva, 2005.",
+   "FLEURY, Maria Tereza Leme; FLEURY, Afonso Carlos C. Cultura da inovação e desempenho organizacional. São Paulo: Atlas, 2011.",
+   "DORNELAS, José Carlos Assis. Inovação: quebrando paradigmas para vencer. Rio de Janeiro: Elsevier, 2021.",
+   "LASTRES, Helena; ALBAGLI, Sarita (orgs.). Informação e globalização na era do conhecimento. Rio de Janeiro: Campus, 1999.",
+   "TORKOMIAN, Ana Lúcia V. Propriedade intelectual, inovação e desenvolvimento. Campinas: Komedi, 2009."
+  ]
+ },
+ "Tópicos Especiais em Inteligência Artificial": {
+  "codigo": "",
+  "ementa": "Estudo de temas avançados e emergentes em IA, selecionados de acordo com as tendências e demandas atuais da área.",
+  "basicas": [
+   "COPPIN, Ben. Inteligência artificial. Rio de Janeiro, RJ: Livros Técnicos e Científicos, 2010.",
+   "FACELI, Katti. Inteligência artificial: uma abordagem de aprendizado de máquina . Rio de Janeiro: LTC, 2011.",
+   "ROSA, João Luís Garcia. Fundamentos da Inteligência Artificial. São Paulo: LTC, 2011."
+  ],
+  "complementares": [
+   "ADAMS, Lee. Visualização e realidade virtual. Rio de Janeiro: Makron Books, 1994.",
+   "CASTRO, Joubert Peixoto de. Linguagem C na prática. Rio de Janeiro, RJ: Ciência Moderna, 2008.",
+   "Deitel, H. M.; Deitel, P. J.; Choffnes, D. R. Sistemas operacionais. 3. ed. São Paulo, SP: Pearson Prentice Hall, 2008.",
+   "FREITAS FILHO, Paulo José de. Introdução à modelagem e simulação de sistemas: com aplicações em Arena. 2. ed. rev. e atual. Florianópolis, SC: Visual Books, 2008.",
+   "SILVA, Osmar Quirino da. Estrutura de dados e algoritmos usando C: fundamentos e aplicações. Rio de Janeiro, RJ: Ciência Moderna, 2007."
+  ]
+ },
+ "Tópicos Especiais em Interdisciplinaridade e Aplicações": {
+  "codigo": "",
+  "ementa": "Estudo de temas avançados e emergentes, que ampliem a visão dos estudantes sobre o papel da Computação na solução de problemas complexos em contextos diversos, incentivando abordagens colaborativas, criativas e socialmente relevantes.",
+  "basicas": [
+   "DIVERIO, Tiarajú Asmuz; MENEZES, Paulo Blauth. Teoria da computação: máquinas universais e computabilidade. 3. ed. Porto Alegre: Instituto de Informática da UFRGS: Bookman, 2011.",
+   "ROSA, João Luís Garcia. Fundamentos da Inteligência Artificial. São Paulo: LTC, 2011.",
+   "MENEZES, Paulo Blauth. Linguagens formais e autômatos. 6. ed. Porto Alegre: Bookman, 2011."
+  ],
+  "complementares": [
+   "BARROS, Diana Luz Pessoa de. Interdisciplinaridade e conhecimento. São Paulo: Cortez, 2002.",
+   "MORIN, Edgar; CIURANA, Emilio R.; MOTTA, Raul D. Educar na era planetária. São Paulo: Cortez, 2003.",
+   "FREIRE, Paulo. Pedagogia da autonomia. São Paulo: Paz e Terra, 1996.",
+   "LÉVY, Pierre. Cibercultura. São Paulo: Editora 34, 1999.",
+   "FLEURY, Maria Tereza Leme; FLEURY, Afonso Carlos C. Cultura da inovação e desempenho organizacional. São Paulo: Atlas, 2011."
+  ]
+ },
+ "Tópicos Especiais em Saúde e Bem-estar na Computação": {
+  "codigo": "",
+  "ementa": "Reflexão crítica sobre as condições de trabalho na computação, incentivando práticas saudáveis e sustentáveis no exercício profissional.",
+  "basicas": [
+   "DIVERIO, Tiarajú Asmuz; MENEZES, Paulo Blauth. Teoria da computação: máquinas universais e computabilidade. 3. ed. Porto Alegre: Instituto de Informática da UFRGS: Bookman, 2011.",
+   "HOPCROFT, John E.; ULLMAN, Jeffrey D; MOTWANI, Rajeev. Introdução à teoria de autômatos, linguagens e computação. 2.ed. Rio de Janeiro: Elsevier, 2003.",
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP: Cengage Learning, 2012."
+  ],
+  "complementares": [
+   "GUÉRIN, F. et al. Compreender o trabalho para transformá-lo: a prática da ergonomia. 1. ed., 6. reimpressão. São Paulo: Blucher, 2001.",
+   "MENDES, R. et al. (Orgs.). Dicionário de saúde e segurança do trabalhador: conceitos, definições, história, cultura. Novo Hamburgo (RS): Proteção Publicações Ltda, 2018.",
+   "COUTO, Hudson. Ergonomia: Projeto e Produção. Belo Horizonte: Ergo, 2007. SANTOS, Heleno Taveira dos. Qualidade de vida no trabalho. São Paulo: Atlas, 2013.",
+   "ARAÚJO, Ronaldo Lemos. Direito, tecnologia e cultura. São Paulo: FGV, 2005.",
+   "MORAES, Denis de. Por uma outra comunicação: mídia, mundialização cultural e poder. Rio de Janeiro: Record, 2003."
+  ]
+ },
+ "Tópicos Especiais em Sociedade e Computação": {
+  "codigo": "",
+  "ementa": "Estudo de temas avançados e emergentes, abordando conteúdos que integrem conhecimentos técnicos e humanísticos, incentivando o pensamento crítico e a atuação ética e responsável no uso da computação.",
+  "basicas": [
+   "DIVERIO, Tiarajú Asmuz; MENEZES, Paulo Blauth. Teoria da computação: máquinas universais e computabilidade. 3. ed. Porto Alegre: Instituto de Informática da UFRGS: Bookman, 2011.",
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP: Cengage Learning, 2012.",
+   "ARAÚJO, Ronaldo Lemos. Direito, tecnologia e cultura. São Paulo: FGV, 2005."
+  ],
+  "complementares": [
+   "MORAES, Denis de. Por uma outra comunicação: mídia, mundialização cultural e poder. Rio de Janeiro: Record, 2003.",
+   "VALLS, Valéria. Informática e Sociedade. São Paulo: Pearson, 2012.",
+   "SILVEIRA, Sérgio Amadeu da. Inclusão digital: a exclusão da cidadania na sociedade da informação. São Paulo: Fundação Perseu Abramo, 2001.",
+   "PRETTO, Nelson de Luca. Educação, redes e tecnologias: o conhecimento livre e os desafios da escola. São Paulo: Autêntica, 2008.",
+   "VALLS, Valéria. Informática e Sociedade. São Paulo: Pearson, 2012."
+  ]
+ },
+ "Tópicos Especiais em Tecnologias Emergentes": {
+  "codigo": "",
+  "ementa": "Estudo de temas avançados e emergentes, abordando conteúdos que ampliem a visão dos estudantes sobre o papel da Computação na solução de problemas complexos em contextos diversos, incentivando abordagens colaborativas, criativas e socialmente relevantes.",
+  "basicas": [
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP: Cengage Learning, 2012.",
+   "ROSA, João Luís Garcia. Fundamentos da Inteligência Artificial. São Paulo: LTC, 2011."
+  ],
+  "complementares": [
+   "VALLE, Rubens Queiroz de Almeida. Tecnologias Emergentes. São Paulo: Novatec",
+   "LIMA, Paulo de Tarso. Internet das Coisas: conceitos e aplicações práticas. São Paulo: Érica, 2021.",
+   "LEMOS, Ronaldo. Direito, tecnologia e cultura. São Paulo: FGV, 2005.",
+   "ARAÚJO, Ronaldo Lemos. Direito, tecnologia e cultura. São Paulo: FGV, 2005.",
+   "CASTRO, Leandro Nunes de. Inteligência Artificial: Fundamentos, Implementações e Aplicações. Rio de Janeiro: LTC, 2020."
+  ]
+ },
+ "Redes Neurais Artificiais": {
+  "codigo": "",
+  "ementa": "Tópicos especiais em Inteligência Artificial.",
+  "basicas": [
+   "BISHOP, Christopher M. Pattern Recognition and Machine Learning. New York: Springer-Verlag, 2006.",
+   "FACELI, Katti. Inteligência artificial: uma abordagem de aprendizado de máquina. Rio de Janeiro: LTC, 2011.",
+   "MURPHY, K. P. Machine Learning: A Probabilistic Perspective. Cambridge: MIT Press, 2012."
+  ],
+  "complementares": [
+   "DUDA, Richard O.; HART, Peter E.; STORK, David G. Pattern Classification. New York: Wiley-Interscience, 2000.",
+   "GOODFELLOW, I.; BENGIO, Y.; COURVILLE, A. Deep Learning. Cambridge: MIT Press, 2016.",
+   "RUSSELL, Stuart J.; NORVIG, Peter. Inteligência artificial. Rio de Janeiro: Campus, Elsevier, 2013.",
+   "HAYKIN, Simon S. Neural Networks and Learning Machines. New Jersey: Pearson Education, 2009.",
+   "THEODORIDIS, Sergios; KOUTROUMBAS, Konstantinos. Pattern Recognition. Cambridge: Academic Press, 2008."
+  ]
+ },
+ "Processamento Digital de Imagens (30h)": {
+  "codigo": "",
+  "ementa": "Conceitos de digitalização e representação de imagens. Elementos de um sistema de processamento digital de imagens. Técnicas de modificação da escala de cinza. Técnicas de modificação por histograma. Operações aritméticas com imagens. Suavização de imagens. Aguçamento de bordas. Filtros espaciais.",
+  "basicas": [
+   "GONZALEZ, Rafael C.; Woods Richard E. Processamento digital de imagens. 3 ed. São Paulo: Pearson Prentice Hall. 2010.",
+   "PEDRINI, Hélio; SCHWARTZ, William Robson. Análise de imagens digitais: princípios, algoritmos e aplicações. São Paulo: Thomson Learning. 2008.",
+   "SOLOMON, Chris; BRECKON, Toby.. Fundamentos de Processamento Digital de Imagens: Uma Abordagem Prática com Exemplos em Matlab. 1. LTC. 2013."
+  ],
+  "complementares": [
+   "KELBY, Scott.. Ilumine, fotografe, retoque: esquemas de luz, configurações de câmera e pós-processamento de imagens. 1. Alta Books. 2013.",
+   "NEVES, Luiz Antônio Pereira; VIEIRA NETO, Hugo; GONZAGA, Adilson. Avanços em visão computacional. Curitiba: Omnipax, 2012.",
+   "MIZRAHI, Victorine Viviane.. Treinamento em linguagem C. 2. Pearson Prentice Hall. 2008.",
+   "CONCI, Aura; AZEVEDO, Eduardo; LETA, Fabiana R. Computação gráfica: teoria e prática. Rio de Janeiro: Elsevier. 2008.",
+   "BARELLI, Felipe. Introdução à visão computacional: uma abordagem prática com python e opencv. São Paulo, SP: Casa do Código, 2018. E-book. Disponível em: https://plataforma.bvirtual.com.br."
+  ]
+ },
+ "Design de Interface de Usuário": {
+  "codigo": "",
+  "ementa": "Fundamentos de UI Design. Princípios de design visual. Tipografia, cores e composição. Layouts e grids. Design responsivo. Componentização e design systems. Prototipação de interfaces. Ferramentas de design (Figma).",
+  "basicas": [
+   "WILLIAMS, Robin. Design para quem não é Design. Princípios de Design e Tipografia para Iniciantes. Callis, 1a Ed. 2015.",
+   "CARDOSO, Leandro da Conceição. Design de Aplicativos. Curitiba: InterSaberres, 2022.",
+   "TAI, Hsuan-An. Design e Métodos. Editora Edgard Blucher Ltda, 1ª Ed, 2018."
+  ],
+  "complementares": [
+   "WILMA, Sirlange Sobral. Design de Interfaces. Edição 1a. 2019.",
+   "KRUG, Steve. Não me faça pensar: atualizado: uma abordagem de bom senso à usabilidade na web e mobile. Rio de Janeiro: Alta Books, 2014.",
+   "SANTA ROSA, José Guilherme; MORAES, Anamaria de. Avaliação e projeto no design de interfaces. Rio de Janeiro: 2AB Ed., 2010.",
+   "KALBACH, James. Design de navegação web: otimizando a experiência do usuário. Porto Alegre: Bookman, 2009.",
+   "SHNEIDERMAN, Ben; PLAISANT, Catherine. Designing the user interface: Strategies for effective humam-computer interation. 5th ed. Boston: Addison-Wesley, c2010."
+  ]
+ },
+ "Arquitetura de Microsserviços": {
+  "codigo": "",
+  "ementa": "Fundamentos da arquitetura de microserviços e sua aplicação em sistemas distribuídos. Princípios de design e comunicação entre serviços. Integração com práticas DevOps: CI/CD, containers, orquestração e infraestrutura como código. Estratégias de monitoramento, observabilidade e segurança em ambientes baseados em microserviços. Abordagem ágil no desenvolvimento e manutenção de sistemas resilientes e escaláveis. Estudo de caso e projeto prático com implementação de uma aplicação baseada em microserviços.",
+  "basicas": [
+   "MUNIZ, Antonio; SANTOS, Rodrigo; IRIGOYEN, Analia; MOUTINHO, Rodrigo. Jornada DevOps: unindo cultura ágil, Lean e tecnologia para entrega de software de qualidade.1. ed. Rio de Janeiro, RJ: Brasport, 2019.",
+   "VITALINO, Jeferson Fernando Noronha; CASTRO, Marcus André Nunes.Descomplicando o Docker. 1. ed. Rio de Janeiro: Brasport, 2016.",
+   "SOMMERVILLE, Ian. Engenharia de software. 8. ed. São Paulo: Pearson Prentice Hall, 2007."
+  ],
+  "complementares": [
+   "SILVA, Gilson Marques da. Segurança em sistemas Linux: conceitos e um prático passo a passo. Rio de Janeiro: Ciência Moderna, 2008.",
+   "MORIMOTO, Carlos E. Servidores Linux: guia prático. 2. ed. Porto Alegre: Sul Editores,2010.",
+   "CORMEN, Thomas H et al. Algoritmos: teoria e prática. Rio de Janeiro: Elsevier,Campus, c2002.",
+   "SEBESTA, Robert W. Conceitos de linguagens de programação. 9. ed. Porto Alegre:Bookman, 2011.",
+   "SOSINSKY, Barrie A. Cloud Computing Bible. Indianapolis, IN: Wiley Publishing, 2011."
+  ]
+ },
+ "Introdução à Iot e Plataformas Abertas com Arduino": {
+  "codigo": "",
+  "ementa": "Estudo de temas avançados e emergentes, abordando conteúdos que ampliem a visão dos estudantes sobre o papel da Computação na solução de problemas complexos em contextos diversos, incentivando abordagens colaborativas, criativas e socialmente relevantes",
+  "basicas": [
+   "ROSA, João Luís Garcia. Fundamentos da Inteligência Artificial. São Paulo: LTC, 2011.",
+   "FOROUZAN, Behrouz A.; MOSHARRAF, Firouz. Fundamentos da ciência da computação. São Paulo, SP:Cengage Learning, 2012.",
+   "DIVERIO, Tiarajú Asmuz; MENEZES, Paulo Blauth. Teoria da computação: máquinas universais e computabilidade. 3. ed. Porto Alegre: Instituto de Informática da UFRGS: Bookman, 2011."
+  ],
+  "complementares": [
+   "CASTRO, Leandro Nunes de. Inteligência Artificial: Fundamentos, Implementações e Aplicações. Rio de Janeiro:LTC, 2020.",
+   "ARAÚJO, Ronaldo Lemos. Direito, tecnologia e cultura. São Paulo: FGV, 2005.",
+   "LEMOS, Ronaldo. Direito, tecnologia e cultura. São Paulo: FGV, 2005.",
+   "LIMA, Paulo de Tarso. Internet das Coisas: conceitos e aplicações práticas. São Paulo: Érica, 2021.",
+   "VALLE, Rubens Queiroz de Almeida. Tecnologias Emergentes. São Paulo: Novatec, 2013."
+  ]
+ },
+ "Impressão 3D com Filamento (fdm)": {
+  "codigo": "",
+  "ementa": "Impressão em 3D (três dimensões) utilizando impressoras FDM (Fused Deposition Modeling).Tipos de Filamentos, configuração do software fatiador. Calibração e configuração da impressora 3D. Análise de erros de impressão 3D.",
+  "basicas": [
+   "VOLPATO, Neri. Manufatura Aditiva - Tecnologias E Aplicações Da Impressão 3D Editora Blucher, 2017..",
+   "REDWOOD, Bem; et alThe 3D Printing Handbook: Technologies, design and applications.Editora 3D hubs, 2017.",
+   "RELVAS, Carlos. O Mundo da impressão 3D e o Fabrico Digital. Editora Engebook, 2018."
+  ],
+  "complementares": [
+   "VOLPATO, Neri. Prototipagem rápida – Tecnologias e aplicações Editora Blucher, 2007.",
+   "CAMPOS, Luiz Emanuel S M. Impressoras 3D Definições, tecnologias e aplicações, 2015.",
+   "OTFINOSKI, Steven.. 3D Printing - Science, Technology, And Engineering. Editora Scholastic, 2016.",
+   "DIAS, Giulia Santos; CONCEIÇÃO, Gustavo José; DUNCAN, Maria Eduarda; OLIVEIRA, Maria Eduarda; SANTOS, Paula Ramos Souza; TAVARES, Vitor. IMPRESSORAS 3D PARA INICIANTES. Niteroi: Universidade Federal Fluminense, 2020. Disponível em: https://edu.ieee.org/br-uff/apostila-de-impressora-3d/. Acesso em: 07 jul. 2025.",
+   "PRUSA, Josef; BACH, Martin; FEIK, Štěpán. BASICS OF 3D PRINTING: with Josef Prusa.3. ed. Prague: Prusa Research A.s., 2023. Disponível em: https://www.prusa3d.com/page/basics-of-3d-printing-with-josef-prusa_46 4/. Acesso em: 07 jul. 2025."
+  ]
+ },
+ "Web Services RESTful com Spring Boot": {
+  "codigo": "",
+  "ementa": "Desenvolvimento de APIs RESTful com Spring Boot 3, abrangendo arquitetura REST, persistência com Spring Data JPA, segurança com Spring Security e JWT, documentação com OpenAPI/Swagger, testes automatizados ponta a ponta com WebTestClient e geração de relatórios com JasperReports.",
+  "basicas": [
+   "LUCKOW, Décio Heinzelmann; MELO, Alexandre Altair de. Programação Java para a Web. São Paulo: Novatec, 2010.",
+   "KALIN, Martin. Java web services: implementando. Rio de Janeiro: Alta Books, 2010.",
+   "GONÇALVES, Edson. Desenvolvendo aplicações web com JSP, Servlets, JavaServer Faces, Hibernate, EJB 3 Persistence e AJAX. Rio de Janeiro: Ciência Moderna, 2007."
+  ],
+  "complementares": [
+   "DEITEL, Harvey M.; DEITEL, Paul J. Java como programar. 6. ed. São Paulo: Pearson Prentice Hall, 2005.",
+   "PEREIRA, Caio Ribeiro. Construindo APIs REST com Node.js. São Paulo: Casa do Código, 2017.",
+   "KUROSE, Jim; ROSS, Keith W. Redes de computadores e a internet: uma abordagem top-down. 8. ed. São Paulo: Pearson, 2021.",
+   "BELL, Michael. Modelação orientada ao serviço — SOA: análise, design e arquitetura de serviços. Rio de Janeiro: Alta Books, 2008.",
+   "MORRIS, Kief. Infrastructure as code. 2. ed. O'Reilly Media, 2020."
+  ]
+ },
+ "DevOps": {
+  "codigo": "",
+  "ementa": "Introdução ao Devops, CI/CD, Infraestrutura como código, containers e orquestração, monitoramento e observabilidade, Segurança, Práticas Ágeis",
+  "basicas": [
+   "MUNIZ, Antonio; SANTOS, Rodrigo; IRIGOYEN, Analia; MOUTINHO, Rodrigo. Jornada DevOps: unindo cultura ágil, Lean e tecnologia para entrega de software de qualidade. 1. ed. Rio de Janeiro, RJ: Brasport, 2019.",
+   "VITALINO, Jeferson Fernando Noronha; CASTRO, Marcus André Nunes. Descomplicando o Docker. 1. ed. Rio de Janeiro: Brasport, 2016.",
+   "SOMMERVILLE, Ian. Engenharia de software. 8. ed. São Paulo: Pearson Prentice Hall, c2007."
+  ],
+  "complementares": [
+   "SILVA, Gilson Marques da. Segurança em sistemas Linux: conceitos e um prático passo a passo. Rio de Janeiro: Ciência Moderna, 2008.",
+   "MORIMOTO, Carlos E. Servidores Linux: guia prático. 2. ed. Porto Alegre: Sul Editores, 2010.",
+   "CORMEN, Thomas H et al. Algoritmos: teoria e prática. Rio de Janeiro: Elsevier, Campus, c2002.",
+   "SEBESTA, Robert W. Conceitos de linguagens de programação. 9. ed. Porto Alegre:Bookman, 2011.",
+   "SOSINSKY, Barrie A. Cloud Computing Bible. Indianapolis, IN: Wiley Publishing, 2011."
+  ]
+ },
+ "Desenvolvimento de Jogos e Modelagem 3D": {
+  "codigo": "",
+  "ementa": "Introdução ao desenvolvimento de jogos com a engine Unity e à modelagem 3D com Blender. Criação de cenas, interação básica com scripts, modelagem e exportação de objetos 3D. Integração entre ferramentas e desenvolvimento de um protótipo de jogo.",
+  "basicas": [
+   "HOCKING, Joseph. Unity in Action: Multiplatform Game Development in C#. Manning. 2018.",
+   "FERRONE, Harrison. Learning C# by Developing Games with Unity. Packt. 2013.",
+   "CHRONISTER, JAMES. Blender Foundation. Blender Basics Classroom Tutorial Book. Blender Nation 2017, ed 5th."
+  ],
+  "complementares": [
+   "SCHELL, Jesse. The Art of Game Design: A Book of Lenses. CRC Press. 2008.",
+   "PASSOS, Erick Baptista; SILVA JR., José Ricardo da; RIBEIRO, Fernando Emiliano Cardoso; MOURÃO, Pedro Thiago. Tutorial: Desenvolvimento de Jogos com Unity 3D. Rio de Janeiro: VIII Brazilian Symposium on Games and Digital Entertainment (SBGames), 2009.",
+   "BRITO, Allan. Blender 3D: guia do usuário. 4. ed. rev. e ampl. São Paulo: Novatec Editora, 2010.",
+   "CEZAR, Augusto. Manual básico: como usar o Blender 2.80 para criar visualizações arquitetônicas. AN ArchViz, 2019.",
+   "WELLS, Robert. Unity 2020 by Example. 3. ed. Birmingham: Packt Publishing, 2020."
+  ]
+ },
+ "Planejamento e Elaboração de Materiais Didáticos para EaD": {
+  "codigo": "",
+  "ementa": "Fundamentos da Educação a Distância, planejamento instrucional e produção de materiais didáticos digitais, incluindo diferentes mídias. Princípios de usabilidade, acessibilidade e experiência do usuário em ambientes virtuais. Avaliação da aprendizagem, uso de ferramentas tecnológicas e aspectos éticos e legais na EaD.",
+  "basicas": [
+   "LITTO, Fredric; FORMIGA, Marcos. Educação a Distância: O Estado da Arte. São Paulo: Pearson Prentice Hall, 2009.",
+   "FILATRO, Andrea. Design Instrucional na Prática. São Paulo: Pearson Education do Brasil, 2008.",
+   "CLARK, Ruth Colvin; MAYER, Richard. E-learning and the Science of Instruction. San Francisco: Pfeiffer, 2016."
+  ],
+  "complementares": [
+   "DICK, Walter; CAREY, Lou; CAREY, James. The Systematic Design of Instruction. Boston: Pearson, 2014.",
+   "KRUG, Steve. Don't Make Me Think. Berkeley: New Riders, 2014.",
+   "DIRKSEN, Julie. Design for How People Learn. Berkeley: New Riders, 2015.",
+   "MEYER, Anne; ROSE, David. Universal Design for Learning: Theory and Practice. Wakefield: CAST Professional Publishing, 2014.",
+   "WORLD WIDE WEB CONSORTIUM (W3C). Diretrizes de Acessibilidade para Conteúdo Web (WCAG). Disponível em: https://www.w3.org/WAI/standards-guidelines/wcag/. Acesso em: 13 jun. 2026."
+  ]
+ }
+}

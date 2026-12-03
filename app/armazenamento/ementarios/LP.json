@@ -1,0 +1,819 @@
+{
+ "Pesquisa e Processos Educativos I": {
+  "codigo": "LPC0701",
+  "ementa": "Tipos de conhecimento. Método científico. Produção e socialização do conhecimento. Caracterização do campo de pesquisa em educação. Trabalhos acadêmicos e normas para apresentação – ABNT. Inserção na pesquisa educacional em campo de atuação profissional.",
+  "basicas": [
+   "BAGNO, Marcos. Pesquisa da escola: o que é e como se faz. São Paulo: Loyola, 1998.",
+   "SEVERINO, Antônio Joaquim. Metodologia do trabalho científico. São Paulos: Cortez, 2007.",
+   "TRIVINOS, Augusto Nibaldo Silva. Introdução a pesquisa em ciências sociais: a pesquisa qualitativa em educação. São Paulo (SP): Atlas, 2006."
+  ],
+  "complementares": [
+   "COSTA, Marisa Cristina Vorraber (Org.). Caminhos investigativos: novos olhares na pesquisa em educação. 2. ed. Rio de Janeiro: DP&A, 2002.",
+   "DEMO, Pedro. Pesquisa e informação qualitativa. 4 ed. Campinas (SP): Papirus, 2009.",
+   "GIL, Antonio Carlos. Métodos e técnicas de pesquisa social. 4 ed. São Paulo: Atlas, 1994.",
+   "LAKATOS, Eva Maria; MARCONI, Marina de Andrade. Metodologia Científica. 5. ed. São Paulo: Atlas, 2010.",
+   "ZAGO, Nadir; CARVALHO, Marília Pinto de; VILELA, Rita Amélia Teixeira. Itinerários de pesquisa: perspectivas qualitativas em sociologia da educação. Rio de Janeiro: DP&A, 2003."
+  ]
+ },
+ "Filosofia da Educação": {
+  "codigo": "LPC0702",
+  "ementa": "Educação e filosofia. As bases filosóficas da educação: teorias clássicas, medievais, modernas e contemporâneas da educação. Processo educativo e suas relações com a ciência ao longo da história da humanidade ocidental. Fundamentos epistemológicos da educação e do processo educativo. Ética e educação.",
+  "basicas": [
+   "ARANHA, Maria Lúcia de Arruda; MARTINS; Maria Helena Pires. Filosofando: introdução à filosofia. São Paulo: Moderna, 1993.",
+   "LUCKESI, Cipriano Carlos Filosofia da educação. São Paulo (SP): Cortez, 1990.",
+   "SAVIANI, Dermeval. Do Senso Comum à Consciência Filosófica. São Paulo: Cortez, 1987."
+  ],
+  "complementares": [
+   "ABBAGNANO, Nicol. Dicionário de filosofia. 4.ed. São Paulo: Martins Fontes, 2000.",
+   "ARANHA, Maria Lúcia de Arruda. História da educação e da pedagogia. 3. ed. São Paulo: Moderna, 2006.",
+   "CRAVER, Samuel M.; OZMON Howard A. Fundamentos filosóficos da educação. 6ª. ed. Porto Alegre: Artmed, 2004.",
+   "GAARDER, Jostein. O mundo de Sofia: romance da história da filosofia. 2. ed. São Paulo: Cia das Letras, 1995.",
+   "PAGNI, Pedro Angelo; SILVA, Divino José (Org.) Introdução à filosofia da educação: Temas Contemporâneos e História. 1. ed. São Paulo: Editora Avercamp, 2007."
+  ]
+ },
+ "Antropologia": {
+  "codigo": "LPC0703",
+  "ementa": "A constituição da Antropologia como disciplina e seu campo de estudo. As interpretações antropológicas da cultura e da sociedade no Brasil. A crítica ao etnocentrismo e ao relativismo cultural. Etnia-raça, classe social e gênero na constituição social. Estudos antropológicos sobre educação e a escola no Brasil. Concepções de família/criança/infância como construção histórica/social e seu papel na Educação.",
+  "basicas": [
+   "COHN, Clarice. Antropologia da criança. Rio de Janeiro: Jorge Zahar, 2004.",
+   "DAMATTA, Roberto. Relativizando: uma introdução à antropologia social. Rio de Janeiro, Rocco, 1991.",
+   "MOSCAL, Janaina & FRIGO, Simone. Algumas questões de Antropologia Contemporânea. Curitiba: Ed. Intersaberes, 2020."
+  ],
+  "complementares": [
+   "ARIÈS, Philippe. História social da criança e da família. 2. ed. Rio de Janeiro: LTC, 2011.",
+   "RIBEIRO, Djamila. Pequeno manual antirracista. São Paulo: Cia das Letras, 2019.",
+   "LAPLANTINE, François. Aprender Antropologia. São Paulo, Brasiliense, 1988.",
+   "OLIVEIRA, Roberto Cardoso de. Sobre o pensamento antropológico. Rio de Janeiro, Tempo Brasileiro,1988. _______. O trabalho do antropólogo. 2. ed. Brasília: Paralelo 15; São Paulo: UNESP, 2000, p.17-35."
+  ]
+ },
+ "Pedagogia e Profissão Docente": {
+  "codigo": "LPC0704",
+  "ementa": "Pedagogia como ciência da educação. Práxis pedagógica e o fazer científico. Formação do Pedagogo e o campo de atuação profissional: contexto histórico e o papel social, ético e político. Saberes docentes e o mundo do trabalho. Políticas atuais e profissionalização docente. Autonomia e identidade profissional. Organizações profissionais, formação inicial e continuada.",
+  "basicas": [
+   "BRZEZINSKI, Iria. Pedagogia, pedagogos e formação de professores. 3. ed. Campinas (SP): Papirus, 2000. (Coleção Magistério: Formação e Trabalho Pedagógico).",
+   "FONTANA, Roseli Aparecida Cação. Como nos tornamos professoras? Belo Horizonte: Autêntica, 2000.",
+   "PIMENTA, Selma Garrido (Org.). Saberes pedagógicos e atividade docente. 7. ed. São Paulo: Cortez. 2009."
+  ],
+  "complementares": [
+   "FREIRE, Paulo. Pedagogia da autonomia: Saberes Necessários à prática educativa. 43 ed. São Paulo: Editora Paz e Terra, 2011.",
+   "LIBÂNEO, José Carlos. Pedagogia e pedagogos, para quê? 6. ed. São Paulo: Cortez, 2002.",
+   "SCHEIBE, Leda. Políticas públicas de formação docente: o desafio do direito à educação. Ensino Em-Revista, Uberlândia, v. 17, n. 1. p. 95- 109, jan./jun. 2010.",
+   "TARDIF, Maurice. Saberes docentes e formação profissional. 9. ed. Petrópolis, (RJ): Vozes.",
+   "VEIGA, Ilma Passos Alencastro e D'ÁVILA, Cristina. Profissão Docente: novos sentidos, novas perspectivas. Campinas (SP): Papirus, 2008."
+  ]
+ },
+ "Leitura e Produção Textual": {
+  "codigo": "LPC0705",
+  "ementa": "Linguagem e língua. Texto e discurso. Gêneros textuais escritos e orais: resenha crítica; artigo científico; ensaio; resumo; fala pública. Noções fundamentais sobre estrutura e conteúdo: coesão, coerência, clareza, informatividade e adequação. Prática de leitura e de produção de textos. Processos de leitura. Estratégias de produção textual.",
+  "basicas": [
+   "DEMO, Pedro. Leitores para sempre. 2. ed. Porto Alegre: Mediação, 2007.",
+   "SILVA, Vera Maria Tietzmann. Leitura literária & outras leituras: impasses e alternativas no trabalho do professor. Belo Horizonte: RHJ, 2009.",
+   "KOCH, Ingedore Grunfeld Villaça; TRAVAGLIA, Luiz Carlos. A coerência textual. 18 ed. São Paulo: Contexto, 2011."
+  ],
+  "complementares": [
+   "KOCH, Ingedore, Grunfeld Villaça. Argumentação e linguagem. 13. ed. São Paulo: Cortez, 2011.",
+   "KOCH, Ingedore Grunfeld Villaça. O texto e a construção dos sentidos. 10. ed. São Paulo: Contexto, 2011.",
+   "HARTMANN, Schirley Horácio de Gois; SANTAROSA, Sebastião Donizete. Práticas de escrita para o letramento no ensino superior. 1.ed. Curitiba: Ibpex, 2011.",
+   "POLITO, Reinaldo. Assim é que se fala: como organizar a fala e transmitir ideias. 28. ed. São Paulo: Saraiva, 2005.",
+   "SILVA, Ezequiel Theodoro da (Org.). A Leitura nos oceanos da internet. 2.ed. São Paulo: Cortez, 2008.",
+   "VEIGA, Ilma Passos Alencastro; D'ÁVILA, Cristina. Profissão Docente: novos sentidos, novas perspectivas. Campinas (SP): Papirus, 2008."
+  ]
+ },
+ "Pesquisa e Processos Educativos II": {
+  "codigo": "LPC0706",
+  "ementa": "Epistemologia da pesquisa em educação. Trajetória e tendências da pesquisa em educação no Brasil. Aspectos qualitativos e quantitativos da pesquisa, incluindo o estado do conhecimento. Inserção no campo da pesquisa em educação.",
+  "basicas": [
+   "ANDRÉ, Marli. O papel da pesquisa na formação e na prática dos professores. 3. ed. São Paulo: Papirus, 2004.",
+   "LÜDKE, Menga; ANDRÉ, Marli Eliza Dalmazo Afonso. Pesquisa em educação: abordagens qualitativas. São Paulo: EPU, 2008.",
+   "MARQUES, Mário Osório. Escrever é preciso: o princípio da pesquisa. Petrópolis: Vozes, 2008."
+  ],
+  "complementares": [
+   "BRANDÃO, Zaia. Pesquisa em educação: conversa com pós- graduandos. Rio de Janeiro: PUC-Rio; São Paulo: Loyola, 2002.",
+   "DEMO, Pedro. Pesquisa e informação qualitativa. 4. ed. Campinas (SP): Papirus, 2009.",
+   "SEVERINO, Antônio Joaquim. Metodologia do trabalho científico. São Paulo: Cortez, 2007.",
+   "ZAGO, Nadir; CARVALHO, Marília Pinto de; VILELA, Rita Amélia Teixeira. Itinerários de pesquisa: perspectivas qualitativas em sociologia da educação. Rio de Janeiro: DP&A, 2003.",
+   "TRIVINOS, Augusto Nibaldo Silva. Introdução a pesquisa em ciências sociais: a pesquisa qualitativa em educação. São Paulo (SP): Atlas, 2006."
+  ]
+ },
+ "Educação, Sociedade e Trabalho": {
+  "codigo": "LPC0707",
+  "ementa": "Reestruturação produtiva e seus impactos na educação do trabalhador: manufatura, taylorismo-fordismo e acumulação flexível. As relações entre trabalho, sociedade e educação. Formação omnilateral dos sujeitos: o trabalho docente na perspectiva da emancipação humana.",
+  "basicas": [
+   "ANTUNES, Ricardo e SILVA, Moraes A. Maria (Orgs). O avesso do trabalho. São Paulo: Expressão Popular, 2004.",
+   "ANTUNES, Ricardo. O privilégio da servidão: o novo proletariado de serviços na era digital. São Paulo: Boitempo, 2020.",
+   "POCHMANN, Marcio. Desigualdade econômica no Brasil. São Paulo: Ideias e Letras, 2015."
+  ],
+  "complementares": [
+   "ANTUNES, Ricardo. A fábrica de educação: da especialização Taylorista à flexibilização Toyotista. São Paulo: Cortez, 2017.",
+   "LOMBARDI, José Claudinei, SAVIANI, Dermeval; SANFELICE, José Luís (Orgs). Capitalismo, trabalho e educação. Campinas: Editores Associados, 2003.",
+   "POCHMANN, Marcio. O mito da grande classe média: capitalismo e estrutura social. São Paulo: Boitempo, 2014.",
+   "MÉSZÁROS, István. A educação para além do capital. Boitempo, 2005.",
+   "ALMEIDA, Silvio Luiz de. Racismo estrutural/feminismos plurais. São Paulo: Jandaira, 2020."
+  ]
+ },
+ "Infância e Pedagogia": {
+  "codigo": "LPC0708",
+  "ementa": "Conceitos e campos de estudo sobre criança e infância. Aspectos epistemológicos da relação infância, sociedade e educação. A infância como tempo de direitos. Produção cultural da criança e para a criança. A criança na pesquisa em educação.",
+  "basicas": [
+   "ARIÈS, Philippe. História social da criança e da família. 2. ed. Rio de Janeiro: Zahar, 1981.",
+   "CORAZZA, Sandra Mara. História da Infância sem Fim. Ijuí: Editora Unijuí, 2004.",
+   "DEL PRIORE, Mary. História das crianças no Brasil. São Paulo: Contexto, 2010."
+  ],
+  "complementares": [
+   "BAZÍLIO, Luiz Cavalieri; KRAMER, Sonia. Infância, educação e direitos humanos. 2. ed. São Paulo: Cortez, 2006.",
+   "KUHLMANN JUNIOR, Moysés. Infância e educação infantil: uma abordagem histórica. Porto Alegre: Mediação, 2001.",
+   "KRAMER, Sônia. A infância e sua singularidade. In: BEAUCHAMP, Jeanete; PAGEL, Sandra Denise; NASCIMENTO, Aricélia. Ensino fundamental de nove anos: orientações para a inclusão da criança de seis anos de idade. Brasília: Ministério da Educação, Secretaria de Educação Básica, 2007. Disponível em: <http://portal.mec.gov.br/seb/arquivos/pdf/Ensfund/ensifund9anobasefi nal.pdf>.",
+   "RESENDE, Haroldo de (Org.). Michel Foucault: o governo da infância. Belo Horizonte: Autêntica, 2015.",
+   "SARMENTO, Manuel Jacinto; GOUVEA, Maria Cristina Soares de. Estudos da infância: educação e práticas sociais. 2. ed. Petrópolis (RJ), 2009."
+  ]
+ },
+ "História da Educação": {
+  "codigo": "LPC0709",
+  "ementa": "A educação nas diversas épocas. Os contextos histórico social, político e econômico da educação brasileira. A escola no contexto histórico catarinense. História da educação e as questões de gênero, étnico-raciais, indígena e quilombola.",
+  "basicas": [
+   "ARANHA, Maria Lucia de Arruda. História da educação e da pedagogia: geral e Brasil. 3. ed. São Paulo (SP): Moderna, 2010.",
+   "GHIRALDELLI JUNIOR, Paulo. História da educação brasileira. 4. ed. São Paulo: Cortez, 2009.",
+   "LOPES, Eliane Marta Teixeira; FARIA FILHO, Luciano Mendes;",
+   "VEIGA, Cynthia Greive (Org.). 500 anos de educação no Brasil. 3. ed. Belo Horizonte: Autêntica, 2007."
+  ],
+  "complementares": [
+   "BASTOS, Maria Helena Câmara; STEPHANOU, Maria. Histórias e memórias da educação no Brasil. Petrópolis: Editora Vozes, 2005",
+   "MANACORDA, Mario Alighiero. História da educação: da antiguidade aos nossos dias. 13. ed. São Paulo: Cortez, 2010.",
+   "RIBEIRO, Maria Luisa Santos. História da educação brasileira: a organização escolar. 19. ed. Campinas: Autores Associados, 2003.",
+   "ROMANELLI, Otaíza de Oliveira. História da educação no Brasil. São Paulo: Vozes, 1997.",
+   "SAVIANI, Dermeval; LOMBARDI, José Carlos, SANFELICE, José Luiz. História e história da educação: o debate teórico-metodológico atual. 3 ed. Campinas: Autores Associados, 2000."
+  ]
+ },
+ "Literatura e Educação": {
+  "codigo": "LPC0710",
+  "ementa": "Literatura, educação e sociedade. Literatura e tradição oral: a arte de contar histórias. Literatura infantil e juvenil: a formação do leitor. A literatura infantil através da história. Literatura e ensino: alternativas metodológicas. Literatura e as múltiplas linguagens. O professor-leitor na constituição de leitores. Leitura em sala de aula.",
+  "basicas": [
+   "ABRAMOVICH, Fanny. Literatura infantil: gostosuras e bobices. São Paulo: Global, 2000.",
+   "CUNHA, Maria Antonieta Antunes. Literatura infantil: teoria e prática. São Paulo: Ática, 2004.",
+   "ZILBERMAN, Regina. Como e por que ler a literatura infantil brasileira. Rio de Janeiro: Objetiva, 2005."
+  ],
+  "complementares": [
+   "BUSATTO, Cléo. A Arte de Contar Histórias no Século XXI: Tradição e Ciberespaço, Ri. Petrópolis: Vozes.",
+   "COELHO, Betty. Contar histórias: uma arte sem idade. São Paulo: Ática, 1998",
+   "MEIRELES, Cecília. Problemas da Literatura Infantil. Rio de Janeiro: Nova Fronteira, 1986.",
+   "TAHAN, Malba. A arte de ler e contar histórias. 5.ed. Rio de Janeiro: Conquistar,1966.",
+   "ZILBERMAN, Regina. LAJOLO, Marisa. Literatura infantil brasileira. São Paulo: Ática, 2003."
+  ]
+ },
+ "Pesquisa e Processos Educativos III": {
+  "codigo": "LPC0711",
+  "ementa": "O sujeito pesquisador e os sujeitos da pesquisa em educação. Inserção na realidade educacional em espaços formais e não formais de educação. Procedimentos de pesquisa em educação.",
+  "basicas": [
+   "LINHARES, Célia Frazão e Outros. Ensinar e aprender: sujeitos, saberes e pesquisa. 2. ed. São Paulo: DP&A, 2002.",
+   "PIMENTA, Selma Garrido; FRANCO, Maria Amélia Santoro (Org.). Pesquisa em educação: possibilidades investigativas/ formativas da pesquisa-ação. v.2. São Paulo: Loyola, 2008.",
+   "VIANNA, Heraldo Marelim. Pesquisa em educação: a observação. Brasília: Plano Editora, 2003."
+  ],
+  "complementares": [
+   "GIL, Antônio Carlos. Métodos e técnicas de pesquisa social. 4. ed. São Paulo: Atlas, 1994.",
+   "MINAYO, Maria Cecília de Souza (Org.). Pesquisa social: teoria, método e criatividade. 29. Ed. Petrópolis, RJ: Vozes, 2010.",
+   "PÁDUA, Elisabete Matallo Marchesini de. Metodologia da pesquisa: abordagem teórico-prática. Campinas (SP): Papirus, 1996.",
+   "SEVERINO, Antônio Joaquim. Metodologia do trabalho científico. São Paulo: Cortez, 2007.",
+   "TRIVINOS, Augusto Nibaldo Silva. Introdução a pesquisa em ciências sociais: a pesquisa qualitativa em educação. São Paulo (SP): Atlas, 2006."
+  ]
+ },
+ "Infância e Educação Infantil": {
+  "codigo": "LPC0712",
+  "ementa": "História e função social das instituições de Educação infantil. Política de atendimento educacional às crianças de 0 até 6 anos no Brasil. Propostas curriculares oficiais para a Educação Infantil brasileira. Cuidar e educar. Docência na Educação Infantil. A organização do cotidiano educativo de creche e pré-escola. Documentação pedagógica: observação, registro, planejamento, avaliação.",
+  "basicas": [
+   "CRAIDY, Carmen Maria. Educação infantil pra que te quero? Porto Alegre: Artes Médicas, 2001.",
+   "RAMOS, Zilma de Moraes. Educação infantil: fundamentos e métodos. 7. ed. São Paulo: Cortez, 2011.",
+   "OSTETTO, Luciana Esmeralda Ostetto (Org.). Encontros e encantamentos na educação infantil: partilhando experiências de estágios. Campinas: Papirus, 2012."
+  ],
+  "complementares": [
+   "BARBOSA, Maria Carmen Silveira. Por amor e por força: rotinas na educação infantil. Porto Alegre: Artmed, 2006.",
+   "KUHLMANN JUNIOR, Moysés. Infância e educação infantil: uma abordagem histórica. Porto Alegre: Mediação, 2001.",
+   "RAMOS, Zilma de Moraes. A criança e seu desenvolvimento: perspectivas para se discutir a educação infantil. 5. ed. São Paulo: Cortez, 2012.",
+   "REDIN, Marita Martins. Planejamento, práticas e projetos pedagógicos na educação infantil. 3. ed. Porto Alegre, RS: Mediação, 2014.",
+   "ZABALA, Miguel. Qualidade em educação infantil. Porto Alegre: Artmed, 1998."
+  ]
+ },
+ "Psicologia da Educação": {
+  "codigo": "LPC0713",
+  "ementa": "Teorias e fundamentos psicológicos que envolvem ensino e aprendizagem, circunstâncias de sua produção e suas implicações para as práticas pedagógicas. Processos de subjetivação do sujeito educacional contemporâneo. Alteridade e educação. Concepções de sujeito subjacentes às abordagens epistemológicas do desenvolvimento humano. A constituição da subjetividade. Juventudes na contemporaneidade.",
+  "basicas": [
+   "BOCK, Ana M. FURTADO, Odair (Orgs). Psicologias: uma introdução ao estudo de psicologia. 14. ed. São Paulo: Saraiva, 2008.",
+   "CARRARA, Kester (Org.) Introdução à psicologia da educação: seis abordagens. São Paulo: Avercamp, 2004",
+   "LA TAILLE, Yves de; OLIVEIRA, Morto Kohl; DANTAS, Heloysa. Piaget, Vigotski, Wallon: teorias psicogenéticas em discussão. São Paulo: Summus,1992."
+  ],
+  "complementares": [
+   "GOULART, Iris Barbosa. Psicologia da Educação: fundamentos teóricos aplicações à prática pedagógica. Vozes. 2009.",
+   "GALVÃO, Izabel. Henri Wallon: uma concepção dialética do desenvolvimento infantil. 10ed. Petrópolis: Vozes 2002.",
+   "PAPALIA, Diane. Desenvolvimento humano. 10. ed. Porto Alegre:",
+   "AMGH, 2010.",
+   "REGO, Maria Cristina. Vigotsky: uma perspectiva histórico cultural da educação. 25. ed. Rio de Janeiro: Editora Vozes, 2014.",
+   "VYGOTSKY, Lev Semenovich. A formação social da mente. 5. ed. São Paulo (SP): Martins Fontes, 1994."
+  ]
+ },
+ "Linguística": {
+  "codigo": "LPC0714",
+  "ementa": "Linguagem, sociedade e ensino. Áreas de sociolinguística e psicolinguística. Variação linguística e preconceito linguístico. Aquisição e desenvolvimento da linguagem oral e escrita.",
+  "basicas": [
+   "BAGNO, Marcos. A língua de Eulália. São Paulo: Contexto, 1999.",
+   "CAGLIARI, Luiz Carlos. Alfabetização & Linguística. São Paulo: Scipione, 1996.",
+   "ORLANDI, Eni Puccinelli. O que é linguística. São Paulo: Brasiliense, 1987."
+  ],
+  "complementares": [
+   "BENTES, Anna, e MUSSALIN, Fernanda. Introdução à linguística – domínios e fronteiras. São Paulo: Cortez, 2000.",
+   "FIORIN, José Luiz (Org.) Introdução à linguística. São Paulo: Contexto, 2003.",
+   "LOPES, Luiz Paulo da Moita. Por uma linguística aplicada indisciplinar. São Paulo: Parábola, 2006.",
+   "SOARES, Magda. Linguagem e escola: uma perspectiva social. São Paulo: Ática, 1993.",
+   "WEEDWOOD, Barbara. História concisa da linguística. São Paulo: Parábola, 2003."
+  ]
+ },
+ "Educação Especial": {
+  "codigo": "LPC0715",
+  "ementa": "Política da Educação Especial no Brasil. Organização do trabalho pedagógico e os processos de Inclusão: sujeitos da educação especial, currículo e processos avaliativos. O atendimento educacional especializado como apoio aos professores do ensino comum, acessibilidade nos espaços educacionais. Tecnologia Assistiva.",
+  "basicas": [
+   "CARVALHO, Rosita Edler. Educação Inclusiva: com os pingos nos “is”. Porto Alegre. Mediação, 2019.",
+   "CANDAU, Vera (Org.). Diferenças culturais e educação: construindo caminhos. Rio de Janeiro: 7Letras, 2011.",
+   "RODRIGUES, Maria Rita. Mosaico do tempo: uma inter-ação entre corpo, cegueira e baixa visão. Rio de Janeiro. Instituto Benjamin Constant, 2014."
+  ],
+  "complementares": [
+   "CARVALHO, Rosita Edler. Removendo barreiras para a aprendizagem: educação inclusiva. 7. ed. Porto Alegre: Mediação, 2007.",
+   "JANUZZI, Gilberta de Martino. A educação do deficiente no Brasil: dos primórdios ao início do século XXI. Campinas: Autores Associados, 2004.",
+   "MAZZOTTA, Marcos José da Silveira. Educação especial no Brasil: história e políticas públicas. São Paulo: Cortez. 2003.",
+   "MITTLER, Peter J. Educação inclusiva: contextos sociais. São Paulo: Artmed, 2003",
+   "RODRIGUES, David. Inclusão e educação: doze olhares sobre a educação inclusiva. São Paulo: Summus, 2006."
+  ]
+ },
+ "Fundamentos e Metodologia em Artes": {
+  "codigo": "LPC0716",
+  "ementa": "Concepções de Arte na educação a partir da história do ensino de Artes no Brasil. Abordagens metodológicas em Arte. Conceitos, procedimentos e estratégias de ensino de Arte na Educação Básica. Arte e o processo criativo: artes visuais, música, dança e teatro. Documentos curriculares oficiais para área de Artes. Planejamento e avaliação em Artes. Currículo e práticas pedagógicas em Artes.",
+  "basicas": [
+   "BARBOSA, Ana Mae. Imagem do ensino da arte. São Paulo: Perspectiva, 2002. FONSECA da SILVA, Maria Cristina da Rosa. A formação de professores de arte: diversidade e complexidade pedagógica. Florianópolis: Insular, 2005.",
+   "SCHAFER, Raymond Murray. O ouvido pensante. Unesp, 1992."
+  ],
+  "complementares": [
+   "IAVELBERG, Rosa. O desenho cultivado da criança. In: IAVELBERG, Rosa. Arte na sala de aula. Porto Alegre, Artes Médicas, 1995.",
+   "MARQUES, Izabel. Ensino da dança hoje: textos e contextos. Porto Alegre: Artes Médicas, 1999.",
+   "MARTINS, Mirian Celeste; PICOSQUI, Gisa; GUERRA, Maria Tereza. Didática do ensino da arte: a língua do mundo: poetizar, fruir e conhecer arte. São Paulo: FTD,1988.",
+   "PILLAR, Analice. Desenho e construção de conhecimento na criança. Porto Alegre, Artes Médicas, 1996.",
+   "FUSARI, Maria Felisminda de Rezende; FERRAZ, Maria Heloísa C. de T. Arte na educação escolar. São Paulo, Cortez, 1992."
+  ]
+ },
+ "Pesquisa e Processos Educativos IV": {
+  "codigo": "LPC0717",
+  "ementa": "Fundamentos para o planejamento da pesquisa em educação. Inserção na realidade educacional em espaços formais e não formais de educação. Sistematização da pesquisa em educação.",
+  "basicas": [
+   "BAUER, Martin W. GASKELL, George (Orgs.) Pesquisa qualitativa com texto: imagem e som. Um manual prático. Tradução: Pedrinho A. Guareschi. 13. ed. Petrópolis, RJ: Vozes, 2015.",
+   "SZYMANSKI, Heloísa (Org.). A entrevista na educação: a prática reflexiva. 3 ed. Brasília: Líber Livro Editora, 2010.",
+   "ZAGO, Nadir; CARVALHO, Marilia Pinto de; VILELA, Rita Amelia Texeira (Orgs.). Itinerários de pesquisa: perspectivas qualitativas em sociologia da educação. Rio de Janeiro: DP&A, 2003."
+  ],
+  "complementares": [
+   "GATTI, Bernadete Angelina. Grupo focal na pesquisa em ciências sociais e humanas. Brasília: Líber Livro Editora, 2005.",
+   "GIL, Antônio Carlos. Métodos e técnicas de pesquisa social. 4. ed. São Paulo: Atlas, 1994.",
+   "MINAYO, Maria Cecília de Souza. Pesquisa social: teoria, método e criatividade. 4. Editora Petrópolis (RJ): Vozes, 1995.",
+   "PÁDUA, Elisabete Matallo Marchesini de. Metodologia da Pesquisa: abordagem teórico-prática. Campinas (SP): Papirus, 1996.",
+   "PIMENTA, Selma Garrido; FRANCO, Maria Amélia Santoro (Orgs.). Pesquisa em educação: possibilidades investigativas/formativas da pesquisa-ação. São Paulo: Loyola, 2008."
+  ]
+ },
+ "Alfabetização e Letramento I": {
+  "codigo": "LPC0718",
+  "ementa": "Alfabetização e Letramento: contextualização histórica. História e Características do sistema alfabético. Concepções teórico- metodológicas da alfabetização e do letramento. Aquisição e desenvolvimento da linguagem escrita. A função social da escrita.",
+  "basicas": [
+   "LEITE, Sérgio Antônio da Silva (Org.). Alfabetização e Letramento: contribuições para as práticas pedagógicas. 3. ed. Campinas: Komedi, 2005.",
+   "SILVA, Ezequiel Theodoro da. Alfabetização no Brasil: questões e provocações da atualidade. São Paulo: Autores Associados, 2007.",
+   "SOARES, Magda. Alfabetização e Letramento. São Paulo: Contexto, 2003."
+  ],
+  "complementares": [
+   "KRAMER, Sônia. Alfabetização: leitura e escrita. São Paulo: Ática, 2004.",
+   "MORTATTI, Maria do Rosário Longo. Educação e letramento. São Paulo: UNESP, 2004.",
+   "RIBEIRO, Vera Masagão (Org.) Letramento no Brasil: reflexões a partir do INAF 2001. 2. ed. São Paulo: Global, 2004.",
+   "SMOLKA, Ana Luiza B. A criança na fase inicial da escrita: a alfabetização como processo discursivo. 10. ed. São Paulo: Cortez & Moraes, 2001.",
+   "SOARES, Magda. Letramento: um tema em três gêneros. 2.ed. Belo Horizonte: Autêntica, 2002."
+  ]
+ },
+ "Jogo, Brinquedo e Brincadeira": {
+  "codigo": "LPC0719",
+  "ementa": "História e papel social dos jogos, brinquedos e brincadeiras. Relação entre o jogo, brinquedo, brincadeira e o lúdico. Jogo, brinquedo e brincadeira e o processo ensino-aprendizagem.",
+  "basicas": [
+   "BROUGÈRE, Gilles. Brinquedo e cultura. 5.ed. São Paulo, Cortez, 2004.",
+   "KISHIMOTO, Tizuko Morchida (Org.). O brincar e suas teorias. São Paulo: Pioneira Educação, 1998.",
+   "KISHIMOTO, Tizuko Morchida. O jogo e a educação infantil. São Paulo: Pioneira, 2002."
+  ],
+  "complementares": [
+   "FREIRE, João Batista. O jogo: entre riso e o choro. 2. ed. Campinas: SP: Autores Associados, 2005.",
+   "HUIZINGA, Johan. Natureza Homo Ludens: o jogo como elemento da cultura. São Paulo: Perspectiva, 2007.",
+   "REDIN, Euclides. O espaço e o tempo da criança: se der tempo a gente brinca! 3. ed. Porto Alegre: Mediação, 2000.",
+   "VIGOTSKI, Lev Semenovich. A formação social da mente: o desenvolvimento dos processos psicológicos superiores. São Paulo: Martins Fontes, 2007.",
+   "WAJSKOP, Gisela. Brincar na educação infantil. São Paulo: Cortez, 2012."
+  ]
+ },
+ "Fundamentos e Metodologia em Matemática": {
+  "codigo": "LPC0720",
+  "ementa": "A construção do número. Alfabetização matemática. Conceitos e procedimentos matemáticos nos anos iniciais do Ensino Fundamental e na educação infantil. Estratégias de ensino de matemática nos anos iniciais do Ensino Fundamental e na educação infantil. Noções fundamentais das teorias da educação matemática. Planejamento e avaliação. Vivências pedagógicas e curriculares.",
+  "basicas": [
+   "KAMII, Constance. A criança e o número. 36. ed. São Paulo: Papirus, 2008.",
+   "NUNES, Terezinha e Outros. Educação matemática: números e operações numéricas. São Paulo: Cortez, 2005.",
+   "SMOLE, Kátia Cristina Stocco (Org.). Ler, escrever e resolver problemas: habilidades básicas para aprender matemática. Porto Alegre: Artmed, 2001."
+  ],
+  "complementares": [
+   "ARANÃO, Ivana Valéria Denófrio. A matemática através de jogos. 2. ed. Campinas: Papirus, 1997.",
+   "CENTURIÓN, Marília. Conteúdo e metodologia da matemática: números e operações. São Paulo: Scipione, 1994.",
+   "KISHIMOTO, Tizuko Morchida. O jogo e a educação infantil. São Paulo: Pioneira, 2011.",
+   "PARRA, Cecilia e SAIZ, Irma. Didática da matemática: reflexões psicopedagógicas. Porto Alegre: Artes Médicas, 1996.",
+   "SMOLE, Kátia C. Stocco e CÂNDIDO, Patrícia T. Matemática e literatura infantil. 4. ed. Belo Horizonte: Lê, 1999."
+  ]
+ },
+ "Didática-Geral": {
+  "codigo": "LPC0721",
+  "ementa": "Abordagens da trajetória da didática e sua problematização a partir da reflexão histórica. Bases epistemológicas da formação docente. Didática na formação do professor. Processos de ensino-aprendizagem. Planejamento: níveis e estrutura básica. Avaliação do ensino e da aprendizagem.",
+  "basicas": [
+   "ANDRÉ, Marli E. D. A.; OLIVEIRA, Maria Rita Neto S. Alternativas no ensino de didática. 9º ed. Campinas, SP: Papirus, 2008.",
+   "LIBÂNEO, José Carlos. Didática. São Paulo: Cortez, 2008.",
+   "MIZUKAMI, Maria da Graça Nicoletti. Ensino: as abordagens do processo. São Paulo: EPU, 1986."
+  ],
+  "complementares": [
+   "FAZENDA, Ivani Catarina Arantes. Didática e interdisciplinaridade. 14. ed. Campinas: Papirus, 2009.",
+   "PIMENTA, Selma Garrido (Org.). Saberes pedagógicos e atividade docente. 7. ed. São Paulo: Cortez, 2009.",
+   "SACRISTÁN, José Gimeno; GÓMES, Angel I Perez. Compreender e transformar o ensino. Porto Alegre: Artmed. 2007.",
+   "VEIGA, Ilma Passos Alencastro (Org). Lições de didática. São Paulo: Papirus, 2006.",
+   "VEIGA, Ilma Passos Alencastro (Org.). Didática: o ensino e suas relações. 18. ed. Campinas: Papirus, 2012."
+  ]
+ },
+ "Pesquisa e Processos Educativos V": {
+  "codigo": "LPC0722",
+  "ementa": "Fundamentos para o planejamento da pesquisa em educação. A ética na pesquisa educacional. Sistematização da pesquisa em educação.",
+  "basicas": [
+   "CRESWELL, John W. Investigação qualitativa e projeto de pesquisa: escolhendo entre cinco abordagens. Trad. Sandra Mallmann da Rosa. 3. ed. Porto Alegre: Penso, 2014.",
+   "LUDKE, Menga; ANDRÉ, Marli E. D. A. Pesquisa em educação: abordagens qualitativas. 2. ed. São Paulo: EPU, 2013.",
+   "YIN, Robert K. Pesquisa qualitativa do início ao fim. Tradução de Daniela Bueno. Revisão técnica de Dirceu da Silva. Porto Alegre, RS: Penso, 2016."
+  ],
+  "complementares": [
+   "MINAYO, Maria Cecília de Souza (Org.) Pesquisa social: teoria, método e criatividade. 29. ed. Petrópolis, RJ: Vozes, 2010.",
+   "MOROZ, Melania; GIANFALDONI, Mônica H. T. A. O processo de pesquisa: iniciação. 2. ed. Brasília: Liber Livro Editora. 2006.",
+   "PIMENTA, Selma Garrido; FRANCO, Maria Amélia Santoro (Orgs.). Pesquisa em educação: possibilidades investigativas/formativas da pesquisa-ação. São Paulo: Loyola, 2008.",
+   "SEVERINO, Antônio Joaquim. Metodologia do trabalho científico. São Paulo: Cortez, 2007.",
+   "ZAGO, Nadir; CARVALHO, Marília Pinto de; VILELA, Rita Amélia Teixeira. Itinerários de pesquisa: perspectivas qualitativas em sociologia da educação. Rio de Janeiro: DP&A, 2003."
+  ]
+ },
+ "Alfabetização e Letramento II": {
+  "codigo": "LPC0723",
+  "ementa": "Escrita e textualidade. Processos de aprendizagem da leitura e da escrita. Gêneros textuais e processos de letramento. Práticas pedagógicas de alfabetização e letramento.",
+  "basicas": [
+   "KRAMER, Sônia. Alfabetização: leitura e escrita. São Paulo: Ática, 2004.",
+   "SILVA, Ezequiel Theodoro da. Alfabetização no Brasil: questões e provocações da atualidade. São Paulo: Autores Associados, 2007.",
+   "SMOLKA, Ana Luiza B. A criança na fase inicial da escrita: a alfabetização como processo discursivo. 10. ed. São Paulo: Cortez & Moraes, 2001."
+  ],
+  "complementares": [
+   "CARVALHO, Marlene. Alfabetizar e letrar: um diálogo entre a teoria e a prática. Rio de Janeiro: Vozes, 2014.",
+   "KRAMER, Sônia. Alfabetização, leitura e escrita: formação de professores em curso. São Paulo, SP: Ática, 2001.",
+   "LEITE, Sérgio Antônio da Silva (Org.). Alfabetização e letramento: contribuições para as práticas pedagógicas. 3. ed. Campinas: Komedi, 2005.",
+   "RIBEIRO, Vera Masagão (Org.) Letramento no Brasil: reflexões a partir do INAF 2001. 2. ed. São Paulo: Global, 2004.",
+   "SOARES, Magda. Alfabetização e letramento: São Paulo: Contexto, 2003.",
+   "SOARES, Magda. Letramento: um tema em três gêneros. 2.ed. Belo Horizonte: Autêntica, 2002."
+  ]
+ },
+ "Didática: Educação Infantil e Anos Iniciais": {
+  "codigo": "LPC0724",
+  "ementa": "Pressupostos epistemológicos do planejamento e da avaliação educacional. Relação entre Projeto Político Pedagógico, planejamento e avaliação. Planejamento e metodologias de ensino na educação infantil e anos iniciais. Princípios e funções da avaliação no processo de ensino- aprendizagem e desenvolvimento.",
+  "basicas": [
+   "LUCKESI, Cipriano Carlos. Avaliação da aprendizagem: componente do ato pedagógico. São Paulo: Cortez, 2011.",
+   "REDIN, Marita Martins. Planejamento, práticas e projetos pedagógicos na Educação Infantil. 4ª ed. Porto Alegre: Mediação, 2017.",
+   "VEIGA, Ilma Passos Alencastro (Org.). Aula: gêneses, dimensões, princípios e práticas. 2. ed. Campinas: Papirus, 2008."
+  ],
+  "complementares": [
+   "GANDIN, Danilo. Planejamento como prática educativa. 20. ed. São Paulo: Loyola, 2013.",
+   "MENEGOLLA, Maximiliano; SANT’ANNA, Ilza Martins. Por que planejar? Como planejar? Currículo - área - aula. 12 ed. Petrópolis (RJ): Vozes, 2003.",
+   "OLIVEIRA-FORMOSINHO, Júlia. Documentação pedagógica e avaliação na educação infantil: um caminho para a transformação. Porto Alegre: Penso, 2019.",
+   "SACRISTÁN, José Gimeno; GÓMES, Angel I Perez. Compreender e transformar o ensino. Porto Alegre: Artmed. 2007.",
+   "VEIGA, Ilma Passos Alencastro (Org.). Projeto político-pedagógico da escola: uma construção possível. 17.ed. São Paulo: Papirus, 2004."
+  ]
+ },
+ "Fundamentos e Metodologia em Língua Portuguesa": {
+  "codigo": "LPC0725",
+  "ementa": "Gêneros discursivos. Estratégias. Conceitos, procedimentos e estratégias de ensino de língua portuguesa nos anos iniciais do ensino fundamental. Documentos curriculares oficiais para área de Língua Portuguesa. Planejamento e avaliação em Língua Portuguesa. Currículo e práticas pedagógicas em Língua Portuguesa.",
+  "basicas": [
+   "ORLANDI, Eni Puccinelli. Língua e conhecimento linguístico. Para uma história das idéias no Brasil. São Paulo: Cortez, 2002.",
+   "SILVA, Ezequiel Theodoro (coord.). A leitura nos oceanos da internet. São Paulo, Cortez, 2003.",
+   "SOARES, Magda. Linguagem e escola: uma perspectiva social. 14. ed. São Paulo: Ática, 1996."
+  ],
+  "complementares": [
+   "ANTUNES, Irandé. Aula de português: encontro & interação. São Paulo: Parábola, 2003.",
+   "GERALDI, João Wanderley. O texto na sala de aula. 3. ed. São Paulo: Ática, 1999-2001",
+   "GERALDI, João Wanderley; CITELLI, Beatriz. Aprender e ensinar com textos de alunos. 2. ed. São Paulo: Cortez, 1998.",
+   "SCHNEUWLY, Bernard; DOLZ, Joaquim. Gêneros orais e escritos na escola. Campinas: Mercado de Letras, 2004.",
+   "SOARES, Magda. Português: uma proposta para o letramento. São Paulo: Moderna, 1999."
+  ]
+ },
+ "Fundamentos e Metodologia em Ciências Naturais": {
+  "codigo": "LPC0726",
+  "ementa": "Pressupostos teórico-metodológicos do ensino de Ciências Naturais. Alfabetização científica. Conceitos e metodologia do ensino de ciências naturais. Documentos curriculares oficiais para área de ciências naturais. Planejamento e avaliação em ciências naturais. Currículo e práticas pedagógicas em ciências naturais.",
+  "basicas": [
+   "ASTOLFI, Jean Pierre e DEVELAY, Michel. A didática das ciências. 10. ed. Campinas: Papirus,2006.",
+   "CARVALHO, Anna Maria Pessoa de. Ensino de ciências: unindo a pesquisa e a prática. São Paulo: Thomson,2004.",
+   "MORAES, Roque. Ciências para as séries iniciais e alfabetização. 3. ed. Porto Alegre: Sagra Luzza, 1998."
+  ],
+  "complementares": [
+   "BARBIERI, Marisa Ramos. Laboratório de ensino de ciências. Ribeirão Preto: Holos, 2002.",
+   "BIZZO, Nélio. Ciências: fácil ou difícil. 2. ed. São Paulo: Ática, 2000.",
+   "DELIZOICOV, Demétrio; ANGOTTI, José André. Metodologia do ensino de Ciências. 2. ed. rev. São Paulo: Cortez, 1992-2000.",
+   "DELIZOICOV, Demétrio; ANGOTTI, José André; PERNAMBUCO, Marta Maria. Ensino de ciências: fundamentos e métodos. São Paulo: Cortez, 2002.",
+   "MORAES, Roque. Construtivismo e ensino de ciências: reflexões epistemológicas e metodológicas. Porto Alegre: EDIPUCRS, 2003."
+  ]
+ },
+ "Estágio Supervisionado I: Educação Infantil": {
+  "codigo": "LPC0727",
+  "ementa": "Princípios do estágio na Educação Infantil. Documentação pedagógica: observação, registro, planejamento e avaliação dos/nos contextos e das relações educativas. Vivências e a organização do trabalho docente com crianças na Educação Infantil.",
+  "basicas": [
+   "BARBOSA, Maria Carmen Silveira. Por amor e por força: rotinas na educação infantil. Porto Alegre: Artmed, 2006.",
+   "REDIN, Marita Martins. Planejamento, práticas e projetos pedagógicos na educação infantil. 3. ed. Porto Alegre (RS): Mediação, 2014.",
+   "OLIVEIRA, Zilma Moraes Ramos de (Org.). Educação infantil: muitos olhares. 6. ed. São Paulo: Cortez, 2004."
+  ],
+  "complementares": [
+   "BARBOSA, Maria Carmen Silveira. Prática pedagógica na creche: zero a três anos. Porto Alegre: FACED/UFRGS, 2006.",
+   "HERNÁNDEZ, Fernando. Transgressão e mudança na educação: os projetos de trabalho. Porto Alegre: Artes Médicas, 1998.",
+   "HOFFMANN, Jussara. Avaliação e educação infantil: um olhar sensível e reflexivo sobre a criança. 20. ed. Porto Alegre: Mediação, 2015.",
+   "KRAMER, Sônia. Com a pré-escola nas mãos: Uma alternativa curricular para a educação infantil.13. ed. São Paulo: Ática, 1999.",
+   "PIMENTA, Selma Garrido. O estágio na formação de professores: unidade teoria e prática? 11. ed. São Paulo: Cortez, 2012."
+  ]
+ },
+ "Pesquisa e Processos Educativos VI": {
+  "codigo": "LPC0728",
+  "ementa": "Sistematização da pesquisa em educação. Fundamentos e orientação prático-científica sobre organização e interpretação da pesquisa.",
+  "basicas": [
+   "BAUER, Martin W.; GASKELL, George (Orgs.) Pesquisa qualitativa com texto: imagem e som. Um manual prático. Tradução de Pedrinho A. Guareschi. 13.ed. Petrópolis, RJ: Vozes, 2015.",
+   "CRESWELL, John W. Investigação qualitativa e projeto de pesquisa: escolhendo entre cinco abordagens. Tradução: Sandra Mallmann da Rosa. 3. ed. Porto Alegre, RS: Penso, 2014.",
+   "YIN, Robert K. Pesquisa qualitativa do início ao fim. Tradução de Daniela Bueno. Revisão técnica de Dirceu da Silva. Porto Alegre, RS: Penso, 2016."
+  ],
+  "complementares": [
+   "ANDRÉ, Marli Eliza D. A. de. Etnografia da prática escolar. Campinas, SP: Papirus, 1995.",
+   "LUDKE, Menga; ANDRÉ, Marli E. D. A. Pesquisa em educação: abordagens qualitativas. 2. ed. São Paulo: EPU, 2013.",
+   "LUNA, Sérgio Vasconcelos de. Planejamento de pesquisa: uma introdução. 2 ed. São Paulo: EDUC, 2009.",
+   "MINAYO, Maria Cecília de Souza. Pesquisa social: teoria, método e criatividade. 4. ed. Petrópolis (RJ): Vozes, 1995.",
+   "PIMENTA, Selma Garrido; FRANCO, Maria Amélia Santoro (Orgs.). Pesquisa em educação: possibilidades investigativas/formativas da pesquisa-ação. São Paulo: Loyola, 2008."
+  ]
+ },
+ "Teorias Educacionais e Curriculares": {
+  "codigo": "LPC0729",
+  "ementa": "Teorias educacionais e curriculares na educação brasileira. Teorias educacionais, currículo e os temas transversais: meio ambiente, relações étnico-raciais, indígena e quilombola, ética e direitos humanos. Formas de integração curricular. Organizações curriculares nos níveis e sistemas educacionais. Organizações curriculares nos documentos oficiais. Currículo e cultura. Novos paradigmas teóricos e curriculares.",
+  "basicas": [
+   "SILVA, Tomaz Tadeu da. Documentos de identidade: uma introdução às teorias do currículo. Belo Horizonte: Autêntica, 2003.",
+   "LOPES, Alice; MACEDO, Elizabeth (Orgs). Currículo: debates contemporâneos. 3. ed São Paulo: Cortez, 2010.",
+   "SAVIANI, Dermeval. Escola e Democracia. 44ª ed. Campinas, SP: Editora Autores Associados, 2020."
+  ],
+  "complementares": [
+   "APPLE, Michael Whitman. Ideologia e currículo. 3. ed. Porto Alegre: Artmed, 2006.",
+   "CANDAU, Vera Maria (Org.). Didática, currículo e saberes escolares. 2. ed. Rio de Janeiro: DP&A, 2002.",
+   "GOODSON, Ivor. Currículo: teoria e história. 11 ed. Petrópolis (RJ): Vozes, 2011.",
+   "SACRISTÁN, José Gimeno. O currículo: uma reflexão sobre a prática. Porto Alegre: Artmed, 2000.",
+   "SILVA, Aida Maria Monteiro Silva [et al.]. Didática, currículo e saberes escolares. 2. ed. Rio de Janeiro: DP&A, 2002."
+  ]
+ },
+ "Políticas Públicas em Educação": {
+  "codigo": "LPC0730",
+  "ementa": "Estado e política educacional. Políticas públicas: conceito e caracterização. Legislação da educação brasileira. Estrutura e organização da educação brasileira. Financiamento da educação.",
+  "basicas": [
+   "BONETI, Lindomar Wessler. Políticas públicas por dentro. 2. ed. Ijuí: Unijuí, 2007.",
+   "LIBÂNEO, José Carlos; OLIVEIRA, João Ferreira de; TOSCHI, Mirza Seabra. Educação escolar: políticas, estrutura e organização. 10 ed. São Paulo: Cortez, 2012.",
+   "SHIROMA, Eneida Oto; MORAES, Maria Célia M. de;",
+   "EVANGELISTA, Olinda. Política Educacional. 4 ed. Rio de Janeiro: DP&A. 2007."
+  ],
+  "complementares": [
+   "BRANDÃO, Carlos da Fonseca. LDB passo a passo: Lei de diretrizes e bases da educação nacional, Lei nº 93394/96 comentada e interpretada, artigo por artigo. 4. ed. São Paulo: Avercamp, 2010.",
+   "BRZEZINSKI, Iria. LDB 1996 Contemporânea: contradições, tensões e compromissos. São Paulo: Cortez, 2015.",
+   "OLIVEIRA, Dalila Andrade (Org). Políticas públicas e educação: regulação e conhecimento. Belo Horizonte (MG): Fino Traço, 2011.",
+   "SANTOS, Pablo S. M. B. dos. Guia prático da política educacional no Brasil: ações, planos, programas e impactos. 2ª ed. São Paulo: Cengage, 2014.",
+   "SAVIANI, Dermeval. Da nova LDB ao FUNDEB: por uma política educacional. Campinas (SP): Autores Associados, 2007."
+  ]
+ },
+ "Fundamentos e Metodologia de História": {
+  "codigo": "LPC0731",
+  "ementa": "A produção historiográfica contemporânea e o diálogo com o ensino de História. O uso e a problematização de documentos históricos como fundamento da construção do conhecimento histórico escolar. A construção de noções de temporalidades e de processo histórico. O ensino da História na educação infantil, nos anos iniciais do ensino fundamental e na educação de jovens e adultos. A avaliação da aprendizagem no ensino de História. Documentos curriculares oficiais. Práticas curriculares e pedagógicas no ensino da História.",
+  "basicas": [
+   "ABUD, Kátia Maria; SILVA, André Chaves de Melo; ALVES, Ronaldo Cardoso. Ensino de história. São Paulo: Cengage Learning, 2011.",
+   "BITTENCOURT, Circe Maria Fernandes. Ensino de história: fundamentos e métodos. 3. ed. São Paulo: Cortez, 2009.",
+   "FONSECA, Selva Guimarães. Didática e prática de ensino de história: experiências, reflexões e aprendizados. 13. ed. Campinas: Papirus, 2012."
+  ],
+  "complementares": [
+   "ABUD, Katia Maria. O ensino de História nos anos iniciais: como se pensa, como se faz. Antíteses. Londrina, v. 5, n. 10, p. 555-565, jul./dez. 2012.",
+   "COOPER, Hilary. Ensino de História na educação infantil e anos iniciais: um guia para professores. Curitiba: Base Editorial, 2012.",
+   "KARNAL, Leandro (Org.). História na sala de aula: conceitos, práticas e propostas. 6. ed. São Paulo: Contexto, 2013.",
+   "SILVA, Cristiani Bereta da; ZAMBONI, Ernesta. Cultura política e políticas para o ensino de história em Santa Catarina no início do século XX. Revista Brasileira de História. São Paulo, v. 33, n. 65, p. 135-159, 2013.",
+   "URBAN, Ana Claudia; LUPORINI, Teresa Jussara. Aprender e ensinar História nos anos iniciais do Ensino Fundamental. São Paulo: Cortez, 2015."
+  ]
+ },
+ "Fundamentos e Metodologia de Geografia": {
+  "codigo": "LPC0732",
+  "ementa": "O pensamento geográfico e o diálogo com o ensino Geografia. O ensino da Geografia na educação infantil, nos anos iniciais do ensino fundamental e na educação de jovens e adultos. Conceitos e temas da Geografia em sala de aula. Espaço e representação: a diferentes dimensões da cartografia para escolares. Planejamento, seleção e organização de conteúdos da Geografia. Métodos, estratégias e proposta para o ensino da Geografia Escolar. Documentos curriculares oficiais para área de Geografia. Planejamento e avaliação em Geografia. Currículo e práticas pedagógicas em Geografia.",
+  "basicas": [
+   "MORAES, Antônio Carlos Robert. Geografia: pequena história crítica. 21. ed. São Paulo: Annablume, 2007.",
+   "PONTUSCHKA, Nidia Nacib; TOMOLO, Iyda Paganelli; NÚRIA, Hanhlei Cacete. Para ensinar e aprender Geografia. 3. ed. São Paulo: Cortez. 2009.",
+   "RUA. João e Outros. Para ensinar Geografia. Rio de Janeira: Acess, 2005."
+  ],
+  "complementares": [
+   "ALMEIDA, Rosângela Doin de. Cartografia escolar. São Paulo: Cotexto, 2001.",
+   "FONSECA, Fernanda Padovesi; JAIME, Oliva. Como eu ensino Cartografia. São Paulo: Melhoramentos, 2013.",
+   "MASSEY, Doreen. Pelo espaço: uma nova política de espacialidade. Tradução: Hilda Pareto Maciel, Rogério Haesbaert. Rio de Janeiro: Bertrand Brasil, 2008.",
+   "CAVALCANTI, Lana de Souza. Cotidiano, mediação pedagógica e formação de conceitos: uma contribuição de Vygotsky ao ensino de Geografia. Cad. Cedes, Campinas, vol. 25, n. 66, p. 185-207, maio/ago. 2005.",
+   "TORRES, Eloiza Cristiane; SANTANA, Cristiane Daniela. Geomorfologia no ensino fundamental: conteúdos geográficos e instrumentos lúdico-pedagógicos. Londrina: Revista Geografia, v. 18, n. 1, 2009."
+  ]
+ },
+ "Estágio Supervisionado II: Educação Infantil": {
+  "codigo": "LPC0733",
+  "ementa": "Observação e a reflexão crítica na/da docência na Educação Infantil. Vivências e a organização do trabalho docente com crianças na Educação Infantil.",
+  "basicas": [
+   "HOFFMANN, Jussara. Avaliação e educação infantil: um olhar sensível e reflexivo sobre a criança. 20. ed. Porto Alegre: Mediação, 2015. 151 p.",
+   "KRAMER, Sônia. Com a pré-escola nas mãos: uma alternativa curricular para a educação infantil.13. ed. São Paulo: Ática, 1999.",
+   "PIMENTA, Selma Garrido; LIMA, Maria Socorro Lucena. Estágio e docência. 7. ed. São Paulo: Cortez, 2012."
+  ],
+  "complementares": [
+   "BARBOSA, Maria Carmen Silveira. Por amor e por força: rotinas na educação infantil. Porto Alegre: Artmed, 2006.",
+   "BASSEDAS, Eulália, HUGUET, Teresa; SOLÉ, Isabel. Aprender e ensinar na educação infantil. Porto Alegre: Artes Médicas, 1999.",
+   "HERNÁNDEZ, Fernando. Transgressão e mudança na educação: os projetos de trabalho. Porto Alegre, Artes Médicas, 1998.",
+   "REDIN, Marita Martins. Planejamento, práticas e projetos pedagógicos na educação infantil. 3.ed. Porto Alegre (RS): Mediação, 2014. 208 p.",
+   "OLIVEIRA, Zilma Moraes Ramos de (Org.). Educação infantil: muitos olhares. 6. ed. São Paulo: Cortez, 2004."
+  ]
+ },
+ "Pesquisa e Processos Educativos VII": {
+  "codigo": "LPC0734",
+  "ementa": "Fundamentos e orientação prático-científica sobre organização e interpretação, coleta e análise de dados da pesquisa. Elaboração do Trabalho de Curso.",
+  "basicas": [
+   "BARDIN, Laurence. Análise de conteúdo. São Paulo: Edições 70, 2011.",
+   "GIBBS, Graham. Análise de dados qualitativos. Porto Alegre, RS: Artmed, 2009.",
+   "YIN, Robert K. Pesquisa qualitativa do início ao fim. Tradução de Daniela Bueno. Revisão técnica de Dirceu da Silva. Porto Alegre, RS: Penso, 2016."
+  ],
+  "complementares": [
+   "BAUER, Martin W.; GASKELL, George (Orgs.) Pesquisa qualitativa com texto: imagem e som. Um manual prático. Tradução de Pedrinho A. Guareschi. 13.ed. Petrópolis, RJ: Vozes, 2015.",
+   "BOGDAN, Robert. C.; BIKLEN, Sari. K. Investigação Qualitativa em Educação: uma introdução à teoria e aos métodos. Porto – Portugal. Porto Editora, 1994.",
+   "CRESWELL, John W. Investigação qualitativa e projeto de pesquisa: escolhendo entre cinco abordagens. Trad. Sandra Mallmann da Rosa. 3. ed. Porto Alegre: Penso, 2014.",
+   "FRANCO, Maria Laura P. B. Análise do conteúdo. 3ª edição, Brasília: Liber Livro Editora, 2008.",
+   "GRAY, David E. Pesquisa no mundo real. 2. ed. Porto Alegre: Penso, 2012."
+  ]
+ },
+ "Tecnologias Digitais da Informação e Comunicação na Educação": {
+  "codigo": "LPC0735",
+  "ementa": "Tecnologias Digitais de Informação e Comunicação na educação. Estudo teórico-prático e crítico dos recursos computacionais, voltados à educação: internet, multimídias, aplicativos, softwares educacionais, entre outros. Tecnologias Digitais de Informação e Comunicação como recurso tecnológico no processo de ensino aprendizagem.",
+  "basicas": [
+   "ARMSTRONG, Alison. A criança e a máquina: como os computadores colocam a educação de nossos filhos em risco. Porto Alegre: Artmed, 2001.",
+   "KENSKI, Vani Moreira. Educação e tecnologias: o novo ritmo da informação. Campinas (SP): Papirus, 2007.",
+   "LÉVY, Pierre. As tecnologias da inteligência: o futuro do pensamento na era da informática. Tradução: Carlos Irineu da Costa. Rio de Janeiro: Editora 34, 2004."
+  ],
+  "complementares": [
+   "CASTELLS, Manuel. A galáxia da internet: reflexões sobre a internet, os negócios e a sociedade. Rio de Janeiro: Zahar, 2003.",
+   "LÉVY, Pierre. Cibercultura. Tradução: Carlos Irineu da Costa. 2. ed. Rio de Janeiro: Editora 34, 1999.",
+   "MARQUES, Mario Osório. A escola no computador: linguagens rearticuladas, educação outra. Ijuí (RS): Unijuí, 1999.",
+   "MORAN, José Manuel; MASETTO, Marcos Tarcísio; BEHRENS, Marilda Aparecida. Novas tecnologias e mediação pedagógica. 13. ed. Campinas: Papirus, 2007.",
+   "VEEN, Wim; VRAKKING, Ben. Homo Zappiens: educando na era digital. Tradução: Vinícius Figueira. Porto Alegre: Artmed, 2009."
+  ]
+ },
+ "Linguagem, Corpo e Movimento": {
+  "codigo": "LPC0736",
+  "ementa": "Corpo, sociedade e escola: aspectos sócio históricos. Corpo, movimento, educação e escola.",
+  "basicas": [
+   "FREIRE, João Batista; SCAGLIA, Alcides José. Educação como prática corporal. São Paulo: Scipione, 2003",
+   "OLIVEIRA, Marcos Aurélio Taborda (Org.) Educação do corpo na escola brasileira. São Paulo: Autores Associados, 2006.",
+   "SOARES, Carmem Lucia. Corpo e História. São Paulo: Autores Associados, 2005."
+  ],
+  "complementares": [
+   "BAPTISTA, Tadeu João Ribeiro. A educação do corpo na sociedade do capital. Curitiba: Appris, 2013.",
+   "ENGELS, Friedrich. O papel do trabalho na transformação do macaco em homem. 4 ed. Rio de Janeiro: Global Editora, 1990.",
+   "MELLO, Rosângela Aparecida. A necessidade histórica da educação física na escola: a emancipação humana como finalidade. (Tese apresentada à Universidade Federal de Santa Catarina) Florianópolis, 2009.",
+   "MEDINA, João Paulo Subirá. O brasileiro e o seu corpo: educação e política do corpo. 11. ed. São Paulo: Papirus, 2002.",
+   "SOARES, Carmen Lucia. Educação física: raízes europeias e Brasil. 4. ed. – Campinas (SP): Autores Associados, 2007."
+  ]
+ },
+ "Gestão Educacional": {
+  "codigo": "LPC0737",
+  "ementa": "Gestão educacional: fundamentos e princípios. Gestão democrática. O ideário do Estado e suas implicações para os sistemas de ensino. Planejamento institucional. A relação entre os entes federados e a garantia do direito à educação. Políticas de avaliação. Indicadores de qualidade social da educação.",
+  "basicas": [
+   "LIBÂNEO, José Carlos; TOSCHI, Mirza, Seabra; OLVEIRA, João Ferreira de. Educação escolar: políticas, estruturas e organização. São Paulo: Cortez, 2007.",
+   "LUCK, Heloísa. Gestão educacional: uma questão paradigmática. 11. ed. Petrópoli (RJ): Vozes, 2014.",
+   "PARO, Vitor Henrique. Administração escolar: introdução crítica. 16. ed. São Paulo: Cortez, 2010."
+  ],
+  "complementares": [
+   "BALL, Stephen J; MAINARDES Jefferson (Orgs.). Políticas educacionais: questões e dilemas. São Paulo: Cortez, 2011.",
+   "FERREIRA, Naura Syria Carapeto; AGUIAR, Márcia Ângela da Silva. (Orgs.). Gestão da educação: impasses, perspectivas e compromissos. 8. ed. São Paulo (SP): Cortez, 2011.",
+   "FERREIRA, Naura Syria Carapeto. (Org). A gestão da educação na sociedade mundializada: por uma nova cidadania. Rio de Janeiro: DP & A, 2003.",
+   "LIMA, Licínio. Organização escolar e democracia radical: Paulo Freire e a governação democrática da escola pública. São Paulo: Cortez/Instituto Paulo Freire, 2000.",
+   "VEIGA, Ilma Passos Alencastro (Org.). Projeto político-pedagógico da escola: uma construção possível. 29. ed. Campinas (SP): Papirus, 2011."
+  ]
+ },
+ "Educação de Jovens e Adultos": {
+  "codigo": "LPC0738",
+  "ementa": "Pressupostos teóricos e metodológicos na modalidade. Políticas públicas e legislação na modalidade. Trajetória da Educação de Jovens e Adultos no Brasil. Especificidades da docência e da avaliação na modalidade Educação de Jovens e Adultos.",
+  "basicas": [
+   "ALBUQUERQUE, Eliana Borges Correia de; LEAL, Telma Ferraz (orgs.). A alfabetização de jovens e adultos e uma perspectiva de letramento. 3. ed. Belo Horizonte: Autêntica, 2010.",
+   "BARCELOS, Valdo. Educação de jovens e adultos: currículo e práticas pedagógicas. Petrópolis: Vozes, 2010.",
+   "FREIRE, Paulo. Pedagogia do oprimido. 54. ed. Rio de Janeiro: Paz e Terra, 2013."
+  ],
+  "complementares": [
+   "BARCELOS, Valdo. Avaliação na educação de jovens e adultos. Petrópolis: Vozes, 2015.",
+   "BARCELOS, Valdo. Formação de professores para educação de jovens e adultos. Petrópolis: Vozes, 2014.",
+   "BORGES, Eliana e Outros. Alfabetização de jovens e adultos. Belo Horizonte: Autêntica, 2009.",
+   "FREIRE, Paulo. Pedagogia da autonomia: saberes necessários à prática educativa. 54.ed. São Paulo: Paz e Terra, 2016.",
+   "GADOTTI, Moacir; ROMÃO, José Eustáquio (Orgs.). Educação de jovens e adultos: teoria, prática e proposta. 7. ed. São Paulo: Cortez, 2005.",
+   "LEAL, Telma Ferraz; ALBUQUERQUE, Eliana Borges Correia de;",
+   "MORAIS, Artur Gomes de (org.). Alfabetizar letrando na EJA: fundamentos teóricos e propostas didáticas. Belo Horizonte: Autêntica, 2010."
+  ]
+ },
+ "Estágio Supervisionado III: Anos Iniciais do Ensino Fundamental": {
+  "codigo": "LPC0739",
+  "ementa": "Princípios do estágio nos Anos Iniciais do Ensino Fundamental. Documentação pedagógica: observação, registro, planejamento e avaliação dos/nos contextos e das relações escolares. Vivências e a organização do trabalho docente com crianças nos Anos Iniciais do Ensino Fundamental.",
+  "basicas": [
+   "FREITAS, Helena Costa Lopes. O trabalho como princípio articulador da prática de ensino e nos estágios. Campinas: Papirus, 1996.",
+   "PIMENTA, Selma Garrido; LIMA, Maria Socorro Lucena. Estágio e docência. São Paulo: Cortez, 2004.",
+   "ZABALA, Antoni. A prática educativa: como ensinar. Porto Alegre: Artmed, 1998."
+  ],
+  "complementares": [
+   "ALVES, Nilda; GARCIA, Regina Leite. O sentido da escola. 5. ed. Petrópolis: DP et Alli, 2008.",
+   "BIANCHI, Anna Cecília de Moraes; ALVARENGA, Marina;",
+   "BIANCHI, Roberto. Manual de orientação: estágio supervisionado. 2. ed. São Paulo: Pioneira, 2002.",
+   "BIANCHI, Anna Cecilia de Moraes; ALVARENGA, Marina;",
+   "BIANCHI, Roberto. Orientação para estágio em licenciatura. São Paulo: Thomson, 2005.",
+   "PIMENTA, Selma Garrido. O estágio na formação de professores: unidade teoria e prática. 2. ed. São Paulo: Cortez, 1995.",
+   "VEIGA, Ilma Passos Alencastro (org.). Técnicas de ensino: por que não? 4. ed. Campinas (SP): Papirus, 1995."
+  ]
+ },
+ "Pesquisa e Processos Educativos VIII": {
+  "codigo": "LPC0740",
+  "ementa": "Finalização e defesa do trabalho de Curso.",
+  "basicas": [
+   "ANDRÉ, Marli. O papel da pesquisa na formação e na prática dos professores. 3. ed. São Paulo: Papirus, 2004.",
+   "CRESWELL, John W. Investigação qualitativa e projeto de pesquisa: escolhendo entre cinco abordagens. Trad. Sandra Mallmann da Rosa. 3. ed. Porto Alegre: Penso, 2014.",
+   "YIN, Robert K. Pesquisa qualitativa do início ao fim. Tradução de Daniela Bueno. Revisão técnica de Dirceu da Silva. Porto Alegre, RS: Penso, 2016."
+  ],
+  "complementares": [
+   "BAUER, Martin W.; GASKELL, George (Orgs.) Pesquisa qualitativa com texto: imagem e som. Um manual prático. Tradução de Pedrinho A. Guareschi. 13.ed. Petrópolis, RJ: Vozes, 2015.",
+   "BOGDAN, Robert. C.; BIKLEN, Sari. K. Investigação Qualitativa em Educação: uma introdução à teoria e aos métodos. Porto – Portugal. Porto Editora, 1994.",
+   "GRAY, David E. Pesquisa no mundo real. 2. ed. Porto Alegre: Penso, 2012.",
+   "PÁDUA, Elisabete M Matallo Marchesini de. Metodologia da pesquisa: abordagem teórico-prática. Campinas (SP): Papirus, 1996.",
+   "SALOMON, Delcio Vieira. Como fazer uma monografia. 10 ed. São Paulo: Martins, 2001."
+  ]
+ },
+ "Gestão Escolar": {
+  "codigo": "LPC0741",
+  "ementa": "Processos de organização e gestão da escola. As formas de organização, estruturação e planejamento da/na escola. Planos de Gestão. As funções de gestão nas dimensões administrativa e pedagógica da escola. Projeto Político Pedagógico. Mecanismos de participação e gestão democrática da escola.",
+  "basicas": [
+   "LIBÂNEO, José Carlos; TOSCHI, Mirza Seabra; OLIVEIRA, João Ferreira de. Educação escolar: políticas, estruturas e organização. São Paulo: Cortez, 2007.",
+   "PARO, Vitor Henrique. Administração escolar: introdução crítica. 16. ed. São Paulo: Cortez, 2010.",
+   "VEIGA, Ilma Passos Alencastro (Org.). Projeto político-pedagógico da escola: uma construção possível. 29. ed. Campinas (SP): Papirus, 2011."
+  ],
+  "complementares": [
+   "FERREIRA, Naura Syria Carapeto (Org). A gestão da educação na sociedade mundializada: por uma nova cidadania. Rio de Janeiro: DP & A, 2003.",
+   "GANDIN, Danilo; GANDIN, Luís Armando. Temas para um projeto político-pedagógico. 10. ed. Petrópolis, RJ: Vozes, 2008.",
+   "LIBÂNEO, José Carlos. Organização e gestão da escola. 5.ed. Goiânia, MF Livros, 2008.",
+   "LIMA, Licínio. Organização escolar e democracia radical: Paulo Freire e a governação democrática da escola pública. São Paulo: Cortez/Instituto Paulo Freire, 2000.",
+   "VASCONCELOS, Celso dos Santos. Coordenação do trabalho pedagógico do projeto político-pedagógico ao cotidiano da sala de aula. São Paulo: Libertad, 2002."
+  ]
+ },
+ "Libras": {
+  "codigo": "LPC0742",
+  "ementa": "Comunidades surdas: história, culturas e identidades. Educação de surdos: políticas linguísticas e educacionais. Surdez e aquisição da linguagem. Educação bilíngue e metodologias de ensino para surdos. Introdução à estrutura linguística da Libras. Noções básicas da Libras: estudo do léxico, dêiticos, produção e compreensão de sentenças simples do cotidiano.",
+  "basicas": [
+   "CAPOVILLA, Fernando César; RAPHAEL, Walkiria Duarte (Ed.). Dicionário enciclopédico ilustrado trilíngue da língua de sinais brasileira. 3. ed. São Paulo: EDUSP, 2008.",
+   "FERNANDES, Eulália (Org.). Surdez e bilinguismo. 2. ed. Porto Alegre: Mediação, 2008.",
+   "SOUZA, Regina Maria de. Educação de surdos: pontos e contrapontos. São Paulo: Summus, 2007."
+  ],
+  "complementares": [
+   "CUNHA, Maria Clementina Pereira. Libras. Conhecimento além dos Sinais. São Paulo: Pearson Educations.",
+   "GESSER, Audrei. Libras: que língua é essa? São Paulo: Parábola Editorial, 2009.",
+   "HONORA, Márcia. Livro ilustrado de língua brasileira de sinais: desvendando à comunicação usada pelas pessoas com surdez. São Paulo: Ciranda Cultural, 2009.",
+   "QUADROS, Ronice Muller de. Educação de surdos: aquisição da linguagem. Porto Alegre: Artes Médicas, 1997.",
+   "SOUZA, Regina Maria de. Que palavra que te falta? Linguística, Educação e Surdez. São Paulo: Martins Fontes, 1998."
+  ]
+ },
+ "Educação, Diversidade e Inclusão": {
+  "codigo": "LPC0743",
+  "ementa": "Direitos humanos e formação para a cidadania. Educação como direito fundamental. Educação e diversidade. Marcadores sociais da diferença: gênero e sexualidade. Racismo estrutural. Capacitismo. Educação inclusiva e legislação. Acesso, inclusão, permanência, êxito. Políticas afirmativas em educação.",
+  "basicas": [
+   "AQUINO, Júlio Groppa (Org.). Diferenças e preconceito na escola: alternativas teóricas e práticas. 3. ed. São Paulo: Summus Editorial, 1998.",
+   "CANDAU, Vera Maria; SACAVINO, Susana. Educar em Direitos Humanos: construir democracia. Rio de Janeiro: Vozes, 2000.",
+   "SCHILING, Flávia. Direitos Humanos e educação: outras palavras, outras práticas. São Paulo: Cortez, 2005."
+  ],
+  "complementares": [
+   "GIOVANNETTI, Andrea (Org.). 60 Anos da Declaração Universal dos Direitos Humanos: conquistas do Brasil. Brasília: Fundação de Gusmão, 2009.",
+   "OMOTE, Sardão (Org). Inclusão: intenção e realidade. Marília: Fundepe, 2004.",
+   "RIZZI, Ester; GONZALEZ, Marina; XIMENES, Salomão Barros. Direito humano à educação. 2. ed. Curitiba/São Paulo: Plataforma Dhesca Brasil/Ação Educativa, 2009. Disponível em: <http://www.cnte.org.br/images/stories/2012/cartilhaeducacaoacaojusti ca.pdf>.",
+   "SILVEIRA, Rosa Maria Godoy; DIAS, Adelaide Alves; FERREIRA, Lúcia de Fátima Guerra; FEITOSA, Maria Luiza Pereira de Alencar Mayer; ZENAIDE, Maria de Nazaré Tavares (Orgs.). Educação em Direitos Humanos: fundamentos teórico-metodológicos. 1. ed. João Pessoa: Editora Universitária, 2007. Disponível em: <http://www.cchla.ufpb.br/ncdh/wp- content/uploads/2014/07/merged.compressed.pdf>.",
+   "STAINBACK, Suzan; STAINBACK, Willian. Inclusão: um guia para educadores. Porto Alegre: Artmed, 1999."
+  ]
+ },
+ "Estágio Supervisionado IV: Anos Iniciais do Ensino Fundamental": {
+  "codigo": "LPC0744",
+  "ementa": "Observação e a reflexão crítica na/da docência nos Anos Iniciais do Ensino Fundamental. Vivências docentes e a organização do trabalho docente nos Anos Iniciais do Ensino Fundamental.",
+  "basicas": [
+   "BIANCHI, Anna Cecilia de Moraes; ALVARENGA, Marina;",
+   "BIANCHI, Roberto. Orientação para estágio em licenciatura. São Paulo: Thomson, 2005.",
+   "PIMENTA, Selma Garrido. O estágio na formação de professores: unidade teoria e prática. 2. ed. São Paulo: Cortez, 1995.",
+   "ZABALA, Antoni. A prática educativa: como ensinar. Porto Alegre: Artmed, 1998."
+  ],
+  "complementares": [
+   "ALVES, Nilda; GARCIA, Regina Leite. O sentido da escola. 5. ed. Petrópolis: DP et Alli, 2008.",
+   "BIANCHI, Ana Cecília de Moraes; ALVARENGA, Marina; BIANCHI, Roberto. Manual de orientação: estágio supervisionado. 2. ed. São Paulo: Pioneira, 2002.",
+   "FREITAS, Helena Costa Lopes. O trabalho como princípio articulador da prática de ensino e nos estágios. Campinas: Papirus, 1996.",
+   "PIMENTA, Selma Garrido; LIMA, Maria Socorro Lucena. Estágio e docência. São Paulo: Cortez Editora, 2004.",
+   "VEIGA, Ilma Passos Alencastro (Org.). Técnicas de ensino: por que não? 4. ed. Campinas (SP): Papirus, 1995."
+  ]
+ },
+ "Educação do Campo, Educação Quilombola e Educação Indígena": {
+  "codigo": "",
+  "ementa": "Pressupostos teóricos e metodológicos na modalidade. Políticas públicas e legislação na modalidade. Trajetória da Educação do Campo, Educação Quilombola e Educação Indígena no Brasil. Especificidades da docência na modalidade Educação do Campo, Educação Quilombola e Educação Indígena.",
+  "basicas": [
+   "ARROYO, Miguel Gonzales; CALDART, Roseli Salete; MOLINA, Mônica Castagna (Org.). Por uma educação do campo. Petrópolis: Vozes, 2004.",
+   "CALDART, Roseli Salete (org.). Caminhos para transformação da escola: reflexões desde práticas da licenciatura em educação do campo. 1. ed. São Paulo: Expressão Popular, 2010.",
+   "MARÇAL, José Antônio; LIMA, Silvia Maria Amorim. Educação escolar das relações étnico-raciais: história e cultura afro-brasileira e indígena no Brasil. Curitiba, PR: Editora Intersaberes, 2012."
+  ],
+  "complementares": [
+   "AUED. Bernardete Wrubleviski; VENDRAMINI, Célia Regina (Org.) Educação do campo: desafios teóricos e práticos. Florianópolis: Insular, 2009.",
+   "CALDART, Roseli Salete. Escola é mais do que escola na pedagogia do movimento sem-terra. 2. ed. Rio de Janeiro: Vozes, 2000.",
+   "CANDAU, Vera (Org.). Diferenças culturais e educação: construindo caminhos. Rio de Janeiro: 7 Letras, 2011.",
+   "CERIOLI, Paulo Ricardo; KOLLING, Edgar Jorge; CALDART, Roseli Salete (org.). Educação do campo: identidade e políticas públicas. 2. ed. São Paulo: ANCA, 2002.",
+   "KOLLING, Edgar G; CERIOLI, Paulo R.; CALDART, Roseli S. (Org.). Por uma educação do campo: identidade e políticas públicas. Caderno 4. Brasília: Articulação Nacional Por Uma Educação do Campo, 2002. Componente Curricular"
+  ]
+ },
+ "Educação a Distância": {
+  "codigo": "",
+  "ementa": "Aspectos históricos e culturais da Educação a Distância (EaD). Legislação e políticas públicas da EaD no Brasil. Docência e mediação pedagógica na EaD. Ambientes virtuais de ensino-aprendizagem e produção de conteúdos para a EaD.",
+  "basicas": [
+   "LÉVY, Pierre. Cibercultura. 3.ed. São Paulo: Editora 34, 2010.",
+   "LITTO, Fredric Michael; FORMIGA, Manuel Marcos Maciel (orgs). Educação a Distância: o estado da arte. São Paulo: Pearson Education do Brasil, 2009.",
+   "MILL, Daniel Ribeiro Silva; PIMENTEL, Nara Maria. Educação a Distância: desafios contemporâneos. São Carlos: EdUFSCar, 2013."
+  ],
+  "complementares": [
+   "FEITOSA, Girlene. Formação de professores e as tecnologias digitais: a contextualização da prática na aprendizagem. Jundiaí: Paco Editorial, 2019.",
+   "MATTAR, João. Tutoria e interação em educação à distância. São Paulo: Cengage Learning, 2012.",
+   "LITTO, Fredric Michael; MATTAR, João (orgs.). Educação aberta online: pesquisar, remixar e compartilhar. São Paulo: Artesanato Educacional, 2017. GIOLO Jaime. Educação a Distância: tensões entre o público e o privado. Educ. Soc., Campinas, v. 31, n. 113, p. 1271-1298, out./dez. 2010. Disponível em: <http://www.scielo.br/pdf/es/v31n113/12.pdf>. Revista EmRede. ISSN 2359-6082. Periódico publicado pela UniRede, associação que reúne instituições de ensino público e que atuam na Educação a Distância. Disponível em: <https://www.aunirede.org.br/revista/index.php/emrede>."
+  ]
+ },
+ "Fundamentos da Matemática": {
+  "codigo": "",
+  "ementa": "Conceitos fundamentais da matemática: contagem e medida, número e contagem, números e medida. Os conteúdos matemáticos dos anos iniciais do ensino fundamental e na educação infantil: aritmética, medidas, frações e geometria.",
+  "basicas": [
+   "IEZZI, Gelson; MURAKAMI, Carlos. Fundamentos de matemática elementar 1: conjuntos, funções. 8. ed. São Paulo: Atual, 2004.",
+   "MALDANER, Anastácia. Educação matemática: fundamentos teórico-práticos para professores dos anos iniciais. Porto Alegre: Mediação, 2011.",
+   "SILVA, Sebastião Medeiros da; SILVA, Elio Medeiros da; SILVA, Ermes Medeiros da. Matemática básica para cursos superiores. São Paulo: Atlas, 2001."
+  ],
+  "complementares": [
+   "CARVALHO, Dione Lucchesi de. Metodologia do ensino da matemática. 4. ed. São Paulo: Cortez, 2011.",
+   "KISHIMOTO, Tizuko Morchida. O jogo e a educação infantil. São Paulo: Pioneira, 2011.",
+   "MALDANER, Anastácia. Educação matemática: fundamentos teórico-práticos para professores dos anos iniciais. Porto Alegre: Mediação, 2011.",
+   "MENDES, Iran Abreu; SANTOS FILHO, Antônio dos; PIRES, Maria Auxiliadora Lisboa Moreno. Práticas matemáticas em atividades didáticas para os anos iniciais. São Paulo: Livraria da Física, 2011.",
+   "SMOLE, Kátia Stocco; MUNIZ, Cristiano Alberto (Org.). A matemática em sala de aula: reflexões e propostas para os anos iniciais do ensino fundamental. Porto Alegre: Penso, 2013."
+  ]
+ },
+ "Tópicos Contemporâneos da Educação I": {
+  "codigo": "",
+  "ementa": "Compreensão da relação entre a sociedade e a educação na contemporaneidade com ênfase e aprofundamento nos debates sócio- cultural-filosóficos da educação e implicações para a construção do conhecimento, sem deixar de levar em conta o papel docente e a função social da escola.",
+  "basicas": [
+   "ALARCÃO, Isabel. Professores reflexivos em uma escola reflexiva. 8ª ed. Cortez Editora: São Paulo, 2018.",
+   "ARROYO, Miguel G. Outros sujeitos, outras pedagogias. 2º ed. Editora Vozes 2014.",
+   "FREIRE, Paulo. Pedagogia da Autonomia: saberes necessários à prática educativa. 41º ed. Rio de Janeiro: Editora Paz e Terra, 2010."
+  ],
+  "complementares": [
+   "ARROYO, Miguel Gonzalez. Ofício de Mestre: imagens e auto- imagens. Petrópolis: Vozes, 2000.",
+   "FREIRE, Paulo. Pedagogia do oprimido. 50. ed. São Paulo: Paz e Terra, 2011.",
+   "GADOTTI, M. Perspectivas atuais da educação. Porto Alegre, Ed. Artes Médicas, 2000.",
+   "GADOTTI, Moacir. A escola e o professor: Paulo Freire e a paixão de ensinar. São Paulo: Publisher Brasil, 2007.",
+   "GATTI, Bernardete Angelina; BARRETTO, Elba Siqueira de Sá;",
+   "ANDRÉ, Marli Eliza Dalmazo de Afonso. Políticas docentes no Brasil: um estado da arte. Brasília: UNESCO, 2011. Disponível: < https://unesdoc.unesco.org/ark:/48223/pf0000212183>.",
+   "LARROSA, Jorge. Pedagogia Profana: danças, piruetas e mascaradas. 4ª ed. Belo Horizonte; Autêntica, 2001.",
+   "SAVIANI, Dermeval. Escola e democracia. 27. ed. Campinas: Autores Associados, 1993.",
+   "YOUNG, Michael. Para que servem as escolas? Educ. Soc., Campinas, v. 28, n. 101, p. 1287-1302, dez. 2007. Disponível em <https://www.scielo.br/j/es/a/GshnGtmcY9NPBfsPR5HbfjG/?lang=pt &format=pdf>"
+  ]
+ },
+ "Tópicos Contemporâneos da Educação II": {
+  "codigo": "",
+  "ementa": "Discussão e aprofundamento de questões educacionais no cenário contemporâneo, considerando os pressupostos básicos do curso e o diálogo com os/as estudantes.",
+  "basicas": [
+   "ALARCÃO, Isabel. Professores reflexivos em uma escola reflexiva. 8ª ed. Cortez Editora: São Paulo, 2018.",
+   "ARROYO, Miguel G. Outros sujeitos, outras pedagogias. 2º ed. Editora Vozes 2014.",
+   "FREIRE, Paulo. Pedagogia da Autonomia: saberes necessários à prática educativa. 41º ed. Rio de Janeiro: Editora Paz e Terra, 2010."
+  ],
+  "complementares": [
+   "ARROYO, Miguel Gonzalez. Ofício de Mestre: imagens e auto- imagens. Petrópolis: Vozes, 2000.",
+   "FREIRE, Paulo. Pedagogia do oprimido. 50. ed. São Paulo: Paz e Terra, 2011.",
+   "GADOTTI, M. Perspectivas atuais da educação. Porto Alegre, Ed. Artes Médicas, 2000.",
+   "GADOTTI, Moacir. A escola e o professor: Paulo Freire e a paixão de ensinar. São Paulo: Publisher Brasil, 2007.",
+   "GATTI, Bernardete Angelina; BARRETTO, Elba Siqueira de Sá;",
+   "ANDRÉ, Marli Eliza Dalmazo de Afonso. Políticas docentes no Brasil: um estado da arte. Brasília: UNESCO, 2011. Disponível: < https://unesdoc.unesco.org/ark:/48223/pf0000212183>.",
+   "LARROSA, Jorge. Pedagogia Profana: danças, piruetas e mascaradas. 4ª ed. Belo Horizonte; Autêntica, 2001.",
+   "SAVIANI, Dermeval. Escola e democracia. 27. ed. Campinas: Autores Associados, 1993.",
+   "YOUNG, Michael. Para que servem as escolas? Educ. Soc., Campinas, v. 28, n. 101, p. 1287-1302, dez. 2007. Disponível em <https://www.scielo.br/j/es/a/GshnGtmcY9NPBfsPR5HbfjG/?lang=pt &format=pdf>"
+  ]
+ },
+ "Tópicos Contemporâneos da Educação III": {
+  "codigo": "",
+  "ementa": "Temas atuais na área da educação. Função social da Pedagogia frente aos desafios atuais da sociedade. Teorias contemporâneas e os sentidos emergentes da educação.",
+  "basicas": [
+   "ALARCÃO, Isabel. Professores reflexivos em uma escola reflexiva. 8ª ed. Cortez Editora: São Paulo, 2018.",
+   "ARROYO, Miguel G. Outros sujeitos, outras pedagogias. 2º ed. Editora Vozes 2014.",
+   "FREIRE, Paulo. Pedagogia da Autonomia: saberes necessários à prática educativa. 41º ed. Rio de Janeiro: Editora Paz e Terra, 2010.",
+   "ARROYO, Miguel Gonzalez. Ofício de Mestre: imagens e auto- imagens. Petrópolis: Vozes, 2000.",
+   "FREIRE, Paulo. Pedagogia do oprimido. 50. ed. São Paulo: Paz e Terra, 2011.",
+   "GADOTTI, M. Perspectivas atuais da educação. Porto Alegre, Ed. Artes Médicas, 2000.",
+   "GADOTTI, Moacir. A escola e o professor: Paulo Freire e a paixão de ensinar. São Paulo: Publisher Brasil, 2007.",
+   "GATTI, Bernardete Angelina; BARRETTO, Elba Siqueira de Sá;",
+   "ANDRÉ, Marli Eliza Dalmazo de Afonso. Políticas docentes no Brasil: um estado da arte. Brasília: UNESCO, 2011. Disponível: < https://unesdoc.unesco.org/ark:/48223/pf0000212183>.",
+   "LARROSA, Jorge. Pedagogia Profana: danças, piruetas e mascaradas. 4ª ed. Belo Horizonte; Autêntica, 2001.",
+   "SAVIANI, Dermeval. Escola e democracia. 27. ed. Campinas: Autores Associados, 1993.",
+   "YOUNG, Michael. Para que servem as escolas? Educ. Soc., Campinas, v. 28, n. 101, p. 1287-1302, dez. 2007. Disponível em <https://www.scielo.br/j/es/a/GshnGtmcY9NPBfsPR5HbfjG/?lang=pt &format=pdf>"
+  ],
+  "complementares": []
+ }
+}

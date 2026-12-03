@@ -11,6 +11,12 @@ EXPLICACOES = {
     'coerencia': 'Avalia em conjunto os objetivos, a metodologia e os procedimentos de avaliação.',
     'referencias': 'Avaliada por contagem automática (mín. 3 básicas e 5 complementares), sem a IA.',
 }
+# Com o ementário do PPC da disciplina (armazenamento/ementarios), a ementa e as referências são comparadas com ele
+EXPLICACOES_PPC = {
+    'ementa': 'Comparada automaticamente com a ementa do PPC: cada tema do PPC é procurado no plano.',
+    'referencias': ('Avaliada por contagem automática (mín. 3 básicas e 5 complementares) e comparada com a '
+                    'bibliografia do PPC: as básicas do plano devem vir da básica do PPC.'),
+}
 
 
 def _resposta(raw):
@@ -28,14 +34,33 @@ def _plano(linhas, indice):
     return {'nome': nome, 'url': '/relatorio?arquivo=' + quote(nome)}
 
 
-def _campos(linha, sec):
+def _ppc(chave, ppc):
+    """O que o PPC diz deste campo, para mostrar ao lado do texto do plano (só ementa e referências)."""
+    if not ppc:
+        return None
+    if chave == 'ementa' and ppc.get('ementa'):
+        return {'disciplina': ppc['disciplina'], 'ementa': ppc['ementa'],
+                'faltando': (ppc.get('comparacao_ementa') or {}).get('faltando', [])}
+    if chave == 'referencias' and (ppc.get('basicas') or ppc.get('complementares')):
+        refs = ppc.get('comparacao_referencias') or {}
+        no_plano = set(refs.get('basicas_do_ppc_em_qualquer_parte', [])) | set(
+            refs.get('complementares_do_ppc_no_plano', []))
+        return {'disciplina': ppc['disciplina'],
+                'basicas': [(r, r in no_plano) for r in ppc.get('basicas', [])],
+                'complementares': [(r, r in no_plano) for r in ppc.get('complementares', [])]}
+    return None
+
+
+def _campos(linha, sec, ppc=None):
     campos = []
     for rotulo, chave in CAMPOS_COLUNA:
+        do_ppc = _ppc(chave, ppc)
         campos.append({
+            'ppc': do_ppc,
             'rotulo': rotulo,
             'status': linha.get(rotulo, ''),
             'obs': linha.get(rotulo + ' Obs', ''),
-            'explicacao': EXPLICACOES.get(chave, ''),
+            'explicacao': EXPLICACOES_PPC[chave] if do_ppc else EXPLICACOES.get(chave, ''),
             # Sem detalhes (validação antiga) não há contagem nem texto extraído.
             'contagem': ((sec.get('ref_basicas', 0), sec.get('ref_complementares', 0))
                          if sec is not None and chave == 'referencias' else None),
@@ -62,7 +87,7 @@ def contexto(linhas, indice, det, execucao, pode_revalidar=False, email=''):
         'proximo': _plano(linhas, indice + 1),
         'url_pdf': ('/validacoes/' + execucao.id + '/pdf?arquivo=' + quote(nome)
                     if nome in execucao.pdfs() else ''),
-        'campos': _campos(linha, (det or {}).get('secoes')),
+        'campos': _campos(linha, (det or {}).get('secoes'), (det or {}).get('ppc')),
         'resposta_ia': _resposta((det or {}).get('resposta_ia')),
     }
 

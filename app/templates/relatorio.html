@@ -160,6 +160,31 @@
         {% if campo.contagem %}
         <p class="obs">Contagem: <strong>{{ campo.contagem[0] }}</strong> básica(s) e <strong>{{ campo.contagem[1] }}</strong> complementar(es).</p>
         {% endif %}
+        {% if campo.ppc %}
+        {#- O que o PPC traz para este campo, comparado por regra com o plano (avaliacao/ppc_comparar.py) -#}
+        <details class="ppc-comparacao">
+          <summary>{{ 'Ementa' if campo.ppc.ementa else 'Bibliografia' }} no PPC <span class="nota">({{ campo.ppc.disciplina }})</span></summary>
+          {% if campo.ppc.ementa %}
+          <p class="ppc-texto">{{ campo.ppc.ementa }}</p>
+            {% if campo.ppc.faltando %}
+          <p class="obs">Temas do PPC que não foram encontrados no plano:</p>
+          <ul class="ppc-lista">{% for tema in campo.ppc.faltando %}<li class="ausente"><i class="fas fa-times" aria-hidden="true"></i> {{ tema }}</li>{% endfor %}</ul>
+            {% else %}
+          <p class="nota">Todos os temas da ementa do PPC foram encontrados no plano.</p>
+            {% endif %}
+          {% else %}
+            {% for titulo, lista in [('Básica', campo.ppc.basicas), ('Complementar', campo.ppc.complementares)] if lista %}
+          <p class="obs">{{ titulo }} <span class="nota">({{ lista|selectattr(1)|list|length }} de {{ lista|length }} citadas no plano)</span></p>
+          <ul class="ppc-lista">
+              {% for ref, achada in lista %}
+            <li class="{{ 'achada' if achada else 'ausente' }}"><i class="fas {{ 'fa-check' if achada else 'fa-minus' }}" aria-hidden="true"></i><span class="sr-only">{{ 'Citada no plano:' if achada else 'Não citada no plano:' }}</span> {{ ref }}</li>
+              {% endfor %}
+          </ul>
+            {% endfor %}
+          <p class="nota">A referência é procurada no plano pelo sobrenome do primeiro autor e pelas palavras do título; a edição e a editora podem mudar.</p>
+          {% endif %}
+        </details>
+        {% endif %}
         {% if campo.mostrar_texto %}
           {% if campo.texto.strip() %}
         <pre tabindex="0">{{ campo.texto }}</pre>

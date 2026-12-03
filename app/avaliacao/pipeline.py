@@ -4,7 +4,7 @@ import time
 from datetime import datetime
 
 from ..armazenamento import csvsaida, detalhes, historico
-from . import identificacao
+from . import identificacao, ppc_comparar
 from .extrator import PdfIlegivel, extrair_texto
 from .ollama import chamar_ollama, extrair_json, montar_payload
 from .prompt import build_prompt
@@ -36,6 +36,7 @@ def validar_plano(cfg, nome, detalhes_dir):
         det['texto'] = texto = extrair_texto(caminho)
         det['identificacao_plano'] = identificacao.extrair(texto)  # curso e período, para agrupar
         det['secoes'] = sec = analisar_texto(texto)
+        det['ppc'] = ppc = ppc_comparar.comparar(det['identificacao_plano'], sec)  # None sem ementário
         det['prompt'] = prompt = build_prompt(sec)
         payload = montar_payload(cfg.modelo, prompt, cfg.num_ctx)
         det['resposta_ia'] = raw = chamar_ollama(cfg.ollama_url, payload)
@@ -46,6 +47,8 @@ def validar_plano(cfg, nome, detalhes_dir):
             'temObjEspecificos': bool((sec.get('objetivos_especificos') or '').strip()),
             'temHorarioAtendimento': sec['temHorarioAtendimento'],
             'textoHorario': sec.get('horario_atendimento', ''),
+            'temEmenta': bool((sec.get('ementa') or '').strip()),
+            'ppc': ppc,
         })
     except PdfIlegivel as erro:  # não adianta chamar a IA sem texto
         log.warning('%s: %s', nome, erro)

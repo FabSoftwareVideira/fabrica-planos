@@ -1,9 +1,44 @@
 import re
 
+from .ppc_comparar import COBERTURA_MINIMA
 from .prompt import CAMPOS
 from .secoes import indica_onde_consultar_horario
 
 # Porte do nó "Parsear Validação": regras determinísticas aplicadas sobre a resposta da IA.
+
+
+def _comparar_com_ppc(validacao, ppc, nb, tem_ementa):
+    """Ementa e referências comparadas com as do PPC (avaliacao/ppc_comparar.py), no lugar da avaliação da IA
+    para a ementa. A lista completa do PPC, com o que foi encontrado, aparece no relatório do plano."""
+    ementa = ppc.get('comparacao_ementa') or {}
+    if ppc.get('ementa') and tem_ementa:
+        total, faltando = ementa.get('temas', 0), ementa.get('faltando', [])
+        if ementa.get('cobertura', 0) >= COBERTURA_MINIMA:
+            validacao['ementa'] = {'status': 'OK', 'obs': f'Ementa conforme o PPC ({total - len(faltando)} de '
+                                                          f'{total} temas).'}
+        else:
+            lista = '; '.join(faltando[:3]) + ('...' if len(faltando) > 3 else '')
+            validacao['ementa'] = {'status': 'INCOMPLETO',
+                                   'obs': (f'A ementa difere da do PPC: faltam {len(faltando)} de {total} temas '
+                                           f'({lista[:220]}). Use a ementa do PPC.')}
+    elif ppc.get('ementa'):
+        validacao['ementa'] = {'status': 'AUSENTE', 'obs': 'Ementa não preenchida: copie a ementa do PPC.'}
+
+    refs = ppc.get('comparacao_referencias') or {}
+    basicas_ppc = ppc.get('basicas') or []
+    atual = validacao['referencias']
+    if basicas_ppc and nb:
+        achadas = len(refs.get('basicas_do_ppc_no_plano', []))
+        esperado = min(nb, len(basicas_ppc))
+        if achadas < esperado:
+            atual['status'] = 'INCOMPLETO'
+            atual['obs'] += (f' Só {achadas} das {nb} básicas do plano estão na bibliografia básica do PPC; '
+                             'as básicas devem vir do PPC.')
+        else:
+            atual['obs'] += ' As básicas constam no PPC.'
+    if ppc.get('complementares'):
+        atual['obs'] += (f" {len(refs.get('complementares_do_ppc_no_plano', []))} de "
+                         f"{len(ppc['complementares'])} complementares do PPC citadas.")
 
 
 def aplicar_regras(validacao, dados):
@@ -38,6 +73,9 @@ def aplicar_regras(validacao, dados):
         }
     else:
         validacao['horario_atendimento'] = {'status': 'AUSENTE', 'obs': 'Horário de atendimento não preenchido.'}
+
+    if dados.get('ppc'):
+        _comparar_com_ppc(validacao, dados['ppc'], nb, dados.get('temEmenta', True))
 
     proc = validacao.get('procedimentos_avaliacao') or {}
     if proc.get('status') == 'INCOMPLETO' and re.search('interdisciplinar', proc.get('obs', ''), re.IGNORECASE):

@@ -27,6 +27,17 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:var(--font-size-scale-down-
   padding:var(--spacing-scale-base) var(--spacing-scale-2x);margin:var(--spacing-scale-base) 0 0;max-height:320px;overflow:auto}
 pre.vazio{color:var(--danger);font-family:inherit}
 
+/* Ementa e bibliografia do PPC, comparadas com o plano */
+.ppc-comparacao{margin:var(--spacing-scale-base) 0;border:1px solid var(--gray-10);border-radius:var(--surface-rounder-sm);
+  padding:var(--spacing-scale-base) var(--spacing-scale-2x)}
+.ppc-comparacao>summary{cursor:pointer;font-weight:var(--font-weight-semi-bold)}
+.ppc-texto{margin:var(--spacing-scale-base) 0;color:var(--gray-80);font-size:var(--font-size-scale-down-01)}
+.ppc-lista{list-style:none;margin:0 0 var(--spacing-scale-base);padding:0;font-size:var(--font-size-scale-down-01)}
+.ppc-lista li{display:flex;gap:var(--spacing-scale-base);padding:2px 0;overflow-wrap:anywhere}
+.ppc-lista li i{flex:none;margin-top:.3em;width:1em}
+.ppc-lista .achada i{color:var(--success)}
+.ppc-lista .ausente i{color:var(--danger)}
+
 /* Texto completo, prompt e resposta da IA: recolhidos por padrão */
 .bruto>summary{cursor:pointer;list-style:none;font-weight:var(--font-weight-semi-bold)}
 .bruto>summary::-webkit-details-marker{display:none}
