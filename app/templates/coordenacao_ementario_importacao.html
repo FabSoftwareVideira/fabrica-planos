@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{#- Importação de um PPC novo (rotas/ementario.py, servicos/ementario.py): enquanto o ementário é extraído, a página
+    se atualiza sozinha; pronta, mostra o que muda (novas, alteradas, que saíram) para a coordenação escolher o que
+    aplicar. Nada muda no ementário antes de aplicar. -#}
+
+{% block titulo %}Importar PPC · Ementário · Validação de Planos de Ensino{% endblock %}
+
+{% block estilos %}
+{% if estado.situacao == 'processando' %}  <meta http-equiv="refresh" content="5">
+{% endif %}{% include '_ds.html' %}
+  <link rel="stylesheet" href="{{ estatico('css/coordenacao.css') }}">
+{% endblock %}
+
+{% block corpo %}
+{% set titulo_pagina = 'Visão da coordenação' %}{% set pagina_atual = 'coordenacao' %}
+{% include '_cabecalho.html' %}
+{% with aba='ementario' %}{% include '_abas_coordenacao.html' %}{% endwith %}
+
+<main id="main">
+  <div class="container-lg py-4">
+    {% include '_titulo_pagina.html' %}
+    <div class="topo-curso"><div><h2>Importar PPC · {{ nome_curso }}</h2>
+      <p class="meta-validacao">{{ estado.arquivo }} · enviado por {{ estado.por }}</p></div>
+      <a class="br-button secondary small" href="/coordenacao/ementario?curso={{ curso }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar ao ementário</a></div>
+
+    {% if estado.situacao == 'processando' %}
+    <section class="br-card"><div class="card-content" role="status" aria-live="polite">
+      <p class="destaque"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Extraindo o ementário do PDF…</p>
+      <p class="nota">Leva cerca de um minuto. Esta página se atualiza sozinha; você também pode sair e voltar depois pela aba Ementário do PPC.</p>
+    </div></section>
+
+    {% elif estado.situacao == 'erro' %}
+    <div class="br-message danger" role="alert">
+      <div class="icon"><i class="fas fa-times-circle fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-title">A importação falhou.</span> <span class="message-body">{{ estado.erro }} Se o PDF estiver certo, ajuste as disciplinas uma a uma no ementário.</span></div>
+    </div>
+    <form method="post" action="/coordenacao/ementario/importacao">
+      <input type="hidden" name="curso" value="{{ curso }}">
+      <button class="br-button secondary small" type="submit" name="acao" value="descartar"><i class="fas fa-times" aria-hidden="true"></i> Descartar e tentar outro PDF</button>
+    </form>
+
+    {% else %}
+    {% set dif = estado.diferencas %}
+    <div class="indicadores">
+      <p class="br-card indicador" style="--cor:var(--success)"><span class="num">{{ dif.novas|length }}</span><br><span class="rot">nova(s)</span></p>
+      <p class="br-card indicador" style="--cor:var(--warning,#eab308)"><span class="num">{{ dif.alteradas|length }}</span><br><span class="rot">alterada(s)</span></p>
+      <p class="br-card indicador" style="--cor:var(--danger)"><span class="num">{{ dif.removidas|length }}</span><br><span class="rot">fora do PPC novo</span></p>
+      <p class="br-card indicador" style="--cor:var(--gray-40)"><span class="num">{{ dif.iguais }}</span><br><span class="rot">sem mudança</span></p>
+    </div>
+    {% if estado.avisos %}
+    <details class="br-card avisos-importacao"><summary>Conferir: {{ estado.avisos|length }} observação(ões) da leitura do PDF</summary>
+      <div class="card-content"><ul>{% for a in estado.avisos %}<li>{{ a }}</li>{% endfor %}</ul>
+        <p class="nota">"Pelo nome parecido": a disciplina do PPC foi ligada a uma da matriz com o nome um pouco diferente. "Fora da matriz": optativas ou disciplinas que a matriz do sistema não tem. "Sem ementa no PPC": a disciplina da matriz não foi encontrada no PDF.</p></div>
+    </details>
+    {% endif %}
+
+    {% if not (dif.novas or dif.alteradas or dif.removidas) %}
+    <div class="br-message info" role="status"><div class="icon"><i class="fas fa-info-circle fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">O PPC enviado tem o mesmo ementário que o sistema já usa. Nada a aplicar.</span></div></div>
+    {% endif %}
+
+    <form method="post" action="/coordenacao/ementario/importacao">
+      <input type="hidden" name="curso" value="{{ curso }}">
+      {% if dif.alteradas %}
+      <section class="br-card"><div class="card-header"><h3>Alteradas <span class="contagem">{{ dif.alteradas|length }}</span></h3>
+        <p class="nota">Marcadas para atualizar. Desmarque as que devem continuar como estão.</p></div>
+        <div class="card-content"><ul class="lista-importacao">
+          {% for chave, campos in dif.alteradas %}{% set novo = estado.novo[chave] %}{% set velho = atual[chave] %}
+          <li><label><input type="checkbox" name="aplicar" value="{{ chave }}" checked> <strong>{{ chave }}</strong>
+            <span class="nota">muda: {% for c in campos %}{{ rotulos_campos[c] }}{{ ', ' if not loop.last }}{% endfor %}</span></label>
+            <details><summary>Ver antes e depois</summary>
+              <div class="antes-depois">
+                <div><h4>Hoje</h4>{% if 'ementa' in campos %}<p>{{ velho.ementa }}</p>{% endif %}
+                  {% if 'basicas' in campos %}<p class="nota">Básicas:</p><ol>{% for r in velho.basicas %}<li>{{ r }}</li>{% endfor %}</ol>{% endif %}
+                  {% if 'complementares' in campos %}<p class="nota">Complementares:</p><ol>{% for r in velho.complementares %}<li>{{ r }}</li>{% endfor %}</ol>{% endif %}
+                  {% if 'codigo' in campos %}<p class="nota">Código: {{ velho.codigo or '–' }}</p>{% endif %}</div>
+                <div><h4>No PPC novo</h4>{% if 'ementa' in campos %}<p>{{ novo.ementa }}</p>{% endif %}
+                  {% if 'basicas' in campos %}<p class="nota">Básicas:</p><ol>{% for r in novo.basicas %}<li>{{ r }}</li>{% endfor %}</ol>{% endif %}
+                  {% if 'complementares' in campos %}<p class="nota">Complementares:</p><ol>{% for r in novo.complementares %}<li>{{ r }}</li>{% endfor %}</ol>{% endif %}
+                  {% if 'codigo' in campos %}<p class="nota">Código: {{ novo.codigo or '–' }}</p>{% endif %}</div>
+              </div></details></li>
+          {% endfor %}
+        </ul></div></section>
+      {% endif %}
+      {% if dif.novas %}
+      <section class="br-card"><div class="card-header"><h3>Novas <span class="contagem">{{ dif.novas|length }}</span></h3>
+        <p class="nota">Disciplinas do PPC novo que o ementário ainda não tem.</p></div>
+        <div class="card-content"><ul class="lista-importacao">
+          {% for chave in dif.novas %}{% set novo = estado.novo[chave] %}
+          <li><label><input type="checkbox" name="aplicar" value="{{ chave }}" checked> <strong>{{ chave }}</strong>{% if novo.codigo %} <span class="nota">{{ novo.codigo }}</span>{% endif %}</label>
+            <details><summary>Ver ementa e bibliografia</summary><p>{{ novo.ementa }}</p>
+              <p class="nota">{{ novo.basicas|length }} básica(s) e {{ novo.complementares|length }} complementar(es)</p></details></li>
+          {% endfor %}
+        </ul></div></section>
+      {% endif %}
+      {% if dif.removidas %}
+      <section class="br-card"><div class="card-header"><h3>Fora do PPC novo <span class="contagem">{{ dif.removidas|length }}</span></h3>
+        <p class="nota">Estão no ementário, mas não foram encontradas no PDF. Ficam, a menos que você marque para retirar (turmas antigas podem ainda usar o PPC anterior).</p></div>
+        <div class="card-content"><ul class="lista-importacao">
+          {% for chave in dif.removidas %}<li><label><input type="checkbox" name="remover" value="{{ chave }}"> Retirar <strong>{{ chave }}</strong></label></li>{% endfor %}
+        </ul></div></section>
+      {% endif %}
+      <div class="acoes-emails">
+        <button class="br-button secondary" type="submit" name="acao" value="descartar" formnovalidate><i class="fas fa-times" aria-hidden="true"></i> Descartar a importação</button>
+        {% if dif.novas or dif.alteradas or dif.removidas %}
+        <button class="br-button primary" type="submit" name="acao" value="aplicar"><i class="fas fa-check" aria-hidden="true"></i> Aplicar as marcadas</button>
+        {% endif %}
+      </div>
+    </form>
+    {% endif %}
+  </div>
+</main>
+
+{% include '_rodape.html' %}
+{% endblock %}

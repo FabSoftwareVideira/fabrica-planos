@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+{#- Ementário do PPC do curso (rotas/ementario.py): a ementa e a bibliografia de cada disciplina, com que a avaliação
+    compara os planos (avaliacao/ppc_comparar.py). A coordenação edita, importa um PPC novo e revalida os planos;
+    o NDE ou o NDB consulta. -#}
+
+{% block titulo %}Ementário do PPC · Coordenação · Validação de Planos de Ensino{% endblock %}
+
+{% block estilos %}
+{% include '_ds.html' %}
+  <link rel="stylesheet" href="{{ estatico('css/coordenacao.css') }}">
+{% endblock %}
+
+{% macro data(iso) %}{{ iso[8:10] }}/{{ iso[5:7] }}/{{ iso[:4] }}{% endmacro %}
+
+{% block corpo %}
+{% set titulo_pagina = 'Visão da coordenação' if coordena else 'Ementário do PPC' %}{% set pagina_atual = 'coordenacao' if coordena else 'meus-planos' %}
+{% include '_cabecalho.html' %}
+{% if coordena %}{% with aba='ementario' %}{% include '_abas_coordenacao.html' %}{% endwith %}{% endif %}
+
+<main id="main">
+  <div class="container-lg py-4">
+    {% include '_titulo_pagina.html' %}
+    {% if aviso %}{% set tipo, icone, texto_aviso = aviso %}
+    <div class="br-message {{ tipo }}" role="status">
+      <div class="icon"><i class="fas fa-{{ icone }} fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">{{ texto_aviso }}</span></div>
+    </div>
+    {% endif %}
+    {% if erro %}
+    <div class="br-message danger" role="alert">
+      <div class="icon"><i class="fas fa-times-circle fa-lg" aria-hidden="true"></i></div>
+      <div class="content"><span class="message-body">{{ erro }}</span></div>
+    </div>
+    {% endif %}
+
+    <div class="topo-curso"><div><h2>Ementário do PPC · {{ nome_curso }}</h2>
+      <p class="meta-validacao">A avaliação compara a ementa e as referências de cada plano com as daqui: cada tema da ementa é procurado no plano, e as referências básicas do plano devem vir da bibliografia básica do PPC.
+        {% if pode_editar %}Quando o PPC mudar, importe o PDF novo ou ajuste cada disciplina; as avaliações já feitas não mudam.{% else %}Só a coordenação do curso altera o ementário.{% endif %}</p></div></div>
+    {% if cursos|length > 1 %}
+    <form class="br-card escolha" method="get" action="/coordenacao/ementario">
+      <label>Curso <select name="curso" onchange="this.form.submit()">
+        {% for sigla, nome_c in cursos %}<option value="{{ sigla }}"{% if sigla == curso %} selected{% endif %}>{{ nome_c }}</option>{% endfor %}
+      </select></label>
+      <noscript><button class="br-button secondary small" type="submit">Ver</button></noscript>
+    </form>
+    {% endif %}
+
+    {% if pode_editar %}
+    <div class="colunas-ementario">
+      <section class="br-card">
+        <div class="card-header"><h3><i class="fas fa-file-import" aria-hidden="true"></i> O PPC mudou?</h3></div>
+        <div class="card-content">
+          {% if importacao and importacao.situacao == 'processando' %}
+          <p><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Extraindo o ementário de <strong>{{ importacao.arquivo }}</strong>… <a href="/coordenacao/ementario/importacao?curso={{ curso }}">Acompanhar</a></p>
+          {% elif importacao %}
+          <p>A importação de <strong>{{ importacao.arquivo }}</strong> {{ 'está pronta para conferir' if importacao.situacao == 'pronto' else 'falhou' }}. <a href="/coordenacao/ementario/importacao?curso={{ curso }}">{{ 'Conferir e aplicar' if importacao.situacao == 'pronto' else 'Ver o erro' }}</a></p>
+          {% else %}
+          <p class="nota">Envie o PDF do PPC novo: o sistema extrai a ementa e a bibliografia de cada disciplina (cerca de um minuto) e mostra o que muda em relação ao ementário atual. Nada muda antes de você conferir e aplicar.</p>
+          <form class="form-linha" method="post" action="/coordenacao/ementario/importar" enctype="multipart/form-data">
+            <input type="hidden" name="curso" value="{{ curso }}">
+            <label class="sr-only" for="pdf-ppc">PDF do PPC</label>
+            <input id="pdf-ppc" type="file" name="pdf" accept="application/pdf,.pdf" required>
+            <button class="br-button primary small" type="submit"><i class="fas fa-upload" aria-hidden="true"></i> Importar PPC</button>
+          </form>
+          {% endif %}
+        </div>
+      </section>
+      <section class="br-card">
+        <div class="card-header"><h3><i class="fas fa-sync" aria-hidden="true"></i> Revalidar os planos</h3></div>
+        <div class="card-content">
+          <p class="nota">Depois de mudar o ementário, revalide os planos já enviados para que sejam comparados com ele. Ficam de fora os que já têm parecer do revisor ou estão assinados.</p>
+          {% if periodos %}
+          <form class="form-linha" method="post" action="/coordenacao/ementario/revalidar" onsubmit="return confirm('Pôr os planos do período na fila de avaliação?')">
+            <input type="hidden" name="curso" value="{{ curso }}">
+            <label class="sr-only" for="periodo-revalidar">Período</label>
+            <select id="periodo-revalidar" name="periodo">{% for p, rotulo in periodos %}<option value="{{ p }}">{{ rotulo }}</option>{% endfor %}</select>
+            <button class="br-button secondary small" type="submit"><i class="fas fa-sync" aria-hidden="true"></i> Revalidar</button>
+          </form>
+          {% else %}<p class="nota">Nenhum período publicado ainda.</p>{% endif %}
+        </div>
+      </section>
+    </div>
+    {% endif %}
+
+    {% if selecionada or nova %}
+    {% set d = (selecionada.dados if selecionada else none) or {} %}
+    <section class="br-card editar-disciplina" id="editar">
+      <div class="card-header"><h3>{% if nova %}Incluir disciplina{% else %}{{ selecionada.chave }}{% if selecionada.codigo %} <span class="nota">{{ selecionada.codigo }}</span>{% endif %}{% endif %}</h3>
+        <a class="br-button secondary small" href="/coordenacao/ementario?curso={{ curso }}#disciplinas"><i class="fas fa-times" aria-hidden="true"></i> Fechar</a></div>
+      <div class="card-content">
+        {% if selecionada and not selecionada.dados %}<p class="msg">Esta disciplina da matriz ainda não tem ementa no ementário: os planos dela são avaliados pela IA, sem comparar com o PPC.</p>{% endif %}
+        {% if pode_editar %}
+        <form method="post" action="/coordenacao/ementario">
+          <input type="hidden" name="curso" value="{{ curso }}">
+          <input type="hidden" name="chave_antiga" value="{{ selecionada.chave if selecionada and selecionada.dados else '' }}">
+          <div class="campos-ementa">
+            <div class="br-input">
+              <label for="chave">Disciplina</label>
+              {% if selecionada and selecionada.na_matriz %}
+              <input id="chave" name="chave" value="{{ selecionada.chave }}" readonly aria-describedby="chave-nota">
+              <p class="nota" id="chave-nota">O nome vem da matriz do curso.</p>
+              {% else %}
+              <input id="chave" name="chave" value="{{ selecionada.chave if selecionada else '' }}" required maxlength="200" placeholder="Nome da optativa">
+              {% endif %}
+            </div>
+            <div class="br-input">
+              <label for="codigo">Código no SIGAA</label>
+              <input id="codigo" name="codigo" value="{{ d.codigo or (selecionada.codigo if selecionada else '') }}" maxlength="20" placeholder="opcional">
+            </div>
+          </div>
+          <div class="br-textarea">
+            <label for="ementa">Ementa</label>
+            <textarea id="ementa" name="ementa" rows="5" required>{{ d.ementa }}</textarea>
+          </div>
+          {% if temas %}
+          <details class="temas"><summary>Os {{ temas|length }} temas procurados nos planos</summary>
+            <p class="nota">A ementa é dividida nos pontos, ponto e vírgula e marcadores. O plano fica OK com 80% dos temas.</p>
+            <ol>{% for t in temas %}<li>{{ t }}</li>{% endfor %}</ol></details>
+          {% endif %}
+          <div class="br-textarea">
+            <label for="basicas">Bibliografia básica <span class="nota">(uma referência por linha)</span></label>
+            <textarea id="basicas" name="basicas" rows="5" wrap="off">{{ (d.basicas or [])|join('\n') }}</textarea>
+          </div>
+          <div class="br-textarea">
+            <label for="complementares">Bibliografia complementar <span class="nota">(uma referência por linha)</span></label>
+            <textarea id="complementares" name="complementares" rows="6" wrap="off">{{ (d.complementares or [])|join('\n') }}</textarea>
+          </div>
+          <div class="botoes-ementa">
+            <button class="br-button primary small" type="submit"><i class="fas fa-save" aria-hidden="true"></i> Salvar</button>
+            {% if selecionada and selecionada.dados %}
+            <button class="br-button secondary small" type="submit" name="acao" value="remover" formnovalidate
+                    onclick="return confirm('Retirar {{ selecionada.chave }} do ementário? Os planos dela deixam de ser comparados com o PPC.')"><i class="fas fa-trash" aria-hidden="true"></i> Retirar do ementário</button>
+            {% endif %}
+          </div>
+        </form>
+        {% else %}
+        <h4>Ementa</h4><p>{{ d.ementa }}</p>
+        <h4>Bibliografia básica</h4><ol>{% for r in d.basicas or [] %}<li>{{ r }}</li>{% endfor %}</ol>
+        <h4>Bibliografia complementar</h4><ol>{% for r in d.complementares or [] %}<li>{{ r }}</li>{% endfor %}</ol>
+        {% endif %}
+        {% if historico_disciplina %}
+        <details class="historico-ementa"><summary>Histórico desta disciplina</summary>
+          <ul>{% for h in historico_disciplina %}<li>{{ data(h.em) }} · {{ h.rotulo }} · {{ h.por }}
+            {% if h.antes %}<details><summary>Como estava antes</summary><p class="nota">{{ h.antes.ementa }}</p>
+              <p class="nota">Básicas: {{ h.antes.basicas|join(' · ') }}</p></details>{% endif %}</li>{% endfor %}</ul>
+        </details>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="br-card" id="disciplinas">
+      <div class="card-header"><h3><i class="fas fa-book-open" aria-hidden="true"></i> Disciplinas <span class="contagem">{{ disciplinas|length }}</span></h3>
+        {% if sem_ementa %}<p class="nota alerta-parados">{{ sem_ementa }} disciplina(s) da matriz sem ementa: os planos delas não são comparados com o PPC.</p>{% endif %}
+        {% if pode_editar %}<a class="br-button secondary small" href="/coordenacao/ementario?curso={{ curso }}&amp;nova=1#editar"><i class="fas fa-plus" aria-hidden="true"></i> Incluir disciplina (optativa)</a>{% endif %}</div>
+      <div class="card-content tabela">
+        <table class="ementario">
+          <thead><tr><th>Fase</th><th>Disciplina</th><th>Ementa</th><th>Bibliografia</th><th>Atualizada</th><th><span class="sr-only">Ações</span></th></tr></thead>
+          <tbody>
+            {% for item in disciplinas %}
+            <tr{% if not item.dados and not item.vaga_optativa %} class="sem-ementa"{% endif %}>
+              <td>{{ item.fase or 'Optativa' }}</td>
+              <td>{{ item.chave }}{% if item.codigo %}<small>{{ item.codigo }}</small>{% endif %}</td>
+              <td class="ementa-resumo">{% if item.dados %}{{ item.dados.ementa|truncate(140) }}{% elif item.vaga_optativa %}<span class="nota">Vaga de optativa: vale a ementa da optativa oferecida (na lista abaixo)</span>{% else %}<span class="alerta-parados">Sem ementa</span>{% endif %}</td>
+              <td>{% if item.dados %}{{ item.dados.basicas|length }} básica(s) · {{ item.dados.complementares|length }} compl.{% else %}–{% endif %}</td>
+              <td>{% if item.dados %}{{ data(item.dados.atualizado_em) }}<small>{{ item.dados.atualizado_por }}</small>{% else %}–{% endif %}</td>
+              <td class="acoes">{% if not item.vaga_optativa or item.dados %}<a class="br-button secondary small" href="/coordenacao/ementario?{{ {'curso': curso, 'd': item.chave}|urlencode }}#editar">{% if pode_editar %}<i class="fas fa-pen" aria-hidden="true"></i> {{ 'Editar' if item.dados else 'Preencher' }}{% else %}<i class="fas fa-eye" aria-hidden="true"></i> Ver{% endif %}<span class="sr-only"> {{ item.chave }}</span></a>{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {% if historico %}
+    <section class="br-card">
+      <div class="card-header"><h3><i class="fas fa-history" aria-hidden="true"></i> Alterações recentes</h3></div>
+      <div class="card-content">
+        <ul class="historico-ementa">{% for h in historico %}<li>{{ data(h.em) }} · {{ h.rotulo }}{% if h.chave %}: <a href="/coordenacao/ementario?{{ {'curso': curso, 'd': h.chave}|urlencode }}#editar">{{ h.chave }}</a>{% endif %} · {{ h.por }}</li>{% endfor %}</ul>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</main>
+
+{% include '_rodape.html' %}
+{% endblock %}

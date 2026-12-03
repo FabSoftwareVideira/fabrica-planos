@@ -39,13 +39,13 @@ def _ppc(chave, ppc):
     if not ppc:
         return None
     if chave == 'ementa' and ppc.get('ementa'):
-        return {'disciplina': ppc['disciplina'], 'ementa': ppc['ementa'],
+        return {'disciplina': ppc['disciplina'], 'curso': ppc.get('curso', ''), 'ementa': ppc['ementa'],
                 'faltando': (ppc.get('comparacao_ementa') or {}).get('faltando', [])}
     if chave == 'referencias' and (ppc.get('basicas') or ppc.get('complementares')):
         refs = ppc.get('comparacao_referencias') or {}
         no_plano = set(refs.get('basicas_do_ppc_em_qualquer_parte', [])) | set(
             refs.get('complementares_do_ppc_no_plano', []))
-        return {'disciplina': ppc['disciplina'],
+        return {'disciplina': ppc['disciplina'], 'curso': ppc.get('curso', ''),
                 'basicas': [(r, r in no_plano) for r in ppc.get('basicas', [])],
                 'complementares': [(r, r in no_plano) for r in ppc.get('complementares', [])]}
     return None

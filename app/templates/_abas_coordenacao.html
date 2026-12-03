@@ -1,8 +1,9 @@
-{#- Abas da coordenação (mesmo estilo das abas da administração). Usa: aba ('planos', 'disciplinas', 'colegiado' ou 'emails'). -#}
+{#- Abas da coordenação (mesmo estilo das abas da administração). Usa: aba ('planos', 'disciplinas', 'ementario', 'colegiado' ou 'emails'). -#}
 <nav class="abas-admin" aria-label="Seções da coordenação">
   <div class="container-lg">
     <a href="/coordenacao"{% if aba == 'planos' %} class="ativa" aria-current="page"{% endif %}><i class="fas fa-chart-pie" aria-hidden="true"></i> Situação dos planos</a>
     <a href="/disciplinas"{% if aba == 'disciplinas' %} class="ativa" aria-current="page"{% endif %}><i class="fas fa-book" aria-hidden="true"></i> Disciplinas do período</a>
+    <a href="/coordenacao/ementario"{% if aba == 'ementario' %} class="ativa" aria-current="page"{% endif %}><i class="fas fa-book-open" aria-hidden="true"></i> Ementário do PPC</a>
     <a href="/coordenacao/colegiado"{% if aba == 'colegiado' %} class="ativa" aria-current="page"{% endif %}><i class="fas fa-users" aria-hidden="true"></i> Núcleo docente (NDE/NDB)</a>
     <a href="/coordenacao/emails"{% if aba == 'emails' %} class="ativa" aria-current="page"{% endif %}><i class="fas fa-envelope" aria-hidden="true"></i> E-mails</a>
   </div>

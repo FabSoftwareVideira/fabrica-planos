@@ -9,6 +9,7 @@ from .paginas import comum as paginas
 from .armazenamento.caixa_avisos import CaixaAvisos
 from .armazenamento.config_emails import ConfigEmails
 from .armazenamento.designacoes import Designacoes
+from .armazenamento.ementario import Ementario
 from .armazenamento.notificacoes import Notificacoes
 from .armazenamento.ofertas import Ofertas
 from .armazenamento.pareceres import Pareceres
@@ -24,6 +25,8 @@ from .servicos.backup import Backup
 from .servicos.colegiado import Colegiado
 from .servicos.correio import Correio
 from .servicos.disciplinas import Disciplinas
+from .servicos.ementario import EmentarioPPC
+from .avaliacao import ppc_comparar
 from .servicos.planos import PastaDePlanos
 from .servicos.revisao import Revisao
 from .servicos.transparencia import Transparencia
@@ -47,6 +50,7 @@ class Servicos:
     config_emails: ConfigEmails = None
     notificacoes: Notificacoes = None
     caixa: CaixaAvisos = None
+    ementario: EmentarioPPC = None
 
 
 def criar_app(cfg=None, executar=None):
@@ -81,14 +85,20 @@ def criar_app(cfg=None, executar=None):
                           config_emails=config_emails, notificacoes=notificacoes, caixa=caixa)
     avisos = Avisos(cfg, disciplinas, usuarios, correio, config_emails, notificacoes, caixa)  # e-mails aos docentes: publicação e lembrete
     validador.ao_avaliar = colegiado.plano_avaliado
+    # Ementário do PPC de cada curso, mantido pela coordenação: a avaliação compara os planos com ele
+    ementario_banco = Ementario(banco)
+    ementario = EmentarioPPC(cfg, ementario_banco, disciplinas.ofertas, executar)
+    ppc_comparar.FONTE = ementario_banco.do_curso
     revisao.revisor_designado = colegiado.revisor_designado
     # Depois de restaurar um backup, as tabelas voltam como estavam nele: reaplica esquemas e migrações
     backup.ao_restaurar = [usuarios.preparar_esquema, disciplinas.ofertas.preparar_esquema,
                            revisoes.preparar_esquema, versoes.preparar_esquema, designacoes.preparar_esquema,
                            pareceres.preparar_esquema, config_emails.preparar_esquema,
-                           notificacoes.preparar_esquema, caixa.preparar_esquema]
+                           notificacoes.preparar_esquema, caixa.preparar_esquema,
+                           ementario_banco.preparar_esquema]
     app.extensions['servicos'] = Servicos(cfg, validador, planos, usuarios, revisao, assinaturas, backup, disciplinas,
-                                          transparencia, colegiado, avisos, config_emails, notificacoes, caixa)
+                                          transparencia, colegiado, avisos, config_emails, notificacoes, caixa,
+                                          ementario)
     limites.iniciar(app, cfg.limites)  # limite de requisições (Flask-Limiter, app/limites.py)
     paginas.registrar(app)
     rotas.registrar(app)

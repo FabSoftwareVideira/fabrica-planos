@@ -183,6 +183,7 @@
             {% endfor %}
           <p class="nota">A referência é procurada no plano pelo sobrenome do primeiro autor e pelas palavras do título; a edição e a editora podem mudar.</p>
           {% endif %}
+          {% if campo.ppc.curso %}<p class="nota"><a href="/coordenacao/ementario?{{ {'curso': campo.ppc.curso, 'd': campo.ppc.disciplina}|urlencode }}#editar">Ver no ementário do curso</a> (a coordenação o mantém atualizado com o PPC vigente).</p>{% endif %}
         </details>
         {% endif %}
         {% if campo.mostrar_texto %}

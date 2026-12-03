@@ -156,3 +156,28 @@ h3{font-size:var(--font-size-scale-up-01);margin:0;display:flex;align-items:cent
 .avisos-plano .quando{color:var(--gray-60);white-space:nowrap}
 .avisos-plano small{display:block;color:var(--texto-sucesso)}
 .avisos-plano .aviso-sem_smtp small,.avisos-plano .aviso-desligado small{color:var(--texto-aviso)}
+
+/* Ementário do PPC (coordenacao_ementario.html e a importação de um PPC novo) */
+.colunas-ementario{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 var(--spacing-scale-3x)}
+.form-linha{display:flex;flex-wrap:wrap;gap:var(--spacing-scale-base);align-items:center;margin-top:var(--spacing-scale-base)}
+.ementario td small{display:block;color:var(--gray-60)}
+.ementario .ementa-resumo{max-width:420px;color:var(--gray-70)}
+.ementario tr.sem-ementa td{background:var(--warning-alternative,#fff8e1)}
+.editar-disciplina .card-header{display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-scale-base)}
+.editar-disciplina h4{font-size:var(--font-size-scale-base);margin:var(--spacing-scale-2x) 0 var(--spacing-scale-half)}
+.campos-ementa{display:grid;grid-template-columns:2fr 1fr;gap:var(--spacing-scale-2x)}
+.editar-disciplina .br-textarea,.editar-disciplina .br-input{margin-bottom:var(--spacing-scale-2x)}
+.editar-disciplina textarea{width:100%}
+.temas{margin:0 0 var(--spacing-scale-2x);font-size:var(--font-size-scale-down-01)}
+.temas summary,.historico-ementa summary,.lista-importacao summary,.avisos-importacao>summary{cursor:pointer;color:var(--interactive)}
+.botoes-ementa{display:flex;flex-wrap:wrap;gap:var(--spacing-scale-base)}
+.historico-ementa{margin:var(--spacing-scale-2x) 0 0;font-size:var(--font-size-scale-down-01)}
+ul.historico-ementa,.historico-ementa ul{list-style:none;padding:0}
+.historico-ementa li{padding:2px 0}
+.lista-importacao{list-style:none;margin:0;padding:0}
+.lista-importacao>li{padding:var(--spacing-scale-base) 0;border-bottom:1px solid var(--gray-10)}
+.lista-importacao details{margin:var(--spacing-scale-half) 0 0 var(--spacing-scale-4x);font-size:var(--font-size-scale-down-01)}
+.antes-depois{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-scale-3x)}
+.antes-depois h4{font-size:var(--font-size-scale-base);margin:var(--spacing-scale-base) 0}
+.avisos-importacao>summary{padding:var(--spacing-scale-2x) var(--spacing-scale-3x)}
+@media (max-width:700px){.campos-ementa,.antes-depois{grid-template-columns:1fr}}

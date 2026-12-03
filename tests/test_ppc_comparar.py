@@ -1,9 +1,16 @@
 """Comparação da ementa e das referências do plano com o ementário do PPC (avaliacao/ppc_comparar.py)."""
+import pytest
 from app.avaliacao import ppc_comparar as pc
 from app.avaliacao.regras import aplicar_regras
-from scripts import ementario_ppc
+from app.avaliacao import ementario_ppc
 
-INFO = pc._ementario('INFO')
+INFO = pc.ementario_inicial('INFO')
+
+
+@pytest.fixture(autouse=True)
+def _sem_banco(monkeypatch):
+    """Aqui a comparação usa a carga inicial (JSON), não o banco de outra aplicação criada nos testes."""
+    monkeypatch.setattr(pc, 'FONTE', None)
 LOGICA = INFO['Lógica de Programação']
 
 # Referências como saem do texto do SIGAA: o tipo (Livro) cai no meio das linhas
@@ -141,11 +148,11 @@ Ementa: Conforme definida em PPC de qualificação profissional institucional
 def test_ementarios_de_cc_e_pedagogia_cobrem_a_matriz():
     from app.armazenamento import ppc
     for curso in ('CC', 'LP', 'INFO'):
-        ementario = pc._ementario(curso)
+        ementario = pc.ementario_inicial(curso)
         sem = [d[2] for d in ppc.MATRIZES[curso] if d[2] not in ementario and not d[2].startswith('Optativa')]
         assert sem == ([] if curso != 'INFO' else ['Língua Estrangeira - Inglês I', 'Língua Estrangeira - Inglês II'])
-    assert pc._ementario('CC')['Trabalho de Conclusão de Curso']['codigo'] == 'CCC0749'
-    assert pc._ementario('LP')['Pesquisa e Processos Educativos III']['codigo'] == 'LPC0711'
+    assert pc.ementario_inicial('CC')['Trabalho de Conclusão de Curso']['codigo'] == 'CCC0749'
+    assert pc.ementario_inicial('LP')['Pesquisa e Processos Educativos III']['codigo'] == 'LPC0711'
 
 
 def test_plano_real_de_desenvolvimento_web_confere_com_o_ppc():

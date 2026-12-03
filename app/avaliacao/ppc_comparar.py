@@ -1,5 +1,5 @@
-"""Compara a ementa e as referências do plano com as do PPC do curso (armazenamento/ementarios/<CURSO>.json,
-gerado por scripts/ementario_ppc.py a partir do PDF do PPC).
+"""Compara a ementa e as referências do plano com as do PPC do curso: o ementário que a coordenação mantém no
+sistema (armazenamento/ementario.py), que começa com o extraído do PPC vigente (armazenamento/ementarios/*.json).
 
 A comparação é feita por regra, sem a IA: o modelo local não é confiável para dizer se dois textos longos têm os
 mesmos temas, e a regra é sempre a mesma e diz exatamente o que falta.
@@ -40,13 +40,22 @@ def _radicais(texto):
     return {p[:6] for p in normalizar(texto).split() if len(p) >= 3 and p not in PARADAS and not p.isdigit()}
 
 
+# De onde vem o ementário de cada curso: a fábrica (app/fabrica.py) aponta para o banco (armazenamento/ementario.py),
+# que a coordenação mantém. Sem ela (scripts e testes), vale a carga inicial dos arquivos JSON.
+FONTE = None
+
+
 @lru_cache(maxsize=None)
-def _ementario(curso):
+def ementario_inicial(curso):
     caminho = os.path.join(PASTA, f'{curso}.json')
     if not curso or not re.fullmatch(r'[A-Z]{2,6}', curso) or not os.path.isfile(caminho):
         return {}
     with open(caminho, encoding='utf-8') as arq:
         return json.load(arq)
+
+
+def _ementario(curso):
+    return FONTE(curso) if FONTE else ementario_inicial(curso)
 
 
 def encontrar(identificacao):
@@ -158,6 +167,7 @@ def comparar(identificacao, secoes):
         return None
     nome, ppc = achado
     return {
+        'curso': identificacao.get('sigla_curso') or '',
         'disciplina': nome,
         'ementa': ppc.get('ementa', ''),
         'basicas': ppc.get('basicas', []),
