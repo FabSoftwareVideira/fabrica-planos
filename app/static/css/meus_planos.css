@@ -136,3 +136,28 @@ h2{font-size:var(--font-size-scale-up-02);margin:0}
 .historico-pareceres small{color:var(--gray-60)}
 .historico-pareceres blockquote{margin:var(--spacing-scale-half) 0 0;padding:var(--spacing-scale-half) var(--spacing-scale-base);
   border-left:3px solid var(--gray-20);background:var(--gray-2);color:var(--gray-70);white-space:pre-line}
+
+/* Linha do tempo de cada disciplina: envio → avaliação automática → revisão → aprovação → assinatura */
+.fluxo{padding:var(--spacing-scale-base) 0 0 calc(12px + var(--spacing-scale-base) + var(--spacing-scale-half))}
+.passos-fluxo{display:flex;list-style:none;margin:0;padding:0;counter-reset:passo}
+.passos-fluxo li{flex:1 1 0;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center}
+.passos-fluxo li::before{content:'';position:absolute;top:6px;left:-50%;width:100%;height:2px;background:var(--gray-20);z-index:0}
+.passos-fluxo li:first-child::before{display:none}
+.passos-fluxo li.feito::before,.passos-fluxo li.atual::before{background:var(--success)}
+.passos-fluxo .ponto{position:relative;z-index:1;width:14px;height:14px;border-radius:50%;border:2px solid var(--gray-30);background:var(--background)}
+.passos-fluxo li.feito .ponto{background:var(--success);border-color:var(--success)}
+.passos-fluxo li.atual .ponto{border-color:var(--interactive);background:var(--interactive);box-shadow:0 0 0 3px var(--fundo-info)}
+.passos-fluxo li.atual.ajustes .ponto{border-color:var(--danger);background:var(--danger);box-shadow:0 0 0 3px var(--fundo-aviso)}
+.passos-fluxo .rotulo{font-size:var(--font-size-scale-down-02);color:var(--gray-60);line-height:1.2;overflow-wrap:anywhere}
+.passos-fluxo li.atual .rotulo{color:var(--gray-80);font-weight:var(--font-weight-semi-bold)}
+.passos-fluxo li.atual.ajustes .rotulo{color:var(--danger)}
+.fluxo .proximo{margin:var(--spacing-scale-half) 0 0;font-size:var(--font-size-scale-down-01);color:var(--gray-70)}
+@media (max-width:575px){.passos-fluxo li:not(.atual) .rotulo{display:none}.fluxo{padding-left:0}}
+
+/* Prazo do período e disciplinas atrasadas */
+.prazo-periodo{display:flex;align-items:center;gap:var(--spacing-scale-base);margin:0 0 var(--spacing-scale-base);padding:var(--spacing-scale-base) var(--spacing-scale-2x);
+  border-radius:var(--surface-rounder-sm);background:var(--fundo-info-suave);color:var(--gray-80);font-size:var(--font-size-scale-down-01)}
+.prazo-periodo.perto{background:var(--fundo-aviso);color:var(--texto-aviso);font-weight:var(--font-weight-semi-bold)}
+.prazo-periodo.encerrado{background:var(--danger-alternative,#fde8e8);color:var(--danger);font-weight:var(--font-weight-semi-bold)}
+.meus .atrasado{padding:2px 8px;border-radius:var(--surface-rounder-pill);background:var(--danger-alternative,#fde8e8);color:var(--danger);
+  font-size:var(--font-size-scale-down-01);font-weight:var(--font-weight-semi-bold);white-space:nowrap}

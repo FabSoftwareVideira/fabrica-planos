@@ -3,7 +3,9 @@ rotas/coordenacao.py): a coordenação monta o colegiado pelo e-mail, um membro 
 plano, cada etapa gera um e-mail e a coordenação troca o revisor. Integração com o PostgreSQL de TEST_DATABASE_URL."""
 import pytest
 
-from app.armazenamento import csvsaida, historico
+from datetime import datetime
+
+from app.armazenamento import csvsaida, detalhes, historico
 from app.avaliacao import pipeline
 from conftest import dar_disciplina, enviar_plano, gerar_pdf, servicos_de
 
@@ -28,6 +30,8 @@ def _ia_falsa(status='PENDENTE'):
         linhas.append(csvsaida.linha_resultado(nome, '/x', {'status_geral': status}))
         csvsaida.escrever_csv(execucao.csv_path, linhas)
         csvsaida.escrever_csv(cfg.csv_path, linhas)
+        # Como a IA de verdade: os detalhes dizem quando o PDF atual foi validado
+        detalhes.salvar(execucao.detalhes_dir, nome, {'texto': '', 'validado_em': datetime.now().isoformat(timespec='seconds')})
         historico.gravar_meta(execucao, {'finalizado_em': '2026-12-01T10:00:00', 'total': len(linhas),
                                          'processados': len(linhas), 'erro': '', 'modelo': 'm',
                                          **historico.contar(linhas)})
@@ -70,6 +74,7 @@ def test_coordenacao_monta_o_colegiado_pelo_email(app):
     assert s.usuarios.membros('CC', ('nde',)) == [('nde.a@ifc.edu.br', 'nde'), ('nde.b@ifc.edu.br', 'nde')]
     html = c.get('/coordenacao/colegiado?curso=CC', headers=COORD).get_data(as_text=True)
     assert 'nde.b@ifc.edu.br' in html and 'ainda não entrou no sistema' in html and 'NDE · Ciência da Computação' in html
+    assert 'Núcleo docente (NDE/NDB)</a>' in html and 'Colegiado' not in html  # termo da tela: núcleo docente
     # Só a coordenação do curso (ou a administração) mexe no colegiado
     assert c.post('/coordenacao/colegiado', headers=FULANO, data={'curso': 'CC', 'email': 'y@ifc.edu.br'}).status_code == 403
     assert c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'LP', 'email': 'y@ifc.edu.br'}).status_code == 403
@@ -406,3 +411,33 @@ def test_coordenacao_liga_e_desliga_os_emails_do_curso(app):
     assert 'aviso=lembrete_desligado' in r.headers['Location']
     html = c.get('/coordenacao?curso=CC&periodo=2027.1', headers=COORD).get_data(as_text=True)
     assert 'Lembrete desligado em' in html
+
+
+def test_lista_do_professor_traz_etapa_e_prazo(app):
+    c, s, _ = app
+    oferta = dar_disciplina(c, 'fulano@ifc.edu.br')
+    s.disciplinas.ofertas.alterar_planejamento('CC', '2026.2', prazo='2026-12-20')
+    [p] = c.get('/meus-planos/lista', headers=FULANO).json['planos']
+    assert p['fluxo'] == 'aguardando_envio' and p['prazo'] == '2026-12-20'
+    enviar_plano(c, oferta, _pdf(), cab=FULANO)  # a IA falsa avalia na hora
+    [p] = c.get('/meus-planos/lista', headers=FULANO).json['planos']
+    assert p['fluxo'] == 'aguardando_revisao'
+    c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'CC', 'email': 'nde.a@ifc.edu.br'})
+    c.post('/revisao', headers=COORD, data={'arquivo': oferta['arquivo'], 'status': 'PENDENTE', 'comentario': 'Ajuste.'})
+    assert c.get('/meus-planos/lista', headers=FULANO).json['planos'][0]['fluxo'] == 'ajustes'
+    js = c.get('/static/js/meus_planos.js').get_data(as_text=True)
+    assert 'function linhaDoTempo(p)' in js and 'function textoPrazo(prazo)' in js
+    assert 'id="prazo"' in c.get('/meus-planos', headers=FULANO).get_data(as_text=True)
+
+
+def test_coordenacao_mostra_tempo_na_etapa_e_prazo_encerrado(app):
+    c, s, _ = app
+    dar_disciplina(c, 'fulano@ifc.edu.br')
+    # Publicado há tempo e com o prazo já vencido: parado e atrasado
+    s.disciplinas.ofertas.alterar_planejamento('CC', '2026.2', publicado_em='2026-01-05T10:00:00', prazo='2026-02-01')
+    html = c.get('/coordenacao?curso=CC&periodo=2026.2', headers=COORD).get_data(as_text=True)
+    assert '<th>Na etapa há</th>' in html and 'class="dias parado"' in html and 'Prazo encerrado' in html
+    assert '1 parado há 7 dias ou mais' in html and '1 sem plano após o prazo' in html
+    assert 'ordem=parado' in html
+    html = c.get('/coordenacao?curso=CC&periodo=2026.2&ordem=parado', headers=COORD).get_data(as_text=True)
+    assert 'Há mais tempo na mesma etapa primeiro' in html

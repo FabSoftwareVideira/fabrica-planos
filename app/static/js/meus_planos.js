@@ -36,7 +36,50 @@ function situacao(p) {
   const detalhe = p.status === 'OK' ? 'A avaliação automática não apontou ajustes.'
     : p.status === 'ERRO' || !p.problemas.length ? p.obs
     : 'Verificar: ' + p.problemas.join(', ') + '.';
-  return [selo(p.status, CORES[p.status] || '#c51d1d'), detalhe + ' Aguardando a revisão da coordenação/NDE.'];
+  return [selo(p.status, CORES[p.status] || '#c51d1d'), detalhe + ' Aguardando o parecer do núcleo docente (NDE/NDB).'];
+}
+
+// Linha do tempo do plano: onde ele está no caminho até a assinatura e o próximo passo (p.fluxo vem do servidor,
+// a mesma etapa da Visão da coordenação)
+const PASSOS = ['Envio', 'Avaliação automática', 'Revisão do núcleo docente', 'Aprovação', 'Assinatura'];
+const POSICAO = { aguardando_envio: 0, na_ia: 1, aguardando_revisao: 2, ajustes: 2, aprovado: 4, assinado: 5 };
+const PROXIMO = {
+  aguardando_envio: 'Próximo passo: você envia o PDF do plano gerado no SIGAA.',
+  na_ia: 'Próximo passo: a avaliação automática (leva cerca de um minuto por plano).',
+  aguardando_revisao: 'Próximo passo: um membro do núcleo docente (NDE/NDB) dá o parecer, e você recebe um e-mail.',
+  ajustes: 'Próximo passo: você corrige o plano no SIGAA e envia uma nova versão.',
+  aprovado: 'Próximo passo: você assina o plano com a sua conta gov.br.',
+  assinado: 'Concluído: o plano está assinado e publicado na Transparência.',
+};
+function linhaDoTempo(p) {
+  const pos = POSICAO[p.fluxo] ?? 0;
+  const div = el('div', 'fluxo');
+  const ol = el('ol', 'passos-fluxo'); ol.setAttribute('aria-label', 'Andamento do plano');
+  PASSOS.forEach((nome, i) => {
+    const feito = i < pos, atual = i === pos;
+    const ajustes = atual && p.fluxo === 'ajustes';
+    const li = el('li', feito ? 'feito' : atual ? 'atual' + (ajustes ? ' ajustes' : '') : '');
+    const rotulo = ajustes ? 'Ajustes solicitados' : nome;
+    li.append(el('span', 'ponto'), el('span', 'rotulo', rotulo));
+    if (atual) li.setAttribute('aria-current', 'step');
+    li.title = (feito ? 'Concluído: ' : atual ? 'Agora: ' : 'Depois: ') + rotulo;
+    ol.append(li);
+  });
+  div.append(ol, el('p', 'proximo', PROXIMO[p.fluxo] || ''));
+  return div;
+}
+
+// Prazo de envio do período ('AAAA-MM-DD'): dias que faltam (negativo: encerrado)
+function diasAte(iso) {
+  const [a, m, d] = iso.split('-').map(Number);
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  return Math.round((new Date(a, m - 1, d) - hoje) / 86400000);
+}
+function dataBr(iso) { const [a, m, d] = iso.split('-'); return `${d}/${m}/${a}`; }
+function textoPrazo(prazo) {
+  const n = diasAte(prazo);
+  const quando = n > 1 ? `faltam ${n} dias` : n === 1 ? 'falta 1 dia' : n === 0 ? 'termina hoje' : `encerrado há ${-n} dia${n < -1 ? 's' : ''}`;
+  return `Prazo para enviar os planos: ${dataBr(prazo)} (${quando})`;
 }
 
 // Etapa do plano, para os filtros: o que o professor precisa fazer, o que espera os outros e o que acabou
@@ -71,6 +114,9 @@ function item(p) {
     const alerta = el('span', 'alerta'); alerta.title = 'Há um aviso sobre este plano: abra para ver';
     alerta.append(icone('exclamation-triangle')); acoes.append(alerta);
   }
+  if (!p.tem_plano && p.prazo && diasAte(p.prazo) < 0) {  // sem plano e o prazo já passou
+    const atrasado = el('span', 'atrasado', 'Prazo encerrado'); atrasado.title = textoPrazo(p.prazo); acoes.append(atrasado);
+  }
   acoes.append(marca, acaoPrincipal(p));
   linha.append(abrir, acoes);
 
@@ -86,7 +132,7 @@ function item(p) {
   }
   if (p.versoes.length) corpo.append(detalhes(p));
   li.classList.toggle('aberta', aberto);
-  li.append(linha, corpo);
+  li.append(linha, linhaDoTempo(p), corpo);
   return li;
 }
 
@@ -379,6 +425,16 @@ function desenhar() {
   if (n(p => p.pode_assinar && !p.assinatura)) partes.push(`${n(p => p.pode_assinar && !p.assinatura)} para assinar`);
   if (n(p => p.assinatura)) partes.push(`${n(p => p.assinatura)} assinado${n(p => p.assinatura) > 1 ? 's' : ''}`);
   $('resumo').textContent = partes.join(' · ');
+  // Prazo do período: destaque quando falta pouco (até 7 dias) ou já passou e ainda há plano por enviar
+  const prazo = (doPeriodo.find(p => p.prazo) || {}).prazo;
+  const caixa = $('prazo');
+  caixa.hidden = !prazo;
+  if (prazo) {
+    const n = diasAte(prazo), falta = doPeriodo.some(p => !p.tem_plano);
+    caixa.className = 'prazo-periodo' + (falta && n < 0 ? ' encerrado' : falta && n <= 7 ? ' perto' : '');
+    caixa.replaceChildren(icone(falta && n < 0 ? 'exclamation-triangle' : 'calendar-alt'), ' ' + textoPrazo(prazo)
+      + (falta ? '' : ' · todos os planos enviados'));
+  }
 }
 
 // A barra de status (status.js) chama ao fim de uma avaliação: só atualiza a lista, sem sair da página.

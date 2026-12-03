@@ -5,7 +5,7 @@ import os
 from flask import Blueprint, render_template, request, send_file
 
 from ..avaliacao import pipeline
-from ..paginas import meus_planos
+from ..paginas import coordenacao, meus_planos
 from ..servicos import assinatura, assinatura_api, revisao
 from ..servicos.planos import NaoEncontrado, Ocupado, Proibido, Protegido, Recusado, versao_protegida
 from .comum import email, json_, nome_exibido as nome_usuario, ocupado, servicos, texto
@@ -75,6 +75,9 @@ def listar():
     nomes = [p['nome'] for p in planos]
     versoes = s.planos.versoes.de_varios(nomes) if s.planos.versoes else {}
     ultimos = s.planos.versoes.ultimos_numeros(nomes) if s.planos.versoes else {}
+    # Prazo de envio de cada período (o planejamento do curso guarda a data limite que a coordenação informou)
+    siglas = {o['id']: o['curso'] for o in s.disciplinas.ofertas.listar(docente=_dono())}
+    prazos = {(p['curso'], p['periodo']): p.get('prazo') for p in s.disciplinas.ofertas.planejamentos()}
     for plano in planos:  # parecer da coordenação/NDE/NDB, que vale sobre a avaliação da IA
         plano['revisao'] = revisao.resumo(vigentes.get(plano['nome']))
         # Aprovado na revisão: o professor assina pelo gov.br e envia o PDF assinado
@@ -85,6 +88,11 @@ def listar():
         for v in plano['versoes']:  # aprovada e assinada: fica guardada
             v['protegida'] = versao_protegida(v)
         plano['versao'] = ultimos.get(plano['nome'], 0) + 1 if plano['tem_plano'] else None
+        plano['prazo'] = prazos.get((siglas.get(plano['oferta_id']), plano['periodo'])) or ''
+        # Etapa no fluxo (a mesma da Visão da coordenação), para a linha do tempo da disciplina
+        plano['fluxo'] = coordenacao.etapa(
+            True, plano['tem_plano'], plano['situacao'] in ('na_fila', 'validando', 'aguardando'),
+            {} if plano['situacao'] == 'avaliado' else None, plano['revisao'], plano['assinatura'])
     return json_({'planos': planos})
 
 

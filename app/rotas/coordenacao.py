@@ -71,6 +71,8 @@ def pagina():
     ofertas = s.disciplinas.ofertas.listar(curso=curso, periodo=periodo) if periodo else []
     nomes = {n['email']: n['nome'] for n in s.disciplinas.nomes({e for o in ofertas for e in o['docentes']})}
     planos = []
+    plan = planejamentos.get(periodo) or {}
+    publicado_em, prazo_periodo = plan.get('publicado_em') or '', plan.get('prazo') or ''
 
     def revisor(d):
         if not d:
@@ -84,14 +86,16 @@ def pagina():
         assinatura = (rev or {}).get('assinatura')
         linha = linhas_por.get(arquivo) if tem_pdf else None
         d = designacoes.get(arquivo) if tem_pdf else None
-        datas = [x for x in (o.get('enviado_em') if tem_pdf else None, (rev or {}).get('revisado_em'),
-                             (assinatura or {}).get('assinado_em')) if x]
+        etapa = coordenacao.etapa(bool(o['docentes']), tem_pdf, arquivo in na_ia, linha, rev, assinatura)
+        # Desde quando está na etapa: publicação (sem envio), envio (IA), aviso ao revisor (parecer) ou parecer
+        desde = {'sem_docente': publicado_em, 'aguardando_envio': publicado_em, 'na_ia': o.get('enviado_em'),
+                 'aguardando_revisao': (d or {}).get('avisado_em') or o.get('enviado_em'),
+                 'ajustes': (rev or {}).get('revisado_em'), 'aprovado': (rev or {}).get('revisado_em')}.get(etapa) or ''
         planos.append(coordenacao.linha_plano(
             arquivo=arquivo, disciplina=f"{o['nome']} · Turma {o['turma']}", codigo=o['codigo'], fase=o['fase'],
             docentes=[nomes.get(e, e) for e in o['docentes']],
-            etapa_=coordenacao.etapa(bool(o['docentes']), tem_pdf, arquivo in na_ia, linha, rev, assinatura),
-            linha=linha, revisao=rev, assinatura=assinatura, designacao=d, revisor_nome=revisor(d),
-            revisavel=arquivo in revisaveis_, atualizado=max(datas) if datas else ''))
+            etapa_=etapa, linha=linha, revisao=rev, assinatura=assinatura, designacao=d, revisor_nome=revisor(d),
+            revisavel=arquivo in revisaveis_, desde=desde, prazo=prazo_periodo))
     com_oferta = {o['arquivo'] for o in ofertas}
     for nome, ident in idents.items():  # planos antigos, enviados sem disciplina
         if ident and ident['sigla_curso'] == curso and ident.get('periodo') == periodo and nome not in com_oferta \
@@ -103,9 +107,10 @@ def pagina():
                 codigo=ident['codigo'], fase=None, docentes=list(docentes_pdf.get(nome) or []),
                 etapa_=coordenacao.etapa(True, True, nome in na_ia, linha, rev, (rev or {}).get('assinatura')),
                 linha=linha, revisao=rev, assinatura=(rev or {}).get('assinatura'), designacao=d,
-                revisor_nome=revisor(d), revisavel=nome in revisaveis_, atualizado=(rev or {}).get('revisado_em') or ''))
+                revisor_nome=revisor(d), revisavel=nome in revisaveis_, desde=(rev or {}).get('revisado_em') or ''))
     filtro = request.args.get('etapa', '')
-    ctx.update(coordenacao.resumo(planos, filtro if filtro in coordenacao.ROTULOS else ''))
+    ctx.update(coordenacao.resumo(planos, filtro if filtro in coordenacao.ROTULOS else '',
+                                  'parado' if request.args.get('ordem') == 'parado' else ''))
     ctx['url_zip'], ctx['n_assinados'] = _zip_assinados(curso, periodo)
 
     # Quem coordena: troca de revisor, lembrete aos docentes e primeiros passos
@@ -162,9 +167,9 @@ def lembrete():
 
 AVISOS = {
     'revisor': ('success', 'check-circle', 'Revisor designado; ele recebeu um e-mail com o plano para revisar.'),
-    'revisor_invalido': ('danger', 'times-circle', 'Escolha um membro do colegiado que não seja docente da disciplina.'),
-    'adicionado': ('success', 'check-circle', 'Membro incluído no colegiado.'),
-    'ja_membro': ('info', 'info-circle', 'Esse e-mail já faz parte do colegiado.'),
+    'revisor_invalido': ('danger', 'times-circle', 'Escolha um membro do núcleo docente que não seja docente da disciplina.'),
+    'adicionado': ('success', 'check-circle', 'Membro incluído no núcleo docente.'),
+    'ja_membro': ('info', 'info-circle', 'Esse e-mail já faz parte do núcleo docente.'),
     'removido': ('success', 'check-circle', 'Membro retirado. Os planos que ele ainda não tinha começado a avaliar foram '
                                             'sorteados para outro membro; os que ele já começou continuam com ele até a '
                                             'aprovação (você pode trocar o revisor em Situação dos planos).'),
@@ -214,7 +219,7 @@ def alterar_colegiado():
     if not mesma_origem():
         return texto('Origem inválida', 403)
     if not _pode_gerenciar(curso):
-        return texto('Só a coordenação do curso (ou a administração) monta o colegiado dele.', 403)
+        return texto('Só a coordenação do curso (ou a administração) monta o núcleo docente dele.', 403)
     c = servicos().colegiado
     papel = request.form.get('papel') or None
     try:

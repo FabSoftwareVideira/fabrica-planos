@@ -139,3 +139,10 @@ h3{font-size:var(--font-size-scale-up-01);margin:0;display:flex;align-items:cent
 .texto-chave small{display:block;color:var(--gray-60);font-size:var(--font-size-scale-down-01);margin-top:2px}
 .acoes-emails{display:flex;flex-wrap:wrap;gap:var(--spacing-scale-base);justify-content:flex-end;margin-top:var(--spacing-scale-2x)}
 .lembrete-info{font-size:var(--font-size-scale-down-01);color:var(--gray-60);align-self:center}
+
+/* Tempo na etapa: parado há 7 dias ou mais e sem plano depois do prazo */
+.planos-coord .dias{white-space:nowrap;font-size:var(--font-size-scale-down-01);color:var(--gray-60)}
+.planos-coord .dias.parado{color:var(--texto-aviso);font-weight:var(--font-weight-semi-bold)}
+.planos-coord .atrasado{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:var(--surface-rounder-pill);
+  background:var(--danger-alternative,#fde8e8);color:var(--danger);font-size:var(--font-size-scale-down-02);font-weight:var(--font-weight-semi-bold);white-space:nowrap}
+.alerta-parados{color:var(--texto-aviso);font-weight:var(--font-weight-semi-bold)}

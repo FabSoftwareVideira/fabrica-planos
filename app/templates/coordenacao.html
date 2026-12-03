@@ -108,7 +108,9 @@
     <section class="br-card andamento" aria-labelledby="titulo-andamento">
       <div class="card-header">
         <h3 id="titulo-andamento"><i class="fas fa-tasks" aria-hidden="true"></i> Andamento</h3>
-        <p class="nota"><strong>{{ enviados }}</strong> de {{ total }} plano{{ 's' if total != 1 }} enviado{{ 's' if total != 1 }} ({{ pct_enviados }}%) · <strong>{{ assinados }}</strong> assinado{{ 's' if assinados != 1 }} ({{ pct_assinados }}%)</p>
+        <p class="nota"><strong>{{ enviados }}</strong> de {{ total }} plano{{ 's' if total != 1 }} enviado{{ 's' if total != 1 }} ({{ pct_enviados }}%) · <strong>{{ assinados }}</strong> assinado{{ 's' if assinados != 1 }} ({{ pct_assinados }}%){% if parados or atrasados %} ·
+          <a class="alerta-parados" href="/coordenacao?curso={{ curso }}&periodo={{ periodo }}&ordem=parado#planos"><i class="fas fa-hourglass-half" aria-hidden="true"></i>
+          {%- if parados %} {{ parados }} parado{{ 's' if parados != 1 }} há {{ limite_parado }} dias ou mais{% endif %}{% if parados and atrasados %} ·{% endif %}{% if atrasados %} {{ atrasados }} sem plano após o prazo{% endif %}</a>{% endif %}</p>
       </div>
       <div class="card-content">
         <div class="barra" role="img" aria-label="{% for e in etapas if e.n %}{{ e.rotulo }}: {{ e.n }}{{ '; ' if not loop.last }}{% endfor %}">
@@ -125,11 +127,11 @@
 
     <section class="br-card" id="planos">
       <div class="card-header"><h3><i class="fas fa-file-alt" aria-hidden="true"></i> Planos · {{ titulo_periodo }}{% if filtro %} · {{ etapas|selectattr('chave', 'equalto', filtro)|map(attribute='rotulo')|first }}{% endif %} <span class="contagem">{{ planos|length }}</span></h3>
-        <p class="nota">Primeiro o que pede ação: ajustes solicitados, planos aguardando parecer e disciplinas sem docente.</p></div>
+        <p class="nota">{% if ordem == 'parado' %}Há mais tempo na mesma etapa primeiro · <a href="/coordenacao?curso={{ curso }}&periodo={{ periodo }}{{ '&etapa=' ~ filtro if filtro }}#planos">ordenar pelo que pede ação</a>{% else %}Primeiro o que pede ação: ajustes solicitados, planos aguardando parecer e disciplinas sem docente · <a href="/coordenacao?curso={{ curso }}&periodo={{ periodo }}{{ '&etapa=' ~ filtro if filtro }}&ordem=parado#planos">ordenar pelos mais parados</a>{% endif %}</p></div>
       <div class="card-content tabela">
         {% if planos %}
         <table class="planos-coord">
-          <thead><tr><th>Disciplina</th><th>Docente(s)</th><th>Etapa</th><th>IA</th><th>Revisor</th><th>Atualizado</th><th><span class="sr-only">Ações</span></th></tr></thead>
+          <thead><tr><th>Disciplina</th><th>Docente(s)</th><th>Etapa</th><th>IA</th><th>Revisor</th><th>Na etapa há</th><th><span class="sr-only">Ações</span></th></tr></thead>
           <tbody>
             {% for p in planos %}
             <tr>
@@ -153,7 +155,8 @@
                 </form>
                 {% endif %}
               </td>
-              <td>{% if p.atualizado %}<span class="data">{{ p.atualizado|data_br }}</span>{% else %}<span class="nada">—</span>{% endif %}</td>
+              <td>{% if p.dias is not none %}<span class="dias{{ ' parado' if p.dias >= limite_parado }}" title="Nesta etapa desde {{ p.desde|data_br }}">{{ 'hoje' if p.dias == 0 else ('1 dia' if p.dias == 1 else p.dias ~ ' dias') }}</span>{% else %}<span class="nada">—</span>{% endif %}
+                {% if p.atrasado %}<span class="atrasado">Prazo encerrado</span>{% endif %}</td>
               <td class="acoes">
                 {% if p.url_revisar %}<a class="revisar" href="{{ p.url_revisar }}"><i class="fas fa-{{ 'edit' if p.revisao else 'user-check' }}" aria-hidden="true"></i> {{ 'Alterar parecer' if p.revisao else 'Revisar' }}</a>{% endif %}
                 {% if p.url_relatorio %}<a href="{{ p.url_relatorio }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Relatório</a>{% endif %}

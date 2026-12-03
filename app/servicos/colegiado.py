@@ -191,10 +191,10 @@ class Colegiado:
         """A coordenação escolhe o revisor do plano; ele é avisado se o plano ainda espera parecer."""
         oferta = self.disciplinas.do_arquivo(arquivo)
         if not oferta:
-            raise Invalido('Plano sem disciplina: não há colegiado para revisá-lo.')
+            raise Invalido('Plano sem disciplina: não há núcleo docente para revisá-lo.')
         email = (email or '').strip().lower()
         if email not in self.candidatos(arquivo, oferta['curso']):
-            raise Invalido('Escolha um membro do colegiado do curso que não seja docente da disciplina.')
+            raise Invalido('Escolha um membro do núcleo docente do curso que não seja docente da disciplina.')
         d = self.designacoes.obter(arquivo)
         if d and d['revisor_email'] == email:
             return d

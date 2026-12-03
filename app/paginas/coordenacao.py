@@ -1,3 +1,4 @@
+from datetime import date
 from urllib.parse import quote
 
 from ..armazenamento.csvsaida import CAMPOS_COLUNA
@@ -22,6 +23,9 @@ ORDEM = {'ajustes': 0, 'aguardando_revisao': 1, 'sem_docente': 2, 'aguardando_en
          'aprovado': 5, 'assinado': 6}
 
 
+PARADO = 7  # dias na mesma etapa a partir dos quais o plano aparece como parado
+
+
 def _pct(n, total):
     return round(n / total * 100) if total else 0
 
@@ -42,7 +46,9 @@ def etapa(tem_docente, tem_pdf, na_ia, linha, revisao, assinatura):
 
 
 def linha_plano(*, arquivo, disciplina, codigo, fase, docentes, etapa_, linha, revisao, assinatura, designacao,
-                revisor_nome, revisavel, atualizado):
+                revisor_nome, revisavel, desde='', prazo=''):
+    """`desde`: quando o plano entrou na etapa atual (para "parado há X dias"); `prazo`: data limite de envio
+    do período ('AAAA-MM-DD')."""
     relatorio = '/relatorio?arquivo=' + quote(arquivo) if arquivo and linha is not None else ''
     return {
         'arquivo': arquivo, 'disciplina': disciplina, 'codigo': codigo, 'fase': fase, 'docentes': docentes,
@@ -52,11 +58,21 @@ def linha_plano(*, arquivo, disciplina, codigo, fase, docentes, etapa_, linha, r
         # Campos que a IA (e as regras) não aprovaram: o que mais falta nos planos do curso
         'problemas': [rotulo for rotulo, _ in CAMPOS_COLUNA if linha and linha.get(rotulo) != 'OK'],
         'url_relatorio': relatorio, 'url_revisar': relatorio + '#revisao' if relatorio and revisavel else '',
-        'atualizado': atualizado,
+        'desde': desde, 'dias': _dias(desde) if etapa_ != 'assinado' else None,
+        # Sem plano depois da data limite
+        'atrasado': bool(prazo) and etapa_ in ('sem_docente', 'aguardando_envio') and date.today().isoformat() > prazo,
     }
 
 
-def resumo(planos, filtro=''):
+def _dias(desde):
+    try:
+        return (date.today() - date.fromisoformat(desde[:10])).days
+    except (TypeError, ValueError):
+        return None
+
+
+
+def resumo(planos, filtro='', ordem=''):
     """Contagens por etapa, andamento, o que mais falta e a tabela por docente."""
     total = len(planos)
     etapas = [{'chave': c, 'rotulo': r, 'cor': cor, 'n': n, 'pct': _pct(n, total)}
@@ -75,12 +91,17 @@ def resumo(planos, filtro=''):
                        for nome, dele in por_docente.items()),
                       key=lambda d: (-(d['sem_envio'] + d['ajustes']), d['nome']))
     visiveis = [p for p in planos if not filtro or p['etapa'] == filtro]
-    visiveis.sort(key=lambda p: (ORDEM[p['etapa']], p['fase'] or 99, p['disciplina']))
+    if ordem == 'parado':  # há mais tempo na mesma etapa primeiro
+        visiveis.sort(key=lambda p: (-(p['dias'] if p['dias'] is not None else -1), p['disciplina']))
+    else:
+        visiveis.sort(key=lambda p: (ORDEM[p['etapa']], p['fase'] or 99, p['disciplina']))
     assinados = sum(1 for p in planos if p['etapa'] == 'assinado')
     enviados = sum(1 for p in planos if p['etapa'] not in ('sem_docente', 'aguardando_envio'))
     return {'total': total, 'etapas': etapas, 'campos': campos, 'por_docente': docentes, 'planos': visiveis,
             'filtro': filtro, 'assinados': assinados, 'pct_assinados': _pct(assinados, total),
-            'enviados': enviados, 'pct_enviados': _pct(enviados, total)}
+            'enviados': enviados, 'pct_enviados': _pct(enviados, total), 'ordem': ordem,
+            'parados': sum(1 for p in planos if p['dias'] is not None and p['dias'] >= PARADO),
+            'atrasados': sum(1 for p in planos if p['atrasado']), 'limite_parado': PARADO}
 
 
 def primeiros_passos(curso, tipo, colegiado, n_membros, planejamentos):
@@ -128,7 +149,7 @@ def primeiros_passos(curso, tipo, colegiado, n_membros, planejamentos):
     enviados = publicado['enviados'] if publicado else 0
     passos.append({
         'titulo': 'Os docentes enviam os planos',
-        'texto': 'Cada docente envia o PDF do plano em Meus planos. A IA avalia, um membro do colegiado é sorteado e '
+        'texto': 'Cada docente envia o PDF do plano em Meus planos. A IA avalia, um membro do núcleo docente é sorteado e '
                  'recebe um e-mail para revisar; aprovado, o docente assina com o gov.br. Os planos aparecem aqui.',
         'feito': enviados > 0,
         'situacao': (f'{enviados} de {publicado["disciplinas"]} planos enviados' if publicado else
