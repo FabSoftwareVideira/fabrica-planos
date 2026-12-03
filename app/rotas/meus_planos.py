@@ -33,6 +33,12 @@ def pagina():
     ctx = meus_planos.contexto(email(), cfg.pdf_max_mb, cfg.assinatura_api_ativa,
                                homologacao=cfg.assinatura_ambiente == 'homologacao', nivel=nivel)
     ctx['tem_disciplinas'] = bool(s.disciplinas.do_professor(_dono()))
+    # Conta gov.br: o nível é conferido desde o primeiro acesso (só com a assinatura pelo gov.br de verdade)
+    verificavel = cfg.govbr_ativo and cfg.assinatura_api_ativa and cfg.assinatura_ambiente != 'simulada'
+    ctx['govbr_situacao'] = nivel if verificavel and email() else ''
+    ctx['govbr_nivel'] = s.usuarios.nivel_govbr(email()) if ctx['govbr_situacao'] == 'ok' else ''
+    ctx['govbr_vinculada'] = bool(email()) and s.usuarios.tem_govbr(email())
+    ctx['govbr_tentou'] = request.args.get('govbr') == 'conferido'
     ctx['colegiados'] = s.colegiado.colegiados_de(email()) if email() else []
     ctx.update(_avaliacoes(s, request.args.get('periodo', ''), ctx['destaques']))
     # Abas: "Meus planos" (como docente) e "Avaliar planos" (como membro do NDE/NDB), para quem é do núcleo docente

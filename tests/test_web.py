@@ -1586,6 +1586,10 @@ def test_conta_bronze_nao_chega_a_autorizacao_da_assinatura(fabrica, tmp_path, m
         return c.get('/assinatura/govbr/iniciar?arquivo=web.pdf', headers=dono)
     pagina = c.get('/meus-planos', headers=dono).get_data(as_text=True)
     assert 'ASSINATURA_NIVEL = "sem_nivel"' in pagina and 'aviso-bronze' not in pagina
+    # Desde o primeiro acesso: convida a conferir a conta gov.br, sem esperar a hora de assinar
+    assert 'Confira já a sua conta gov.br.' in pagina and 'nível prata ou ouro' in pagina
+    assert 'href="/conta/govbr/vincular?rd=/meus-planos%3Fgovbr%3Dconferido"' in pagina
+    assert 'não informou o nível' in c.get('/meus-planos?govbr=conferido', headers=dono).get_data(as_text=True)
     # Login alternativo (Google), nível desconhecido: "Assinar" pede o login gov.br e volta para assinar
     r = ir()
     assert r.status_code == 302
@@ -1602,12 +1606,13 @@ def test_conta_bronze_nao_chega_a_autorizacao_da_assinatura(fabrica, tmp_path, m
     pagina = c.get('/meus-planos', headers=dono).get_data(as_text=True)
     assert 'ASSINATURA_NIVEL = "bronze"' in pagina and 'aviso-bronze' in pagina
     assert 'É necessário possuir conta gov.br nível prata ou ouro para utilizar o serviço de assinatura.' in pagina
-    assert 'href="https://confiabilidades.acesso.gov.br/"' in pagina
+    assert 'href="https://confiabilidades.acesso.gov.br/"' in pagina and 'Confira já a sua conta gov.br.' not in pagina
     r = ir()
     assert r.status_code == 303 and _resultado(r)['assinatura'] == 'bronze'
 
     usuarios.definir_nivel_govbr('chave-cpf', 'ouro')
-    assert 'ASSINATURA_NIVEL = "ok"' in c.get('/meus-planos', headers=dono).get_data(as_text=True)
+    pagina = c.get('/meus-planos', headers=dono).get_data(as_text=True)
+    assert 'ASSINATURA_NIVEL = "ok"' in pagina and 'Sua conta gov.br é nível <strong>ouro</strong>' in pagina
     r = ir()
     assert r.status_code == 302 and r.headers['Location'].startswith('https://cas.staging.iti.br/oauth2.0/authorize?')
 

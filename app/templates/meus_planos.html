@@ -19,7 +19,6 @@
 <main id="main">
   <div class="container-lg py-4">
     {% include '_titulo_pagina.html' %}
-    {% if assinatura_api and assinatura_nivel == 'bronze' %}{% include '_aviso_bronze.html' %}{% endif %}
     {% if mostrar_abas %}
     {#- Abas: os planos da pessoa como docente e a participação dela como avaliadora (NDE/NDB) -#}
     <nav class="abas-meus" aria-label="Seções de Meus planos">
@@ -75,6 +74,7 @@
     </section>
     {% endif %}
     <div class="aba-docente"{% if aba != 'meus' %} hidden{% endif %}>
+    {% include '_aviso_govbr.html' %}
     {% if not tem_disciplinas %}
     {#- Professor sem disciplina vinculada: o que acontece até o plano ser assinado -#}
     <section class="br-card primeiros-passos" aria-labelledby="titulo-passos">

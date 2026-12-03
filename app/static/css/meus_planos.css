@@ -161,3 +161,7 @@ h2{font-size:var(--font-size-scale-up-02);margin:0}
 .prazo-periodo.encerrado{background:var(--danger-alternative,#fde8e8);color:var(--danger);font-weight:var(--font-weight-semi-bold)}
 .meus .atrasado{padding:2px 8px;border-radius:var(--surface-rounder-pill);background:var(--danger-alternative,#fde8e8);color:var(--danger);
   font-size:var(--font-size-scale-down-01);font-weight:var(--font-weight-semi-bold);white-space:nowrap}
+
+/* Conta gov.br conferida desde o primeiro acesso */
+.aviso-govbr .content{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-scale-base)}
+.govbr-ok{display:flex;align-items:center;gap:var(--spacing-scale-base);margin:0 0 var(--spacing-scale-2x);font-size:var(--font-size-scale-down-01);color:var(--texto-sucesso)}

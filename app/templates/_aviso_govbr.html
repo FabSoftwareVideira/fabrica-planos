@@ -1,0 +1,20 @@
+{#- Conta gov.br para assinar os planos, conferida desde o primeiro acesso a Meus planos (não só na hora de assinar).
+    Usa: govbr_situacao ('ok', 'bronze' ou 'sem_nivel', de assinatura_api.pode_assinar), govbr_nivel ('prata', 'ouro'
+    ou ''), govbr_vinculada e govbr_tentou (voltou agora do gov.br sem o nível). -#}
+{% if govbr_situacao == 'bronze' %}
+{% include '_aviso_bronze.html' %}
+{% elif govbr_situacao == 'sem_nivel' %}
+<div class="br-message info aviso-govbr" role="status">
+  <div class="icon"><i class="fas fa-id-card fa-lg" aria-hidden="true"></i></div>
+  <div class="content">
+    <span class="message-title">Confira já a sua conta gov.br.</span>
+    <span class="message-body">
+      {% if govbr_tentou %}O gov.br não informou o nível da sua conta. Tente de novo em instantes ou confira em <a href="https://confiabilidades.acesso.gov.br/" target="_blank" rel="noopener">confiabilidades.acesso.gov.br</a>.
+      {% else %}Depois de aprovado, cada plano é assinado com a sua conta gov.br, que precisa ser <strong>nível prata ou ouro</strong>. Verifique agora{{ ', vinculando a conta ao seu usuário' if not govbr_vinculada }}, para não ter surpresa na hora de assinar.{% endif %}
+    </span>
+    <a class="br-button secondary small" href="/conta/govbr/vincular?rd={{ '/meus-planos?govbr=conferido'|urlencode }}"><i class="fas fa-shield-alt" aria-hidden="true"></i> Verificar minha conta gov.br</a>
+  </div>
+</div>
+{% elif govbr_nivel %}
+<p class="govbr-ok"><i class="fas fa-check-circle" aria-hidden="true"></i> Sua conta gov.br é nível <strong>{{ govbr_nivel }}</strong>: pronta para assinar os planos aprovados.</p>
+{% endif %}
