@@ -18,7 +18,7 @@
   <div class="container-lg py-4">
     {% include '_titulo_pagina.html' %}
     {% if aviso %}{% set tipo, icone, texto_aviso = aviso %}
-    <div class="br-message {{ tipo }}" role="status">
+    <div class="br-message {{ tipo }}" role="{{ 'alert' if tipo == 'danger' else 'status' }}">
       <div class="icon"><i class="fas fa-{{ icone }} fa-lg" aria-hidden="true"></i></div>
       <div class="content"><span class="message-body">{{ texto_aviso }}</span></div>
     </div>

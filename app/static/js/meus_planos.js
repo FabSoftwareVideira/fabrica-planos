@@ -456,9 +456,11 @@ if ($('validar-meus')) $('validar-meus').onclick = validarMeus;
 
 async function carregar() {
   clearTimeout(timerLista);
+  $('lista').setAttribute('aria-busy', 'true');  // leitor de tela: a lista está sendo atualizada
   let r;
   try { r = await fetch('/meus-planos/lista'); }
   catch { timerLista = setTimeout(carregar, 10000); return; }
+  finally { $('lista').setAttribute('aria-busy', 'false'); }
   if (r.status === 401) { location.reload(); return; }  // sessão expirou: recarregar leva ao login
   ({ planos = [] } = await corpo(r));
   if (voltarPara) {  // de volta da assinatura: a disciplina aberta, no período dela

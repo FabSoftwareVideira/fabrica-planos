@@ -10,7 +10,7 @@
     <span class="message-title">Confira já a sua conta gov.br.</span>
     <span class="message-body">
       {% if govbr_tentou %}O gov.br não informou o nível da sua conta. Tente de novo em instantes ou confira em <a href="https://confiabilidades.acesso.gov.br/" target="_blank" rel="noopener">confiabilidades.acesso.gov.br</a>.
-      {% else %}Depois de aprovado, cada plano é assinado com a sua conta gov.br, que precisa ser <strong>nível prata ou ouro</strong>. Verifique agora{{ ', vinculando a conta ao seu usuário' if not govbr_vinculada }}, para não ter surpresa na hora de assinar.{% endif %}
+      {% else %}Depois de aprovado, cada plano é assinado com a sua conta gov.br, que precisa ser <strong>nível prata ou ouro</strong>{{ ajuda('nivel_govbr') }}. Verifique agora{{ ', vinculando a conta ao seu usuário' if not govbr_vinculada }}, para não ter surpresa na hora de assinar.{% endif %}
     </span>
     <a class="br-button secondary small" href="/conta/govbr/vincular?rd={{ '/meus-planos?govbr=conferido'|urlencode }}"><i class="fas fa-shield-alt" aria-hidden="true"></i> Verificar minha conta gov.br</a>
   </div>

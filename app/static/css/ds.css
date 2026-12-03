@@ -266,3 +266,31 @@ html.alto-contraste .aviso-assinatura,html.alto-contraste .assinado .fa-exclamat
 .passos-guia li.feito .situacao{color:var(--texto-sucesso)}
 .passos-guia .br-button{flex:none;align-self:center}
 @media (max-width:575px){.passos-guia li{flex-wrap:wrap}.passos-guia .br-button{margin-left:calc(32px + var(--spacing-scale-2x))}}
+
+/* Ajuda contextual: o "?" ao lado dos termos (paginas/comum.py: ajuda; static/js/ajuda.js) */
+.ajuda-termo{position:relative;display:inline-block;vertical-align:middle;margin-left:4px;font-size:var(--font-size-scale-base);
+  font-weight:var(--font-weight-regular);text-transform:none;letter-spacing:normal}
+.ajuda-botao{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:1px solid var(--interactive);
+  border-radius:50%;background:var(--background);color:var(--interactive);font:700 12px/1 var(--font-family-base,sans-serif);cursor:help}
+.ajuda-botao:hover,.ajuda-botao[aria-expanded="true"]{background:var(--interactive);color:var(--texto-sobre-interativo)}
+.ajuda-botao:focus-visible{outline:2px solid var(--focus-color,#c2850c);outline-offset:2px}
+.ajuda-balao{position:absolute;z-index:50;top:calc(100% + 6px);left:-8px;width:min(320px,calc(100vw - 32px));padding:var(--spacing-scale-base) var(--spacing-scale-2x);
+  border:1px solid var(--gray-20);border-radius:var(--surface-rounder-sm);background:var(--background);color:var(--gray-80);
+  box-shadow:0 4px 16px rgba(0,0,0,.18);font-size:var(--font-size-scale-down-01);line-height:1.45;text-align:left;white-space:normal}
+.ajuda-balao strong{display:block;margin-bottom:2px}
+@media (max-width:575px){.ajuda-balao{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto}}
+
+/* Avisos que recebem o foco depois de uma ação (leitor de tela) */
+.br-message:focus{outline:2px solid var(--focus-color,#c2850c);outline-offset:2px}
+
+/* Tour do primeiro acesso (janela com passos) */
+.tour{width:min(560px,calc(100vw - 32px));padding:0;border:0;border-radius:var(--surface-rounder-md,8px);background:var(--background);
+  color:var(--gray-80);box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.tour::backdrop{background:rgba(0,0,0,.5)}
+.tour-corpo{padding:var(--spacing-scale-3x)}
+.tour-passo h3{display:flex;align-items:center;gap:var(--spacing-scale-base);margin:0 0 var(--spacing-scale-base);font-size:var(--font-size-scale-up-01)}
+.tour-passo h3:focus{outline:none}
+.tour-passo p{margin:0 0 var(--spacing-scale-base);color:var(--gray-70)}
+.tour-rodape{display:flex;align-items:center;gap:var(--spacing-scale-base);padding:var(--spacing-scale-2x) var(--spacing-scale-3x);border-top:1px solid var(--gray-10)}
+.tour-contador{margin-right:auto;font-size:var(--font-size-scale-down-01);color:var(--gray-60)}
+.link-tour{display:flex;justify-content:flex-end;margin:calc(-1 * var(--spacing-scale-base)) 0 var(--spacing-scale-base)}

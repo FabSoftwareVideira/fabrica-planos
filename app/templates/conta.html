@@ -83,7 +83,7 @@
           {% if dados.govbr %}
           <dl>
             <div><dt>Situação</dt><dd>Vinculada em {{ dados.govbr.vinculado_em|data_br }}</dd></div>
-            <div><dt>Nível da conta</dt><dd>{% if dados.govbr.nivel %}<span class="nivel {{ dados.govbr.nivel }}">{{ niveis[dados.govbr.nivel] }}</span>{% if dados.govbr.nivel_em %} <span class="nota">(conferido em {{ dados.govbr.nivel_em|data_br }})</span>{% endif %}{% else %}Não informado{% endif %}</dd></div>
+            <div><dt>Nível da conta{{ ajuda('nivel_govbr') }}</dt><dd>{% if dados.govbr.nivel %}<span class="nivel {{ dados.govbr.nivel }}">{{ niveis[dados.govbr.nivel] }}</span>{% if dados.govbr.nivel_em %} <span class="nota">(conferido em {{ dados.govbr.nivel_em|data_br }})</span>{% endif %}{% else %}Não informado{% endif %}</dd></div>
           </dl>
           {% if dados.govbr.nivel == 'bronze' %}{% include '_aviso_bronze.html' %}{% endif %}
           <p class="nota">Com a conta vinculada, você entra pelo gov.br mesmo que o e-mail dela seja pessoal. Assinar os planos exige conta nível prata ou ouro.</p>

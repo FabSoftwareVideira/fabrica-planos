@@ -20,7 +20,7 @@
   <div class="container-lg py-4">
     {% include '_titulo_pagina.html' %}
     {% if aviso %}{% set tipo, icone, texto_aviso = aviso %}
-    <div class="br-message {{ tipo }}" role="status">
+    <div class="br-message {{ tipo }}" role="{{ 'alert' if tipo == 'danger' else 'status' }}">
       <div class="icon"><i class="fas fa-{{ icone }} fa-lg" aria-hidden="true"></i></div>
       <div class="content"><span class="message-body">{{ texto_aviso }}</span></div>
     </div>
@@ -42,7 +42,7 @@
         {% elif lembrete.hoje %}
         <button class="br-button primary small" type="button" disabled title="O limite é um lembrete por dia em cada período"><i class="fas fa-check" aria-hidden="true"></i> Lembrete enviado hoje às {{ lembrete.hoje.enviado_em[11:16] }}</button>
         {% else %}
-        <button class="br-button primary small" type="button" onclick="document.getElementById('lembrete').showModal()"><i class="fas fa-paper-plane" aria-hidden="true"></i> Lembrar quem não enviou ({{ lembrete.destinatarios|length }})</button>
+        <button class="br-button primary small" type="button" data-abrir="lembrete" aria-haspopup="dialog"><i class="fas fa-paper-plane" aria-hidden="true"></i> Lembrar quem não enviou ({{ lembrete.destinatarios|length }})</button>
         {% endif %}
         {% if lembrete.ultimo and not lembrete.hoje %}<span class="lembrete-info">Último lembrete: {{ lembrete.ultimo.enviado_em|data_br }}</span>{% endif %}
         {% endif %}
@@ -107,7 +107,7 @@
     {# Andamento: cada disciplina numa etapa; os cartões filtram a tabela #}
     <section class="br-card andamento" aria-labelledby="titulo-andamento">
       <div class="card-header">
-        <h3 id="titulo-andamento"><i class="fas fa-tasks" aria-hidden="true"></i> Andamento</h3>
+        <h3 id="titulo-andamento"><i class="fas fa-tasks" aria-hidden="true"></i> Andamento{{ ajuda('etapas') }}</h3>
         <p class="nota"><strong>{{ enviados }}</strong> de {{ total }} plano{{ 's' if total != 1 }} enviado{{ 's' if total != 1 }} ({{ pct_enviados }}%) · <strong>{{ assinados }}</strong> assinado{{ 's' if assinados != 1 }} ({{ pct_assinados }}%){% if parados or atrasados %} ·
           <a class="alerta-parados" href="/coordenacao?curso={{ curso }}&periodo={{ periodo }}&ordem=parado#planos"><i class="fas fa-hourglass-half" aria-hidden="true"></i>
           {%- if parados %} {{ parados }} parado{{ 's' if parados != 1 }} há {{ limite_parado }} dias ou mais{% endif %}{% if parados and atrasados %} ·{% endif %}{% if atrasados %} {{ atrasados }} sem plano após o prazo{% endif %}</a>{% endif %}</p>
@@ -131,7 +131,7 @@
       <div class="card-content tabela">
         {% if planos %}
         <table class="planos-coord">
-          <thead><tr><th>Disciplina</th><th>Docente(s)</th><th>Etapa</th><th>IA</th><th>Revisor</th><th>Na etapa há</th><th><span class="sr-only">Ações</span></th></tr></thead>
+          <thead><tr><th>Disciplina</th><th>Docente(s)</th><th>Etapa</th><th>IA{{ ajuda('status_ia') }}</th><th>Revisor{{ ajuda('nucleo') }}</th><th>Na etapa há</th><th><span class="sr-only">Ações</span></th></tr></thead>
           <tbody>
             {% for p in planos %}
             <tr>
@@ -229,7 +229,7 @@
             <ul>{% for d in lembrete.destinatarios %}<li><strong>{{ d.nome }}</strong>: {{ d.disciplinas|join(', ') }}</li>{% endfor %}</ul>
           </details>
           <div class="br-input"><label for="lembrete-prazo">Data limite para o envio</label>
-            <input id="lembrete-prazo" name="prazo" type="date" value="{{ lembrete.prazo }}"></div>
+            <input id="lembrete-prazo" name="prazo" type="date" value="{{ lembrete.prazo }}" autofocus></div>
           <div class="br-input"><label for="lembrete-assunto">Assunto</label>
             <input id="lembrete-assunto" name="assunto" type="text" required maxlength="200" value="{{ lembrete.assunto }}"></div>
           <div class="br-textarea"><label for="lembrete-mensagem">Mensagem</label>
@@ -237,7 +237,7 @@
           <p class="nota">Trocados para cada docente: {{ lembrete.campos }}. O e-mail sai marcado como mensagem automática.</p>
         </div>
         <div class="br-modal-footer">
-          <button class="br-button secondary" type="button" onclick="this.closest('dialog').close()">Cancelar</button>
+          <button class="br-button secondary" type="button" data-fechar>Cancelar</button>
           <button class="br-button primary" type="submit"><i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar lembrete</button>
         </div>
       </form>

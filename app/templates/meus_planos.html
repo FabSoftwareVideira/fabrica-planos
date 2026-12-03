@@ -19,6 +19,7 @@
 <main id="main">
   <div class="container-lg py-4">
     {% include '_titulo_pagina.html' %}
+    <p class="link-tour"><button type="button" class="br-button secondary small" data-abrir="tour"><i class="fas fa-question-circle" aria-hidden="true"></i> Como funciona</button></p>
     {% if mostrar_abas %}
     {#- Abas: os planos da pessoa como docente e a participação dela como avaliadora (NDE/NDB) -#}
     <nav class="abas-meus" aria-label="Seções de Meus planos">
@@ -34,7 +35,7 @@
           {% if colegiados %}{% for c in colegiados %}{{ c.papel }} de {{ c.nome_curso }}{{ ', ' if not loop.last }}{% endfor %}{% else %}Planos que você avaliou{% endif %}</h2>
         {% if colegiados %}<p>Você faz parte do núcleo docente que revisa os planos de ensino do curso. Quando a IA terminar de avaliar um plano, você pode ser <strong>sorteado(a)</strong> para revisá-lo: vai receber um e-mail com o link e o plano aparece aqui. O docente só assina depois da sua aprovação.</p>{% endif %}
 
-        <h3>Aguardando o seu parecer <span class="contagem">{{ pendentes|length }}</span></h3>
+        <h3>Aguardando o seu parecer <span class="contagem">{{ pendentes|length }}</span>{{ ajuda('nucleo') }}</h3>
         {% if pendentes %}
         <ul class="para-revisar">
           {% for p in pendentes %}
@@ -49,7 +50,7 @@
 
         {% if periodos_avaliados %}
         <div class="cab-avaliados">
-          <h3>Avaliados por você <span class="contagem">{{ avaliados|length }}</span></h3>
+          <h3>Avaliados por você <span class="contagem">{{ avaliados|length }}</span>{{ ajuda('parecer') }}</h3>
           <form method="get" action="/meus-planos" class="periodo-avaliados">
             <input type="hidden" name="aba" value="avaliar">
             <label for="periodo-avaliados">Período</label>
@@ -87,9 +88,9 @@
             <p class="situacao"><span class="sr-only">Pendente: </span>Nenhuma disciplina vinculada a você ainda. Se você leciona neste período, fale com a coordenação do curso.</p></div></li>
           <li><span class="marca" aria-hidden="true">2</span><div class="passo-corpo"><strong>Você envia o PDF do plano</strong>
             <p>Gere o plano de cada disciplina no SIGAA e envie o PDF aqui, em Meus planos.</p></div></li>
-          <li><span class="marca" aria-hidden="true">3</span><div class="passo-corpo"><strong>A IA avalia e um membro do NDE/NDB revisa</strong>
+          <li><span class="marca" aria-hidden="true">3</span><div class="passo-corpo"><strong>A IA avalia e um membro do NDE/NDB revisa</strong>{{ ajuda('nucleo') }}
             <p>A avaliação automática confere cada seção do plano. Depois, um membro do núcleo docente do curso (NDE, na graduação; NDB, nos cursos integrados) dá o parecer, e você recebe um e-mail: aprovado ou com ajustes (para enviar uma nova versão).</p></div></li>
-          <li><span class="marca" aria-hidden="true">4</span><div class="passo-corpo"><strong>Você assina com o gov.br</strong>
+          <li><span class="marca" aria-hidden="true">4</span><div class="passo-corpo"><strong>Você assina com o gov.br</strong>{{ ajuda('nivel_govbr') }}
             <p>Aprovado, o plano é assinado com a sua conta gov.br (nível prata ou ouro) e fica público na Transparência.</p></div></li>
         </ol>
       </div>
@@ -97,12 +98,12 @@
     {% endif %}
     <section class="br-card"{% if not tem_disciplinas %} hidden{% endif %}>
       <div class="card-header cab-meus">
-        <h2>Minhas disciplinas</h2>
+        <h2>Minhas disciplinas{{ ajuda('etapas') }}</h2>
         <div class="seletor-periodo" id="periodos" role="tablist" aria-label="Período letivo"></div>
       </div>
       <div class="card-content">
         <p class="prazo-periodo" id="prazo" role="status" hidden></p>
-        <p class="resumo-periodo" id="resumo"></p>
+        <p class="resumo-periodo" id="resumo" aria-live="polite"></p>
         <p class="msg" id="envio-msg" role="status" hidden></p>
         <div class="filtros" id="filtros" hidden>
           <div class="etapas" id="etapas" role="group" aria-label="Mostrar as disciplinas"></div>
@@ -111,7 +112,7 @@
             <input type="search" id="busca" placeholder="Buscar disciplina ou código" aria-label="Buscar disciplina ou código">
           </label>
         </div>
-        <ul class="meus" id="lista"><li><span class="msg">Carregando…</span></li></ul>
+        <ul class="meus" id="lista" aria-label="Minhas disciplinas" aria-busy="true"><li><span class="msg">Carregando…</span></li></ul>
         <details class="ajuda-envio">
           <summary>Como enviar e corrigir o plano</summary>
           <p>Envie o PDF do plano gerado pelo SIGAA em cada disciplina (com texto selecionável, até {{ max_mb }} MB; o nome do arquivo não importa). Ele é a entrega do plano ao NDE, e a avaliação automática começa logo em seguida. Para corrigir, gere o PDF de novo no SIGAA e use <strong>Enviar nova versão</strong>, mesmo que o plano já esteja assinado: a versão anterior fica guardada no histórico, e a nova passa outra vez pela avaliação, pela revisão e pela assinatura.</p>
@@ -119,6 +120,36 @@
       </div>
     </section>
     </div>
+    {#- Tour do primeiro acesso: abre sozinho uma vez por navegador (static/js/ajuda.js); "Como funciona" reabre -#}
+    <dialog id="tour" class="tour" data-tour="meus-planos" aria-labelledby="tour-titulo">
+      <div class="tour-corpo">
+        <p class="sr-only" id="tour-titulo">Como funciona o sistema de planos de ensino</p>
+        <section class="tour-passo"><h3><i class="fas fa-folder-open" aria-hidden="true"></i> Bem-vindo(a) a Meus planos</h3>
+          <p>Aqui aparecem as disciplinas em que a coordenação do curso vinculou você como docente, separadas por período. Sem disciplina vinculada, a página mostra os primeiros passos.</p></section>
+        <section class="tour-passo" hidden><h3><i class="fas fa-upload" aria-hidden="true"></i> Envie o PDF de cada disciplina</h3>
+          <p>Gere o plano no SIGAA e envie o PDF pelo botão <strong>Enviar plano</strong>. Para corrigir depois, use <strong>Enviar nova versão</strong>: a anterior fica no histórico.</p></section>
+        <section class="tour-passo" hidden><h3><i class="fas fa-stream" aria-hidden="true"></i> Acompanhe pela linha do tempo</h3>
+          <p>Cada disciplina mostra a etapa em que o plano está (envio, avaliação automática, revisão do núcleo docente, aprovação e assinatura) e o próximo passo. Você recebe um e-mail a cada parecer.</p></section>
+        <section class="tour-passo" hidden><h3><i class="fas fa-signature" aria-hidden="true"></i> Assine com o gov.br</h3>
+          <p>Aprovado, o plano é assinado com a sua conta gov.br, que precisa ser nível prata ou ouro. Confira o nível da sua conta já: o aviso no alto da página mostra como.</p></section>
+        {% if colegiados %}
+        <section class="tour-passo" hidden><h3><i class="fas fa-user-check" aria-hidden="true"></i> Você também avalia planos</h3>
+          <p>Como membro do núcleo docente ({{ colegiados|map(attribute='papel')|unique|join('/') }}), você pode ser sorteado(a) para revisar planos do curso. Eles aparecem na aba <strong>Avaliar planos</strong>, e você recebe um e-mail com o link.</p></section>
+        {% endif %}
+        {% if usuario_coordenacao %}
+        <section class="tour-passo" hidden><h3><i class="fas fa-chart-pie" aria-hidden="true"></i> Coordenação</h3>
+          <p>No menu <strong>Coordenação</strong>, você planeja as disciplinas do período, monta o núcleo docente (NDE/NDB), acompanha cada plano por etapa e lembra quem ainda não enviou.</p></section>
+        {% endif %}
+        <section class="tour-passo" hidden><h3><i class="fas fa-question-circle" aria-hidden="true"></i> Ajuda sempre à mão</h3>
+          <p>Os botões <span class="ajuda-botao" aria-hidden="true">?</span> ao lado dos termos explicam o que eles significam. O <strong>alto contraste</strong> fica na barra do topo. Para ver este tour de novo, use <strong>Como funciona</strong>.</p></section>
+      </div>
+      <div class="tour-rodape">
+        <span class="tour-contador" aria-live="polite"></span>
+        <button type="button" class="br-button secondary small" data-fechar>Pular</button>
+        <button type="button" class="br-button secondary small" data-tour-anterior>Anterior</button>
+        <button type="button" class="br-button primary small" data-tour-proximo autofocus>Próximo</button>
+      </div>
+    </dialog>
   </div>
 </main>
 

@@ -50,7 +50,7 @@
     {% with titulo_secundario=true %}{% include '_titulo_pagina.html' %}{% endwith %}
     <h1>{{ nome.removesuffix('.pdf') }}</h1>
     <div class="meta">
-      <span>{{ tag_status(revisao.status if revisao else linha['Status Geral']) }}{% if revisao %} <span class="ia">IA: {{ linha['Status Geral'] }}</span>{% endif %}</span>
+      <span>{{ tag_status(revisao.status if revisao else linha['Status Geral']) }}{% if revisao %} <span class="ia">IA: {{ linha['Status Geral'] }}</span>{% endif %}{{ ajuda('status_ia') }}</span>
       <span><i class="fas fa-clock" aria-hidden="true"></i> Validado em {{ linha['Data Validação'] }}</span>
       {% if det and det.modelo %}<span><i class="fas fa-robot" aria-hidden="true"></i> Modelo {{ det.modelo }}</span>{% endif %}
       {% if url_pdf %}
@@ -78,10 +78,10 @@
       <div class="lado-parecer">
     {% endif %}
     <section class="br-card revisao" id="revisao">
-      <div class="card-header"><h2><i class="fas fa-user-check" aria-hidden="true"></i> Revisão da coordenação / NDE / NDB</h2></div>
+      <div class="card-header"><h2><i class="fas fa-user-check" aria-hidden="true"></i> Revisão da coordenação / NDE / NDB{{ ajuda('parecer') }}</h2></div>
       <div class="card-content">
         {% if aviso_revisao %}{% set tipo, icone, texto_aviso = aviso_revisao %}
-        <div class="br-message {{ tipo }}" role="status">
+        <div class="br-message {{ tipo }}" role="{{ 'alert' if tipo == 'danger' else 'status' }}">
           <div class="icon"><i class="fas fa-{{ icone }} fa-lg" aria-hidden="true"></i></div>
           <div class="content"><span class="message-body">{{ texto_aviso }}</span></div>
         </div>

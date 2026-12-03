@@ -2,7 +2,7 @@
 
 // Atalhos: Esc volta ao dashboard, ← e → passam para o plano anterior/próximo.
 document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;  // Esc que fechou uma ajuda não volta
   if (e.target.closest('input,textarea,select')) return;
   const a = document.querySelector('.nav a[data-tecla="' + e.key + '"]');
   if (a) location.href = a.href;

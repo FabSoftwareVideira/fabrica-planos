@@ -3,6 +3,7 @@ import os
 from datetime import datetime
 
 from flask import current_app, url_for
+from markupsafe import Markup, escape
 
 from .. import versao
 
@@ -76,9 +77,46 @@ def rotulo_fase(fase, tipo='semestral'):
     return f'{fase}º ano' if tipo == 'anual' else f'{fase}ª fase'
 
 
+# Glossário da ajuda contextual: o "?" ao lado dos termos (ajuda('chave') nos templates)
+GLOSSARIO = {
+    'nucleo': ('Núcleo docente (NDE/NDB)',
+               'Grupo de professores que revisa os planos de ensino do curso: o NDE (Núcleo Docente Estruturante) nos '
+               'cursos de graduação e o NDB (Núcleo Docente Básico) nos cursos técnicos integrados. Cada plano é '
+               'sorteado para um membro, que dá o parecer.'),
+    'status_ia': ('Avaliação automática (IA)',
+                  'A IA confere cada seção do plano: OK (atende), PENDENTE ou INCOMPLETO (falta algo), REPROVADO ou '
+                  'AUSENTE (seção sem conteúdo) e ERRO (não foi possível avaliar). É só uma triagem: quem decide é o '
+                  'parecer do núcleo docente.'),
+    'nivel_govbr': ('Nível da conta gov.br',
+                    'A conta gov.br é bronze, prata ou ouro, conforme a forma como a identidade foi validada. Para assinar '
+                    'documentos, é preciso prata ou ouro. Dá para subir de nível em confiabilidades.acesso.gov.br, por '
+                    'exemplo validando pelo aplicativo do banco ou pela biometria.'),
+    'parecer': ('Parecer',
+                'A decisão do revisor do núcleo docente sobre o plano: Aprovado (o docente assina com o gov.br), Ajustes '
+                'necessários (o docente corrige e envia uma nova versão) ou Reprovado.'),
+    'etapas': ('Etapas do plano',
+               'Envio do PDF, avaliação automática, revisão do núcleo docente, aprovação e assinatura com o gov.br. Com '
+               'ajustes pedidos, o plano volta ao docente, que envia uma nova versão.'),
+    'versao': ('Versão do plano',
+               'Cada PDF enviado é uma nova versão. As anteriores ficam no histórico, com o parecer e a assinatura que '
+               'tiveram; as aprovadas e assinadas não podem ser excluídas.'),
+}
+
+
+def ajuda(chave):
+    """Botão "?" com a explicação do termo (abre e fecha com o clique ou o teclado; static/js/ajuda.js). Sem
+    JavaScript, a explicação fica no title."""
+    titulo, texto = GLOSSARIO[chave]
+    id_ = f'ajuda-{chave}-{os.urandom(3).hex()}'
+    return Markup(
+        f'<span class="ajuda-termo"><button type="button" class="ajuda-botao" aria-expanded="false" '
+        f'aria-controls="{id_}" aria-label="O que é: {escape(titulo)}" title="{escape(texto)}">?</button>'
+        f'<span class="ajuda-balao" id="{id_}" role="note" hidden><strong>{escape(titulo)}</strong> {escape(texto)}</span></span>')
+
+
 def registrar(app):
     app.jinja_env.globals.update(cor=cor, estatico=estatico, ano_atual=ano_atual, logo_ifc=logo_ifc,
-                            versao_sistema=versao.atual, rotulo_fase=rotulo_fase)
+                            versao_sistema=versao.atual, rotulo_fase=rotulo_fase, ajuda=ajuda)
     app.context_processor(_usuario)
     app.jinja_env.filters['data_br'] = data_br
     # Sem espaços e quebras sobrando em volta dos blocos {% ... %}

@@ -122,7 +122,7 @@ def test_fluxo_de_revisao_por_email(app):
 
     # 4. A coordenação troca o revisor; o novo é avisado e passa a ser o único do colegiado a revisar
     html = c.get('/coordenacao?curso=CC', headers=COORD).get_data(as_text=True)
-    assert '<th>Revisor</th>' in html and 'action="/coordenacao/revisor"' in html
+    assert '<th>Revisor<span class="ajuda-termo">' in html and 'action="/coordenacao/revisor"' in html
     assert 'value="fulano@ifc.edu.br"' not in html.split('action="/coordenacao/revisor"')[1]  # docente fica de fora
     r = c.post('/coordenacao/revisor', headers=COORD, data={'arquivo': nome, 'revisor': 'nde.b@ifc.edu.br'})
     assert 'aviso=revisor' in r.headers['Location'] and s.colegiado.revisor_designado(nome) == 'nde.b@ifc.edu.br'
