@@ -76,6 +76,9 @@ class Config:
     url_publica: str = ''
     # Lembrete automático ao revisor: plano esperando o parecer há este número de dias (de novo a cada intervalo)
     revisor_lembrete_dias: int = 3
+    # Limpeza diária da caixa de avisos (o sino): lidos há mais de X dias e qualquer um com mais de Y dias
+    avisos_lidos_dias: int = 180
+    avisos_max_dias: int = 365
     # Assinatura do plano pela API do gov.br (servicos/assinatura_api.py): credenciais próprias, separadas
     # das do login. 'simulada' (só desenvolvimento) assina com uma AC de teste local, sem o gov.br.
     assinatura_client_id: str = ''
@@ -151,6 +154,8 @@ def carregar():
         smtp_seguranca=(os.environ.get('SMTP_SEGURANCA') or 'starttls').strip().lower(),
         url_publica=os.environ.get('URL_PUBLICA', '').strip().rstrip('/'),
         revisor_lembrete_dias=max(1, int(os.environ.get('REVISOR_LEMBRETE_DIAS') or '3')),
+        avisos_lidos_dias=max(1, int(os.environ.get('AVISOS_LIDOS_DIAS') or '180')),
+        avisos_max_dias=max(1, int(os.environ.get('AVISOS_MAX_DIAS') or '365')),
         **_assinatura(),
     )
 

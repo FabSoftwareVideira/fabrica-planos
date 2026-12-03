@@ -349,8 +349,19 @@ class Colegiado:
             log.info('Lembrete aos revisores: %d plano(s) aguardando o parecer', lembrados)
         return lembrados
 
+    def limpar_avisos(self, agora=None):
+        """Limpeza diária da caixa de avisos (o sino): os lidos há mais de AVISOS_LIDOS_DIAS e qualquer um com mais
+        de AVISOS_MAX_DIAS. O histórico de avisos por plano (coordenação) não entra: é o registro do que foi enviado."""
+        if not self.caixa:
+            return 0
+        apagados = self.caixa.limpar(self.cfg.avisos_lidos_dias, self.cfg.avisos_max_dias, agora)
+        if apagados:
+            log.info('Caixa de avisos: %d aviso(s) antigo(s) apagado(s)', apagados)
+        return apagados
+
     def iniciar_agendador(self, hora=8):
-        """Uma vez por dia, na hora dada, lembra os revisores dos planos parados (thread em segundo plano)."""
+        """Uma vez por dia, na hora dada, lembra os revisores dos planos parados e limpa a caixa de avisos antiga
+        (thread em segundo plano)."""
         def rodar():
             while True:
                 agora = datetime.now()
@@ -362,5 +373,9 @@ class Colegiado:
                     self.lembrar_revisores()
                 except Exception:
                     log.exception('Falha no lembrete automático aos revisores')
+                try:
+                    self.limpar_avisos()
+                except Exception:
+                    log.exception('Falha na limpeza da caixa de avisos')
         threading.Thread(target=rodar, daemon=True).start()
 

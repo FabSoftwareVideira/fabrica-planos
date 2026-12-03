@@ -1,5 +1,5 @@
 import threading
-from datetime import datetime
+from datetime import datetime, timedelta
 
 # Central de notificações (o sino do cabeçalho): os avisos de cada pessoa dentro do sistema, na tabela
 # avisos_usuario. Todo aviso que o sistema manda por e-mail também entra aqui, sempre, mesmo com aquele e-mail
@@ -75,3 +75,13 @@ class CaixaAvisos:
         with self._trava, self._conexao() as con:
             return con.execute('UPDATE avisos_usuario SET lido_em = %s WHERE email = %s AND lido_em IS NULL',
                                (_agora(), email)).rowcount
+
+    def limpar(self, dias_lidos=180, dias_max=365, agora=None):
+        """Apaga os avisos lidos há mais de `dias_lidos` dias (contados da leitura) e qualquer aviso, mesmo não lido,
+        criado há mais de `dias_max` dias. Devolve quantos foram apagados."""
+        agora = agora or datetime.now()
+        limite_lidos = (agora - timedelta(days=dias_lidos)).isoformat(timespec='seconds')
+        limite_max = (agora - timedelta(days=dias_max)).isoformat(timespec='seconds')
+        with self._trava, self._conexao() as con:
+            return con.execute('DELETE FROM avisos_usuario WHERE (lido_em IS NOT NULL AND lido_em < %s) OR criado_em < %s',
+                               (limite_lidos, limite_max)).rowcount

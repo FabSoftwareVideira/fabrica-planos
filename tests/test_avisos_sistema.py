@@ -62,3 +62,27 @@ def test_email_desligado_ainda_avisa_no_sistema(fabrica):
     assert aviso['titulo'].startswith('Disciplinas de 1º semestre de 2027')
     [registro] = s.notificacoes.de_ofertas([o['id']])[o['id']]
     assert registro['situacao'] == 'desligado'  # o e-mail não saiu, e o histórico diz isso
+
+
+def test_limpeza_automatica_da_caixa(fabrica):
+    from datetime import datetime, timedelta
+    c, s = _publicar(fabrica)  # fulano tem um aviso (não lido)
+    s.caixa.criar(['fulano@ifc.edu.br'], 'parecer', 'Plano aprovado', '', '/meus-planos')
+    lido = s.caixa.da_pessoa('fulano@ifc.edu.br')[0]
+    s.caixa.marcar_lido(lido['id'], 'fulano@ifc.edu.br')
+    agora = datetime.now()
+    assert s.colegiado.limpar_avisos(agora + timedelta(days=100)) == 0  # nada antigo ainda
+    # Lidos há mais de 180 dias saem; o não lido fica
+    assert s.colegiado.limpar_avisos(agora + timedelta(days=200)) == 1
+    [restante] = s.caixa.da_pessoa('fulano@ifc.edu.br')
+    assert restante['lido_em'] is None
+    # Com mais de 365 dias, sai mesmo sem ter sido lido
+    assert s.colegiado.limpar_avisos(agora + timedelta(days=400)) == 1
+    assert s.caixa.da_pessoa('fulano@ifc.edu.br') == []
+
+
+def test_prazos_da_limpeza_vem_da_configuracao(fabrica):
+    from datetime import datetime, timedelta
+    c, s = _publicar(fabrica, avisos_lidos_dias=7, avisos_max_dias=30)
+    s.caixa.marcar_todos('fulano@ifc.edu.br')
+    assert s.colegiado.limpar_avisos(datetime.now() + timedelta(days=8)) == 1
