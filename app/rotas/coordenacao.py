@@ -11,7 +11,7 @@ from ..armazenamento.usuarios import PAPEIS_CURSO
 from ..paginas import coordenacao
 from ..paginas import meus_planos
 from ..armazenamento.config_emails import TIPOS as TIPOS_EMAIL
-from ..servicos.avisos import CAMPOS_LEMBRETE, Invalido as AvisoInvalido, LembreteDesligado, LembreteJaEnviado
+from ..servicos.avisos import CAMPOS_LEMBRETE, Invalido as AvisoInvalido, LembreteJaEnviado
 from ..servicos.colegiado import Invalido
 from .comum import cursos_coordenados, eh_admin, email, mesma_origem, servicos, texto
 from .painel import dados_da_validacao, revisaveis
@@ -140,7 +140,10 @@ def pagina():
 
 def _aviso(chave, n):
     if chave == 'lembrete':
-        return ('success', 'paper-plane', f'Lembrete enviado por e-mail a {n} docente(s).')
+        return ('success', 'paper-plane', f'Lembrete enviado a {n} docente(s), por e-mail e no sistema.')
+    if chave == 'lembrete_sistema':
+        return ('success', 'bell', f'Lembrete enviado a {n} docente(s) no sistema (o sino do cabeçalho); '
+                                   'o e-mail de lembrete está desligado.')
     return AVISOS.get(chave)
 
 
@@ -156,11 +159,9 @@ def lembrete():
     try:
         n = servicos().avisos.lembrar(curso, periodo, request.form.get('assunto'), request.form.get('mensagem'),
                                       request.form.get('prazo', ''), email() or 'coordenação')
-        voltar.update(aviso='lembrete', n=n)
+        voltar.update(aviso='lembrete' if servicos().config_emails.ativo(curso, 'lembrete') else 'lembrete_sistema', n=n)
     except LembreteJaEnviado:
         voltar['aviso'] = 'lembrete_hoje'
-    except LembreteDesligado:
-        voltar['aviso'] = 'lembrete_desligado'
     except AvisoInvalido:
         voltar['aviso'] = 'lembrete_invalido'
     return redirect(f'/coordenacao?{urlencode(voltar)}', 303)
@@ -177,7 +178,6 @@ AVISOS = {
     'invalido': ('danger', 'times-circle', 'E-mail inválido: use o e-mail institucional.'),
     'lembrete_invalido': ('danger', 'times-circle', 'Lembrete não enviado: preencha o assunto, a mensagem e uma data limite válida.'),
     'lembrete_hoje': ('warning', 'exclamation-triangle', 'Lembrete não enviado: já houve um lembrete hoje neste período (o limite é um por dia).'),
-    'lembrete_desligado': ('warning', 'exclamation-triangle', 'Lembrete não enviado: o e-mail de lembrete está desligado em Coordenação → E-mails.'),
     'emails': ('success', 'check-circle', 'Configuração de e-mails do curso salva.'),
 }
 

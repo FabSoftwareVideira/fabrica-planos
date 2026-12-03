@@ -9,7 +9,7 @@ import os
 from datetime import date
 
 from ..armazenamento import ppc
-from ..armazenamento.notificacoes import enviar_e_registrar
+from ..armazenamento.notificacoes import avisar
 from ..avaliacao.identificacao import titulo_periodo
 
 log = logging.getLogger(__name__)
@@ -20,10 +20,6 @@ CAMPOS_LEMBRETE = ('{nome}', '{disciplinas}', '{curso}', '{periodo}', '{prazo}',
 
 class Invalido(Exception):
     pass
-
-
-class LembreteDesligado(Invalido):
-    """A coordenação desligou o e-mail de lembrete no curso."""
 
 
 class LembreteJaEnviado(Invalido):
@@ -39,7 +35,8 @@ def data_br(valor):
 
 
 class Avisos:
-    def __init__(self, cfg, disciplinas, usuarios, correio, config_emails=None, notificacoes=None):
+    def __init__(self, cfg, disciplinas, usuarios, correio, config_emails=None, notificacoes=None, caixa=None):
+        self.caixa = caixa  # avisos dentro do sistema (o sino do cabeçalho)
         self.cfg = cfg
         self.notificacoes = notificacoes  # histórico de avisos de cada plano (para a coordenação)
         self.config_emails = config_emails  # tipos de e-mail ligados no curso e registro dos lembretes
@@ -74,6 +71,13 @@ class Avisos:
                 por.setdefault(e, []).append(o)
         return por
 
+    def _email_ligado(self, curso, tipo):
+        """A coordenação não desligou este tipo de e-mail; desligado, o aviso vai só para o sino do sistema."""
+        if self.config_emails and not self.config_emails.ativo(curso, tipo):
+            log.info('E-mail "%s" desligado pela coordenação de %s: só o aviso no sistema', tipo, curso)
+            return False
+        return True
+
     # Publicação ---------------------------------------------------------------------------------------------
 
     def publicacao(self, curso, periodo, somente=None):
@@ -84,12 +88,7 @@ class Avisos:
         if somente is not None:
             por = {e: [o for o in os_ if o['id'] in somente.get(e, ())] for e, os_ in por.items() if e in somente}
             por = {e: os_ for e, os_ in por.items() if os_}
-        if self.config_emails and not self.config_emails.ativo(curso, 'publicacao'):
-            log.info('E-mail de publicação desligado pela coordenação de %s: não enviado', curso)
-            if self.notificacoes:
-                for email, dele in por.items():
-                    self.notificacoes.registrar([o['id'] for o in dele], curso, 'publicacao', [email], '', 'desligado')
-            return 0
+        ligado = self._email_ligado(curso, 'publicacao')
         nome_curso, titulo = self._titulo(curso, periodo)
         p = self.disciplinas.ofertas.planejamento(curso, periodo) or {}
         prazo = f'\nPrazo para o envio dos planos: {data_br(p["prazo"])}.' if data_br(p.get('prazo')) else ''
@@ -102,8 +101,8 @@ class Avisos:
                      f'{self.correio.link("/meus-planos")}\n\n'
                      'Depois do envio, o plano passa pela avaliação automática e pela revisão de um membro do núcleo '
                      'docente do curso (NDE/NDB). Aprovado, você o assina com a sua conta gov.br.')
-            enviar_e_registrar(self.correio, self.notificacoes, [o['id'] for o in dele], curso, 'publicacao', email,
-                               f'[Planos de Ensino] Disciplinas de {titulo} · {nome_curso}', texto)
+            avisar(self.correio, self.notificacoes, self.caixa, [o['id'] for o in dele], curso, 'publicacao', email,
+                   f'[Planos de Ensino] Disciplinas de {titulo} · {nome_curso}', texto, '/meus-planos', ligado)
         log.info('Aviso de publicação de %s %s: %d docente(s)', curso, periodo, len(por))
         return len(por)
 
@@ -131,8 +130,7 @@ class Avisos:
     def lembrar(self, curso, periodo, assunto, texto, prazo, por=''):
         """Envia o lembrete a quem ainda não enviou o plano, trocando os campos da mensagem por docente, e guarda a
         data limite no planejamento. Devolve quantos docentes receberam."""
-        if self.config_emails and not self.config_emails.ativo(curso, 'lembrete'):
-            raise LembreteDesligado('O e-mail de lembrete está desligado neste curso.')
+        ligado = self._email_ligado(curso, 'lembrete')  # desligado, o lembrete vai só para o sino do sistema
         if self.config_emails and self.config_emails.lembrete_hoje(curso, periodo):
             raise LembreteJaEnviado('Já foi enviado um lembrete hoje neste período.')
         assunto, texto = (assunto or '').strip()[:200], (texto or '').strip()[:5000]
@@ -151,8 +149,8 @@ class Avisos:
             corpo, titulo_msg = texto, assunto
             for campo, valor in valores.items():
                 corpo, titulo_msg = corpo.replace(campo, valor), titulo_msg.replace(campo, valor)
-            enviar_e_registrar(self.correio, self.notificacoes, [o['id'] for o in dele], curso, 'lembrete', email,
-                               titulo_msg, corpo, por)
+            avisar(self.correio, self.notificacoes, self.caixa, [o['id'] for o in dele], curso, 'lembrete', email,
+                   titulo_msg, corpo, '/meus-planos', ligado, por)
         if self.config_emails:
             self.config_emails.registrar_lembrete(curso, periodo, por, len(pendentes))
         log.info('Lembrete de %s %s (%s): %d docente(s)', curso, periodo, por, len(pendentes))

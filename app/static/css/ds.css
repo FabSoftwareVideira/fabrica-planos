@@ -294,3 +294,36 @@ html.alto-contraste .aviso-assinatura,html.alto-contraste .assinado .fa-exclamat
 .tour-rodape{display:flex;align-items:center;gap:var(--spacing-scale-base);padding:var(--spacing-scale-2x) var(--spacing-scale-3x);border-top:1px solid var(--gray-10)}
 .tour-contador{margin-right:auto;font-size:var(--font-size-scale-down-01);color:var(--gray-60)}
 .link-tour{display:flex;justify-content:flex-end;margin:calc(-1 * var(--spacing-scale-base)) 0 var(--spacing-scale-base)}
+
+/* Central de notificações: o sino do cabeçalho e a página de avisos */
+.cabecalho .sino{position:relative;order:3;margin-left:var(--spacing-scale-base)}
+.cabecalho .sino>summary{list-style:none;cursor:pointer;position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:50%;color:var(--interactive);font-size:18px}
+.cabecalho .sino>summary::-webkit-details-marker{display:none}
+.cabecalho .sino>summary:hover,.cabecalho .sino[open]>summary{background:var(--gray-5)}
+.cabecalho .sino>summary:focus-visible{outline:2px solid var(--focus-color,#c2850c);outline-offset:2px}
+.sino-contagem{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--danger);
+  color:#fff;font:700 11px/18px var(--font-family-base,sans-serif);text-align:center}
+html.alto-contraste .sino-contagem{background:#ffd700;color:#000}
+.sino-janela{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(380px,calc(100vw - 24px));border:1px solid var(--gray-20);
+  border-radius:var(--surface-rounder-md,8px);background:var(--background);box-shadow:0 8px 24px rgba(0,0,0,.18);color:var(--gray-80)}
+.sino-topo{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-scale-base);padding:var(--spacing-scale-base) var(--spacing-scale-2x);
+  border-bottom:1px solid var(--gray-10)}
+.sino-topo form{margin:0}
+.sino-acao{border:0;background:none;padding:0;color:var(--interactive);font:inherit;font-size:var(--font-size-scale-down-01);cursor:pointer;text-decoration:underline}
+.sino-lista,.lista-avisos{list-style:none;margin:0;padding:0}
+.sino-lista{max-height:min(420px,60vh);overflow:auto}
+.sino-lista li,.lista-avisos li{border-bottom:1px solid var(--gray-10)}
+.sino-lista a,.lista-avisos a{display:flex;flex-direction:column;gap:2px;padding:var(--spacing-scale-base) var(--spacing-scale-2x);color:var(--gray-80);text-decoration:none}
+.sino-lista a:hover,.lista-avisos a:hover{background:var(--gray-2)}
+.sino-lista li.nao-lido,.lista-avisos li.nao-lido{background:var(--fundo-info-suave)}
+.sino-lista li.nao-lido .sino-titulo,.lista-avisos li.nao-lido .sino-titulo{font-weight:var(--font-weight-bold)}
+.sino-titulo{font-size:var(--font-size-scale-down-01)}
+.sino-resumo{font-size:var(--font-size-scale-down-01);color:var(--gray-60);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sino-data{font-size:var(--font-size-scale-down-02);color:var(--gray-50)}
+.sino-vazio{margin:0;padding:var(--spacing-scale-2x);color:var(--gray-60);font-size:var(--font-size-scale-down-01)}
+.sino-todos{display:block;padding:var(--spacing-scale-base) var(--spacing-scale-2x);text-align:center;font-size:var(--font-size-scale-down-01)}
+.cab-avisos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-scale-base)}
+.cab-avisos .nota{margin:0;color:var(--gray-60);font-size:var(--font-size-scale-down-01)}
+.lista-avisos .sino-resumo{-webkit-line-clamp:3}
+.marca-nao-lido{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--interactive);vertical-align:middle}

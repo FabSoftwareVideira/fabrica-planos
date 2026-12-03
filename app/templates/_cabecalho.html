@@ -18,6 +18,31 @@
       </a>
 
       {% if usuario_email %}
+      {#- Sino: os avisos do sistema para a pessoa (os mesmos dos e-mails, mesmo sem e-mail); fora do menu, para
+          aparecer também no celular -#}
+      <details class="sino">
+        <summary class="sino-botao" aria-label="Avisos{{ ': ' ~ avisos_nao_lidos ~ ' não lido' ~ ('s' if avisos_nao_lidos != 1) if avisos_nao_lidos }}" title="Avisos">
+          <i class="fas fa-bell" aria-hidden="true"></i>{% if avisos_nao_lidos %}<span class="sino-contagem" aria-hidden="true">{{ avisos_nao_lidos if avisos_nao_lidos < 100 else '99+' }}</span>{% endif %}
+        </summary>
+        <div class="sino-janela" role="region" aria-label="Avisos recentes">
+          <div class="sino-topo"><strong>Avisos</strong>
+            {% if avisos_nao_lidos %}<form method="post" action="/avisos/lidos"><input type="hidden" name="rd" value="{{ request.full_path.rstrip('?') }}"><button type="submit" class="sino-acao">Marcar todos como lidos</button></form>{% endif %}
+          </div>
+          {% if avisos_recentes %}
+          <ul class="sino-lista">
+            {% for a in avisos_recentes %}
+            <li class="{{ 'nao-lido' if not a.lido_em }}"><a href="/avisos/{{ a.id }}">
+              <span class="sino-titulo">{% if not a.lido_em %}<span class="sr-only">Não lido: </span>{% endif %}{{ a.titulo }}</span>
+              {% if a.resumo %}<span class="sino-resumo">{{ a.resumo }}</span>{% endif %}
+              <span class="sino-data">{{ a.criado_em|data_br }}</span></a></li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="sino-vazio">Nenhum aviso por enquanto.</p>
+          {% endif %}
+          <a class="sino-todos" href="/avisos">Ver todos os avisos</a>
+        </div>
+      </details>
       <button class="br-button circle menu-botao" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
         <i class="fas fa-bars" aria-hidden="true"></i>
       </button>

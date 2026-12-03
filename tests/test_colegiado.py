@@ -275,14 +275,14 @@ def test_professor_que_e_do_nde_ve_abas_periodo_e_historico(app):
     c.post('/revisao', headers=FULANO, data={'arquivo': atual['arquivo'], 'status': 'OK', 'comentario': 'Completo.'})
     c.post('/revisao', headers=FULANO, data={'arquivo': antigo['arquivo'], 'status': 'OK', 'comentario': 'ok'})
 
-    html = c.get('/meus-planos?aba=avaliar', headers=FULANO).get_data(as_text=True)
+    html = c.get('/meus-planos?aba=avaliar', headers=FULANO).get_data(as_text=True).split('<main')[1]  # sem o sino
     assert '<div class="aba-docente" hidden>' in html and 'Nenhum plano aguardando o seu parecer' in html
     assert 'Desenvolvimento Web I' in html and 'Banco de Dados' not in html  # só o período atual
     assert 'Histórico de avaliações (2)' in html
     historico = html.split('Histórico de avaliações (2)')[1]
     assert historico.index('Versão 2') < historico.index('Versão 1')  # o mais recente primeiro
     assert 'Inclua o cronograma.' in historico and 'por você' in historico
-    html = c.get('/meus-planos?aba=avaliar&periodo=2025.1', headers=FULANO).get_data(as_text=True)
+    html = c.get('/meus-planos?aba=avaliar&periodo=2025.1', headers=FULANO).get_data(as_text=True).split('<main')[1]
     assert 'Banco de Dados' in html and 'Desenvolvimento Web I' not in html
     html = c.get('/meus-planos?aba=avaliar&periodo=todos', headers=FULANO).get_data(as_text=True)
     assert 'Banco de Dados' in html and 'Desenvolvimento Web I' in html
@@ -408,9 +408,9 @@ def test_coordenacao_liga_e_desliga_os_emails_do_curso(app):
     assert [m['To'] for m in enviados] == ['fulano@ifc.edu.br']  # parecer continua ligado
     r = c.post('/coordenacao/lembrete', headers=COORD, data={'curso': 'CC', 'periodo': '2027.1', 'assunto': 'a',
                                                              'mensagem': 'b'})
-    assert 'aviso=lembrete_desligado' in r.headers['Location']
-    html = c.get('/coordenacao?curso=CC&periodo=2027.1', headers=COORD).get_data(as_text=True)
-    assert 'Lembrete desligado em' in html
+    assert 'aviso=lembrete_sistema' in r.headers['Location']  # e-mail desligado: o lembrete vai só para o sino
+    assert enviados[-1]['To'] == 'fulano@ifc.edu.br'  # (o último e-mail ainda é o do parecer)
+    assert any(a['tipo'] == 'lembrete' for a in s.caixa.da_pessoa('fulano@ifc.edu.br'))
 
 
 def test_lista_do_professor_traz_etapa_e_prazo(app):
@@ -480,9 +480,11 @@ def test_lembrete_automatico_ao_revisor(app):
     assert 'há 4 dias' in texto and '&modo=revisao#revisao' in texto and texto.startswith('[E-mail automático')
     assert s.colegiado.lembrar_revisores(agora + timedelta(days=5)) == 0  # um lembrete a cada 3 dias
     assert s.colegiado.lembrar_revisores(agora + timedelta(days=8)) == 1
-    # Desligado pela coordenação: não sai
+    # E-mail desligado pela coordenação: o lembrete vai só para o sino do sistema
     c.post('/coordenacao/emails', headers=COORD, data={'curso': 'CC', 'ligado': ['revisor', 'parecer']})
-    assert s.colegiado.lembrar_revisores(agora + timedelta(days=20)) == 0
+    enviados.clear()
+    assert s.colegiado.lembrar_revisores(agora + timedelta(days=20)) == 1 and enviados == []
+    assert s.caixa.da_pessoa('nde.a@ifc.edu.br')[0]['titulo'].startswith('Lembrete: plano aguardando o seu parecer')
     # Com o parecer dado, nada mais a lembrar
     c.post('/coordenacao/emails', headers=COORD, data={'curso': 'CC', 'ligado': ['lembrete_revisor']})
     c.post('/revisao', headers=NDE_A, data={'arquivo': oferta['arquivo'], 'status': 'OK', 'comentario': 'ok'})

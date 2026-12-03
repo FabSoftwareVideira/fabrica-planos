@@ -37,12 +37,11 @@
       </div>
       <div class="acoes-topo">
         {% if pode_designar and lembrete and lembrete.destinatarios %}
-        {% if lembrete.desligado %}
-        <span class="lembrete-info"><i class="fas fa-bell-slash" aria-hidden="true"></i> Lembrete desligado em <a href="/coordenacao/emails?curso={{ curso }}">E-mails</a></span>
-        {% elif lembrete.hoje %}
+        {% if lembrete.hoje %}
         <button class="br-button primary small" type="button" disabled title="O limite é um lembrete por dia em cada período"><i class="fas fa-check" aria-hidden="true"></i> Lembrete enviado hoje às {{ lembrete.hoje.enviado_em[11:16] }}</button>
         {% else %}
         <button class="br-button primary small" type="button" data-abrir="lembrete" aria-haspopup="dialog"><i class="fas fa-paper-plane" aria-hidden="true"></i> Lembrar quem não enviou ({{ lembrete.destinatarios|length }})</button>
+        {% if lembrete.desligado %}<span class="lembrete-info" title="O e-mail de lembrete está desligado em Coordenação → E-mails"><i class="fas fa-bell" aria-hidden="true"></i> só no sistema</span>{% endif %}
         {% endif %}
         {% if lembrete.ultimo and not lembrete.hoje %}<span class="lembrete-info">Último lembrete: {{ lembrete.ultimo.enviado_em|data_br }}</span>{% endif %}
         {% endif %}
@@ -217,7 +216,7 @@
     </div>
     {% endif %}
 
-    {% if pode_designar and lembrete and lembrete.destinatarios and not lembrete.desligado and not lembrete.hoje %}
+    {% if pode_designar and lembrete and lembrete.destinatarios and not lembrete.hoje %}
     {#- Lembrete aos docentes sem plano enviado: mensagem padrão (curso, período e data limite), que a coordenação ajusta -#}
     <dialog id="lembrete" class="br-modal lembrete" aria-labelledby="titulo-lembrete">
       <form method="post" action="/coordenacao/lembrete">
@@ -234,7 +233,7 @@
             <input id="lembrete-assunto" name="assunto" type="text" required maxlength="200" value="{{ lembrete.assunto }}"></div>
           <div class="br-textarea"><label for="lembrete-mensagem">Mensagem</label>
             <textarea id="lembrete-mensagem" name="mensagem" rows="11" required maxlength="5000">{{ lembrete.mensagem }}</textarea></div>
-          <p class="nota">Trocados para cada docente: {{ lembrete.campos }}. O e-mail sai marcado como mensagem automática.</p>
+          <p class="nota">Trocados para cada docente: {{ lembrete.campos }}. {% if lembrete.desligado %}O e-mail de lembrete está desligado: o lembrete aparece só no sino do sistema.{% else %}O lembrete aparece no sino do sistema e sai por e-mail, marcado como mensagem automática.{% endif %}</p>
         </div>
         <div class="br-modal-footer">
           <button class="br-button secondary" type="button" data-fechar>Cancelar</button>

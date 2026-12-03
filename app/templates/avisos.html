@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{#- Central de notificações: todos os avisos do sistema para a pessoa (rotas/avisos.py). Os mesmos dos e-mails,
+    que chegam aqui mesmo com o e-mail desligado pela coordenação ou sem servidor de e-mail. -#}
+
+{% block titulo %}Avisos · Validação de Planos de Ensino{% endblock %}
+
+{% block estilos %}
+{% include '_ds.html' %}
+{% endblock %}
+
+{% block corpo %}
+{% set titulo_pagina = 'Avisos' %}{% set pagina_atual = '' %}
+{% include '_cabecalho.html' %}
+
+<main id="main">
+  <div class="container-lg py-4">
+    {% include '_titulo_pagina.html' %}
+    <section class="br-card pagina-avisos">
+      <div class="card-header cab-avisos">
+        <p class="nota">Os avisos do sistema para você: disciplinas publicadas, lembretes, planos para revisar e pareceres. Eles chegam aqui mesmo quando o e-mail não sai.</p>
+        {% if avisos_nao_lidos %}
+        <form method="post" action="/avisos/lidos"><button type="submit" class="br-button secondary small"><i class="fas fa-check-double" aria-hidden="true"></i> Marcar todos como lidos</button></form>
+        {% endif %}
+      </div>
+      <div class="card-content">
+        {% if avisos %}
+        <ul class="lista-avisos">
+          {% for a in avisos %}
+          <li class="{{ 'nao-lido' if not a.lido_em }}">
+            <a href="/avisos/{{ a.id }}">
+              <span class="sino-titulo">{% if not a.lido_em %}<span class="marca-nao-lido" aria-hidden="true"></span><span class="sr-only">Não lido: </span>{% endif %}{{ a.titulo }}</span>
+              {% if a.resumo %}<span class="sino-resumo">{{ a.resumo }}</span>{% endif %}
+              <span class="sino-data">{{ a.criado_em|data_br }}{% if a.lido_em %} · lido{% endif %}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="msg">Nenhum aviso por enquanto.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</main>
+
+{% include '_rodape.html' %}
+{% endblock %}

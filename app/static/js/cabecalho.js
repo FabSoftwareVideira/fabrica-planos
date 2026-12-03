@@ -1,9 +1,14 @@
-// Janela de perfil (details.perfil): fecha com Esc ou clicando fora.
+// Janelas de perfil e de avisos (details.perfil e details.sino): fecham com Esc ou clicando fora; uma de cada vez.
 (() => {
-  const perfil = document.querySelector('.cabecalho .perfil');
-  if (!perfil) return;
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') perfil.open = false; });
-  document.addEventListener('click', e => { if (!perfil.contains(e.target)) perfil.open = false; });
+  const janelas = [...document.querySelectorAll('.cabecalho .perfil, .cabecalho .sino')];
+  janelas.forEach(j => j.addEventListener('toggle', () => {
+    if (j.open) janelas.forEach(outra => { if (outra !== j) outra.open = false; });
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    janelas.forEach(j => { if (j.open) { j.open = false; j.querySelector('summary').focus(); } });
+  });
+  document.addEventListener('click', e => janelas.forEach(j => { if (!j.contains(e.target)) j.open = false; }));
 })();
 
 // Menu hambúrguer do cabeçalho (telas menores): abre e fecha o menu; fecha com Esc ou clicando fora.

@@ -61,7 +61,15 @@ def _usuario():
         except Exception:
             govbr = None
     # acesso_admin: vê o Painel (por enquanto só da administração); sem login exigido (uso local), todo acesso
-    return {'usuario_email': usuario, 'usuario_nome': nome_usuario, 'usuario_admin': admin, 'acesso_admin': eh_admin(),
+    # Sino do cabeçalho: os avisos mais recentes da pessoa e quantos ainda não foram lidos
+    caixa = servicos().caixa
+    try:
+        avisos_recentes = caixa.da_pessoa(usuario, limite=8) if usuario and caixa else []
+        avisos_nao_lidos = caixa.nao_lidos(usuario) if usuario and caixa else 0
+    except Exception:
+        avisos_recentes, avisos_nao_lidos = [], 0
+    return {'avisos_recentes': avisos_recentes, 'avisos_nao_lidos': avisos_nao_lidos,
+            'usuario_email': usuario, 'usuario_nome': nome_usuario, 'usuario_admin': admin, 'acesso_admin': eh_admin(),
             'usuario_coordenacao': admin or bool(cursos_coordenados()),
             'login_simulado': servicos().cfg.login_simulado, 'usuario_govbr': govbr}
 

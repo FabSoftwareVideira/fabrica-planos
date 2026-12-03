@@ -20,7 +20,7 @@ from datetime import datetime, timedelta
 from urllib.parse import quote
 
 from ..armazenamento import ppc
-from ..armazenamento.notificacoes import enviar_e_registrar
+from ..armazenamento.notificacoes import avisar
 from ..armazenamento.usuarios import PAPEIS_CURSO
 from ..avaliacao.identificacao import _ordem_periodo as ordem_periodo, titulo_periodo
 from .revisao import STATUS_REVISAO, resumo as resumo_revisao
@@ -36,7 +36,7 @@ class Invalido(Exception):
 
 class Colegiado:
     def __init__(self, cfg, usuarios, disciplinas, revisao, designacoes, correio, sortear=random.choice, pareceres=None,
-                 config_emails=None, notificacoes=None):
+                 config_emails=None, notificacoes=None, caixa=None):
         self.cfg = cfg
         self.usuarios = usuarios
         self.disciplinas = disciplinas
@@ -47,6 +47,7 @@ class Colegiado:
         self.pareceres = pareceres
         self.config_emails = config_emails  # tipos de e-mail que a coordenação desligou no curso
         self.notificacoes = notificacoes  # histórico de avisos de cada plano (para a coordenação)
+        self.caixa = caixa  # avisos dentro do sistema (o sino do cabeçalho)
 
     # Membros ------------------------------------------------------------------------------------------
 
@@ -238,22 +239,19 @@ class Colegiado:
         u = self.usuarios.obter(email)
         return (u or {}).get('nome') or email
 
-    def _pode_enviar(self, curso, tipo, oferta=None, para=()):
-        """A coordenação do curso não desligou este tipo de e-mail (Coordenação → E-mails). Desligado, fica no
-        histórico de avisos da disciplina (`oferta`) como não enviado."""
+    def _email_ligado(self, curso, tipo):
+        """A coordenação do curso não desligou este tipo de e-mail (Coordenação → E-mails). Desligado, o aviso
+        continua indo para o sino do sistema e fica no histórico como não enviado."""
         if self.config_emails and not self.config_emails.ativo(curso, tipo):
-            log.info('E-mail "%s" desligado pela coordenação de %s: não enviado', tipo, curso)
-            if oferta and self.notificacoes:
-                self.notificacoes.registrar([oferta['id']], curso, tipo, para, '', 'desligado')
+            log.info('E-mail "%s" desligado pela coordenação de %s: só o aviso no sistema', tipo, curso)
             return False
         return True
 
-    def _enviar(self, oferta, tipo, para, assunto, texto):
-        enviar_e_registrar(self.correio, self.notificacoes, [oferta['id']], oferta['curso'], tipo, para, assunto, texto)
+    def _enviar(self, oferta, tipo, para, assunto, texto, link):
+        avisar(self.correio, self.notificacoes, self.caixa, [oferta['id']], oferta['curso'], tipo, para, assunto, texto,
+               link, self._email_ligado(oferta['curso'], tipo))
 
     def _avisar_revisor(self, d, oferta, status_ia, nova_versao):
-        if not self._pode_enviar(oferta['curso'], 'revisor', oferta, [d['revisor_email']]):
-            return
         disciplina, curso = self._descricao(oferta)
         docentes = ', '.join(n['nome'] for n in self.disciplinas.nomes(oferta['docentes'])) or '—'
         nucleo = self._nucleo(oferta['curso'])
@@ -267,16 +265,15 @@ class Colegiado:
             abertura = (f'Como membro do núcleo docente do curso ({nucleo}), você foi designado(a) {quem} para '
                         f'revisar o plano de ensino de {disciplina} ({curso}).')
         ia = f'\nAvaliação automática (IA): {STATUS_IA.get(status_ia, status_ia)}.' if status_ia else ''
+        caminho = '/relatorio?arquivo=' + quote(d['arquivo']) + '&modo=revisao#revisao'
         texto = (f'Olá, {self._nome(d["revisor_email"])}.\n\n{abertura}\n\nDocente(s): {docentes}{ia}\n\n'
                  'Confira a avaliação da IA, o PDF e registre o seu parecer (aprovado, ajustes necessários ou '
                  'reprovado). O docente só assina o plano com o gov.br depois da sua aprovação.\n\n'
-                 f'Acesse: {self.correio.link("/relatorio?arquivo=" + quote(d["arquivo"]) + "&modo=revisao#revisao")}')
-        self._enviar(oferta, 'revisor', d['revisor_email'], assunto, texto)
+                 f'Acesse: {self.correio.link(caminho)}')
+        self._enviar(oferta, 'revisor', d['revisor_email'], assunto, texto, caminho)
 
     def _avisar_sem_membros(self, oferta, arquivo):
         coordenacao = [e for e, _ in self.usuarios.membros(oferta['curso'], ('coordenador',))]
-        if not self._pode_enviar(oferta['curso'], 'sem_revisor', oferta, coordenacao):
-            return
         disciplina, curso = self._descricao(oferta)
         nucleo = self._nucleo(oferta['curso'])
         log.warning('Nenhum membro do núcleo docente disponível para revisar %s (%s)', arquivo, oferta['curso'])
@@ -284,7 +281,8 @@ class Colegiado:
             f'O plano de ensino de {disciplina} ({curso}) foi avaliado pela IA, mas não há membro do núcleo docente '
             f'do curso ({nucleo}) disponível para revisá-lo: não há membros cadastrados, ou todos são docentes da '
             'disciplina.\n\n'
-            f'Cadastre os membros do {nucleo} ou escolha um revisor em: {self.correio.link("/coordenacao/colegiado")}'))
+            f'Cadastre os membros do {nucleo} ou escolha um revisor em: {self.correio.link("/coordenacao/colegiado")}'),
+            f'/coordenacao/colegiado?curso={oferta["curso"]}')
 
     def parecer_registrado(self, arquivo, revisao, versao=1):
         """Guarda o parecer no histórico do plano (versão `versao`) e avisa os docentes: aprovado (assinar com o
@@ -293,8 +291,6 @@ class Colegiado:
             self.pareceres.registrar(arquivo, versao, revisao)
         oferta = self.disciplinas.do_arquivo(arquivo)
         if not oferta or not oferta['docentes']:
-            return
-        if not self._pode_enviar(oferta['curso'], 'parecer', oferta, oferta['docentes']):
             return
         disciplina, curso = self._descricao(oferta)
         revisor = revisao.get('revisor_nome') or revisao.get('revisor_email')
@@ -313,16 +309,17 @@ class Colegiado:
                      f'envie-o em Meus planos, pelo botão "Enviar nova versão": {link}\n'
                      'A nova versão passa pela avaliação automática e volta para o mesmo revisor.')
         for email in oferta['docentes']:
-            self._enviar(oferta, 'parecer', email, assunto, f'Olá, {self._nome(email)}.\n\n{corpo}')
+            self._enviar(oferta, 'parecer', email, assunto, f'Olá, {self._nome(email)}.\n\n{corpo}', '/meus-planos')
 
     # Lembrete automático ao revisor ------------------------------------------------------------------------
 
     def lembrar_revisores(self, agora=None):
-        """Lembra por e-mail cada revisor dos planos que esperam o parecer dele há `revisor_lembrete_dias` dias ou
-        mais, contados do último aviso (ou do último lembrete). Devolve quantos lembretes saíram."""
+        """Lembra cada revisor (no sistema e, se a coordenação não desligou, por e-mail) dos planos que esperam o
+        parecer dele há `revisor_lembrete_dias` dias ou mais, contados do último aviso (ou do último lembrete).
+        Devolve quantos lembretes foram dados."""
         agora = agora or datetime.now()
         intervalo = timedelta(days=self.cfg.revisor_lembrete_dias)
-        enviados = 0
+        lembrados = 0
         for arquivo, d in self.designacoes.todas().items():
             desde = d.get('lembrado_em') or d.get('avisado_em')
             if not desde or not self.pendente(arquivo):
@@ -335,23 +332,22 @@ class Colegiado:
             oferta = self.disciplinas.do_arquivo(arquivo)
             if not oferta:
                 continue
-            if self._pode_enviar(oferta['curso'], 'lembrete_revisor', oferta, [d['revisor_email']]):
-                disciplina, curso = self._descricao(oferta)
-                dias = (agora - datetime.fromisoformat(d['avisado_em'])).days if d.get('avisado_em') else 0
-                texto = (f'Olá, {self._nome(d["revisor_email"])}.\n\n'
-                         f'O plano de ensino de {disciplina} ({curso}) espera o seu parecer há {dias} dia'
-                         f'{"s" if dias != 1 else ""}. O docente só pode assinar o plano depois da sua aprovação.\n\n'
-                         'Confira a avaliação da IA e o PDF lado a lado e registre o parecer: '
-                         f'{self.correio.link("/relatorio?arquivo=" + quote(arquivo) + "&modo=revisao#revisao")}\n\n'
-                         'Se não puder revisar este plano, avise a coordenação do curso para que ela escolha outro membro.')
-                self._enviar(oferta, 'lembrete_revisor', d['revisor_email'],
-                             f'[Planos de Ensino] Lembrete: plano aguardando o seu parecer: {disciplina}', texto)
-                enviados += 1
-            # Marca mesmo com o e-mail desligado: religar não dispara uma rajada de lembretes atrasados
+            disciplina, curso = self._descricao(oferta)
+            dias = (agora - datetime.fromisoformat(d['avisado_em'])).days if d.get('avisado_em') else 0
+            caminho = '/relatorio?arquivo=' + quote(arquivo) + '&modo=revisao#revisao'
+            texto = (f'Olá, {self._nome(d["revisor_email"])}.\n\n'
+                     f'O plano de ensino de {disciplina} ({curso}) espera o seu parecer há {dias} dia'
+                     f'{"s" if dias != 1 else ""}. O docente só pode assinar o plano depois da sua aprovação.\n\n'
+                     'Confira a avaliação da IA e o PDF lado a lado e registre o parecer: '
+                     f'{self.correio.link(caminho)}\n\n'
+                     'Se não puder revisar este plano, avise a coordenação do curso para que ela escolha outro membro.')
+            self._enviar(oferta, 'lembrete_revisor', d['revisor_email'],
+                         f'[Planos de Ensino] Lembrete: plano aguardando o seu parecer: {disciplina}', texto, caminho)
+            lembrados += 1
             self.designacoes.marcar_lembrete(arquivo, agora.isoformat(timespec='seconds'))
-        if enviados:
-            log.info('Lembrete aos revisores: %d plano(s) aguardando o parecer', enviados)
-        return enviados
+        if lembrados:
+            log.info('Lembrete aos revisores: %d plano(s) aguardando o parecer', lembrados)
+        return lembrados
 
     def iniciar_agendador(self, hora=8):
         """Uma vez por dia, na hora dada, lembra os revisores dos planos parados (thread em segundo plano)."""

@@ -73,10 +73,27 @@ class Notificacoes:
         return saida
 
 
-def enviar_e_registrar(correio, notificacoes, oferta_ids, curso, tipo, para, assunto, texto, por=''):
-    """Envia o e-mail (a cada destinatário) e registra no histórico das disciplinas o que aconteceu."""
+def _resumo(texto):
+    """O trecho do e-mail que vai para o aviso do sistema: o primeiro parágrafo depois da saudação."""
+    partes = [p.strip() for p in (texto or '').split('\n\n') if p.strip()]
+    if partes and partes[0].startswith('Olá'):
+        partes = partes[1:]
+    return ' '.join((partes[0] if partes else '').split())[:300]
+
+
+def avisar(correio, notificacoes, caixa, oferta_ids, curso, tipo, para, assunto, texto, link='', email_ligado=True,
+           por=''):
+    """Um aviso do sistema a uma ou mais pessoas:
+    - por e-mail, se a coordenação não desligou este tipo (email_ligado);
+    - no histórico de avisos das disciplinas (o que aconteceu com o e-mail);
+    - sempre, na caixa de avisos de cada pessoa (o sino do cabeçalho), mesmo sem e-mail."""
     destinos = [para] if isinstance(para, str) else list(para)
-    correio.enviar(destinos, assunto, texto)
+    if email_ligado:
+        correio.enviar(destinos, assunto, texto)
+        situacao = 'enviado' if correio.ativo else 'sem_smtp'
+    else:
+        situacao = 'desligado'
     if notificacoes:
-        notificacoes.registrar(oferta_ids, curso, tipo, destinos, assunto,
-                               'enviado' if correio.ativo else 'sem_smtp', por)
+        notificacoes.registrar(oferta_ids, curso, tipo, destinos, assunto, situacao, por)
+    if caixa:
+        caixa.criar(destinos, tipo, assunto.replace('[Planos de Ensino] ', ''), _resumo(texto), link)
