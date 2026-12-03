@@ -136,10 +136,12 @@ Cada backup é um ZIP com:
 
 - `planos/`: os PDFs da pasta de planos;
 - `resultados/`: `validacao_planos.csv`, `ocultos.json`, `assinaturas.json`, o histórico das validações, os PDFs assinados e as versões anteriores dos planos (`versoes/`);
-- `banco.sql`: dump do PostgreSQL (usuários e revisões), feito com `pg_dump` e restaurado com `psql`;
+- `banco.sql`: dump de todas as tabelas do PostgreSQL (`TABELAS` em `app/banco.py`: usuários, papéis, disciplinas, revisões, pareceres, designações, e-mails, avisos e ementário), feito com `pg_dump` e restaurado com `psql`;
 - `manifesto.json`: formato, data, origem e contagens do backup.
 
 A restauração substitui **todos** os dados atuais pelos do ZIP. Antes de substituir, o próprio sistema cria um backup do estado atual, com a origem “Antes de restaurar”, então dá para desfazer. A restauração é recusada enquanto houver uma validação em andamento. Os backups manuais e os de antes de restaurar não são apagados automaticamente.
+
+Para recomeçar os testes, **Remover todos os planos enviados**, no fim da mesma tela, apaga os PDFs da pasta de planos e tudo o que é deles, mesmo dos assinados: avaliações, pareceres e revisões, revisores designados, versões anteriores e PDFs assinados ([`app/servicos/limpeza.py`](app/servicos/limpeza.py)). As disciplinas voltam a aparecer como não enviadas; usuários, papéis, disciplinas e docentes, ementário e e-mails ficam. É preciso digitar REMOVER, e antes de apagar o sistema faz um backup com a origem “Antes de remover os planos”, que desfaz a remoção.
 
 Backups antigos sem `banco.sql` restauram apenas os arquivos; os dados atuais do PostgreSQL não são substituídos.
 

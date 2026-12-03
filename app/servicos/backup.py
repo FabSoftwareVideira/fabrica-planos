@@ -32,12 +32,13 @@ from ..banco import TABELAS
 log = logging.getLogger(__name__)
 
 FORMATO = 1
-NOME = re.compile(r'^(?P<data>\d{8}-\d{6})-(?P<origem>automatico|manual|antes-restauracao)'
+NOME = re.compile(r'^(?P<data>\d{8}-\d{6})-(?P<origem>automatico|manual|antes-restauracao|antes-limpeza)'
                   r'(?:-(?P<n>\d+))?\.zip$')
 ROTULOS = {
     'automatico': 'Automático',
     'manual': 'Manual',
     'antes-restauracao': 'Antes de restaurar',
+    'antes-limpeza': 'Antes de remover os planos',
 }
 RAIZES = {'planos', 'resultados', 'manifesto.json', 'banco.sql'}
 SUFIXOS_TEMPORARIOS = ('.tmp', '.enviando', '.parcial')
@@ -86,16 +87,17 @@ class Backup:
 
     # Criação ------------------------------------------------------------------------------------
 
-    def criar(self, origem='manual'):
+    def criar(self, origem='manual', travado=False):
         """Cria o backup agora e devolve a descrição dele. Levanta BackupOcupado se já houver um
-        backup/restauração ou uma validação em andamento."""
+        backup/restauração ou uma validação em andamento. `travado`: quem chama já segura a trava do
+        validador (servicos/limpeza.py)."""
         with self._estado:
             if self._em_andamento:
                 raise BackupOcupado('Já existe um backup ou uma restauração em andamento')
             self._em_andamento = True
             self._ultimo_erro = ''
         try:
-            return self._criar(origem)
+            return self._gravar(origem) if travado else self._criar(origem)
         finally:
             with self._estado:
                 self._em_andamento = False

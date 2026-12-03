@@ -105,6 +105,10 @@ class Validador:
             return self._fila.pop(0)
         return None
 
+    def limpar_fila(self):
+        """Com a trava (quem chama já a segura)."""
+        self._fila.clear()
+
     def remover_da_fila(self, nome):
         """Com a trava (quem chama já a segura)."""
         if nome in self._fila:

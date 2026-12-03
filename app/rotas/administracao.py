@@ -40,7 +40,7 @@ def pagina_backup():
     if not eh_admin():
         return redirect('/meus-planos')
     return render_template('backup.html', aviso=request.args.get('aviso', ''),
-                           **backup_pagina.contexto(servicos().backup))
+                           n=request.args.get('n', ''), **backup_pagina.contexto(servicos().backup, servicos().limpeza))
 
 
 @bp.post('/administracao/backup')
@@ -95,6 +95,26 @@ def excluir_backup(nome):
         return 'Origem inválida', 403
     aviso = 'excluido' if servicos().backup.excluir(nome) else 'inexistente'
     return redirect(f'/administracao/backup?aviso={aviso}', 303)
+
+
+@bp.post('/administracao/planos/remover-todos')
+def remover_todos_os_planos():
+    """Apaga todos os planos enviados (com avaliação, revisão, versões e assinatura), depois de um backup.
+    Pede que se digite REMOVER, para não sair por um clique."""
+    if not eh_admin():
+        return redirect('/meus-planos')
+    if not mesma_origem():
+        return 'Origem inválida', 403
+    if request.form.get('confirmacao', '').strip().upper() != 'REMOVER':
+        return redirect('/administracao/backup?aviso=sem_confirmacao', 303)
+    try:
+        n, _ = servicos().limpeza.remover_todos(email())
+    except (Ocupado, BackupOcupado):
+        return redirect('/administracao/backup?aviso=ocupado', 303)
+    except Exception:  # o backup falhou: nada foi apagado
+        log.exception('Falha ao remover todos os planos')
+        return redirect('/administracao/backup?aviso=erro_limpeza', 303)
+    return redirect(f'/administracao/backup?aviso=planos_removidos&n={n}', 303)
 
 
 @bp.post('/administracao/usuarios/ativo')

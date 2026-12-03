@@ -12,8 +12,10 @@ from psycopg.rows import dict_row
 
 log = logging.getLogger(__name__)
 
+# Todas as tabelas do app, para o backup (servicos/backup.py)
 TABELAS = ('usuarios', 'papeis_curso', 'vinculos_govbr', 'revisoes', 'componentes', 'ofertas',
-           'oferta_docentes', 'planejamentos', 'versoes_planos')
+           'oferta_docentes', 'planejamentos', 'versoes_planos', 'designacoes', 'pareceres', 'emails_curso',
+           'lembretes', 'notificacoes', 'avisos_usuario', 'ementario', 'ementario_historico')
 _NOME_ESQUEMA = re.compile(r'^[a-z_][a-z0-9_]*$')
 
 

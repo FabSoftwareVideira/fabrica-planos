@@ -2,8 +2,9 @@
 # e exclusão dos arquivos de backup.
 
 
-def contexto(servico):
+def contexto(servico, limpeza=None):
     return {
+        'planos_enviados': limpeza.contar() if limpeza else 0,
         'backups': servico.listar(),
         'criando': servico.criando,
         'erro': servico.ultimo_erro,

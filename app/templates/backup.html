@@ -19,6 +19,9 @@
   'erro': ('danger', 'times-circle', 'Não foi possível concluir a operação. Veja os registros do servidor para mais detalhes.'),
   'excluido': ('success', 'check-circle', 'Backup excluído.'),
   'inexistente': ('danger', 'times-circle', 'Backup não encontrado.'),
+  'planos_removidos': ('success', 'check-circle', 'Planos removidos: ' ~ n ~ ' PDF(s), com avaliações, revisões, versões e assinaturas. O backup “Antes de remover os planos” guarda o que havia.'),
+  'sem_confirmacao': ('warning', 'exclamation-triangle', 'Nada foi removido: digite REMOVER no campo de confirmação.'),
+  'erro_limpeza': ('danger', 'times-circle', 'Não foi possível fazer o backup antes de remover os planos, então nada foi apagado. Veja os registros do servidor.'),
 } %}
 {% set titulo_pagina = 'Administração' %}{% set pagina_atual = 'administracao' %}
 {% include '_cabecalho.html' %}
@@ -46,10 +49,11 @@
       </div>
       <div class="card-content">
         <p class="ajuda">O backup guarda um ZIP com os PDFs dos planos, o histórico das validações,
-          os PDFs assinados e os arquivos JSON, além dos usuários, papéis e revisões do PostgreSQL.</p>
+          os PDFs assinados e os arquivos JSON, além de todas as tabelas do PostgreSQL (usuários, papéis, disciplinas,
+          revisões, pareceres, ementário, avisos).</p>
         <p class="ajuda">O backup automático roda todo dia às <strong>{{ '%02d'|format(hora) }}h</strong> e mantém os
           <strong>{{ manter }}</strong> backups automáticos mais recentes. Os backups manuais e os feitos antes de uma
-          restauração ficam guardados até serem excluídos.</p>
+          restauração ou de remover os planos ficam guardados até serem excluídos.</p>
 
         <form method="post" action="/administracao/backup" class="acoes-backup">
           <button class="br-button primary" type="submit"{% if criando %} disabled{% endif %}>
@@ -98,6 +102,29 @@
         {% else %}
         <p class="msg">Nenhum backup ainda. Use <strong>Fazer backup agora</strong> ou aguarde o backup automático.</p>
         {% endif %}
+      </div>
+    </section>
+
+    <section class="br-card zona-perigo">
+      <div class="card-header cab-planos">
+        <h2>Remover todos os planos enviados</h2>
+      </div>
+      <div class="card-content">
+        <p class="ajuda">Para recomeçar os testes: apaga os <strong>{{ planos_enviados }}</strong> PDF(s) da pasta de planos
+          e tudo o que é deles, mesmo dos avaliados, revisados e assinados: as avaliações da IA, os pareceres e as
+          revisões, os revisores designados, as versões anteriores e os PDFs assinados. As disciplinas voltam a
+          aparecer como não enviadas. Continuam os usuários e papéis, os cursos, as disciplinas e os docentes de cada
+          período, o ementário, a configuração e o histórico dos e-mails e os avisos do sino.</p>
+        <p class="ajuda">Antes de apagar, o sistema faz um backup com a origem “Antes de remover os planos”; restaurá-lo
+          traz tudo de volta.</p>
+        <form method="post" action="/administracao/planos/remover-todos" class="remover-planos"
+              data-confirmar="Remover todos os planos enviados? Esta ação apaga avaliações, revisões e assinaturas.">
+          <div class="br-input"><label for="confirmacao">Digite REMOVER para confirmar</label>
+            <input id="confirmacao" name="confirmacao" type="text" autocomplete="off" required pattern="[Rr][Ee][Mm][Oo][Vv][Ee][Rr]"></div>
+          <button class="br-button perigo" type="submit"{% if criando %} disabled{% endif %}>
+            <i class="fas fa-trash-alt" aria-hidden="true"></i> Remover todos os planos
+          </button>
+        </form>
       </div>
     </section>
   </div>

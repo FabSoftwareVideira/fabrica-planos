@@ -27,6 +27,7 @@ from .servicos.correio import Correio
 from .servicos.disciplinas import Disciplinas
 from .servicos.ementario import EmentarioPPC
 from .avaliacao import ppc_comparar
+from .servicos.limpeza import LimpezaPlanos
 from .servicos.planos import PastaDePlanos
 from .servicos.revisao import Revisao
 from .servicos.transparencia import Transparencia
@@ -51,6 +52,7 @@ class Servicos:
     notificacoes: Notificacoes = None
     caixa: CaixaAvisos = None
     ementario: EmentarioPPC = None
+    limpeza: LimpezaPlanos = None
 
 
 def criar_app(cfg=None, executar=None):
@@ -98,7 +100,7 @@ def criar_app(cfg=None, executar=None):
                            ementario_banco.preparar_esquema]
     app.extensions['servicos'] = Servicos(cfg, validador, planos, usuarios, revisao, assinaturas, backup, disciplinas,
                                           transparencia, colegiado, avisos, config_emails, notificacoes, caixa,
-                                          ementario)
+                                          ementario, LimpezaPlanos(cfg, banco, validador, backup))
     limites.iniciar(app, cfg.limites)  # limite de requisições (Flask-Limiter, app/limites.py)
     paginas.registrar(app)
     rotas.registrar(app)
