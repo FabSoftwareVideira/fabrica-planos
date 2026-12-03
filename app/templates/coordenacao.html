@@ -160,6 +160,17 @@
               <td class="acoes">
                 {% if p.url_revisar %}<a class="revisar" href="{{ p.url_revisar }}"><i class="fas fa-{{ 'edit' if p.revisao else 'user-check' }}" aria-hidden="true"></i> {{ 'Alterar parecer' if p.revisao else 'Revisar' }}</a>{% endif %}
                 {% if p.url_relatorio %}<a href="{{ p.url_relatorio }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Relatório</a>{% endif %}
+                {% if p.avisos %}
+                <details class="avisos-plano">
+                  <summary><i class="fas fa-envelope" aria-hidden="true"></i> Avisos ({{ p.avisos|length }})</summary>
+                  <ol>
+                    {% for a in p.avisos %}
+                    <li class="aviso-{{ a.situacao }}"><span class="quando">{{ a.enviado_em|data_br }}</span> · <strong>{{ a.rotulo_tipo }}</strong>{% if a.destinatario %} para {{ a.destinatario }}{% endif %}
+                      <small>{{ a.rotulo_situacao }}{% if a.por and a.tipo == 'lembrete' %} · enviado por {{ a.por }}{% endif %}</small></li>
+                    {% endfor %}
+                  </ol>
+                </details>
+                {% endif %}
               </td>
             </tr>
             {% endfor %}

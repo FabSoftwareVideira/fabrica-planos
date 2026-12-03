@@ -487,3 +487,34 @@ def test_lembrete_automatico_ao_revisor(app):
     c.post('/coordenacao/emails', headers=COORD, data={'curso': 'CC', 'ligado': ['lembrete_revisor']})
     c.post('/revisao', headers=NDE_A, data={'arquivo': oferta['arquivo'], 'status': 'OK', 'comentario': 'ok'})
     assert s.colegiado.lembrar_revisores(agora + timedelta(days=40)) == 0
+
+
+def test_historico_de_avisos_por_plano(app):
+    c, s, _ = app
+    oferta = _planejar(s)
+    c.post('/disciplinas/CC/2027.1/publicar', headers=COORD, data={'confirmo': '1'})
+    c.post('/coordenacao/lembrete', headers=COORD, data={'curso': 'CC', 'periodo': '2027.1', 'prazo': '2027-03-10',
+                                                         'assunto': 'Lembrete', 'mensagem': 'Envie, {nome}.'})
+    c.post('/coordenacao/emails', headers=COORD, data={'curso': 'CC', 'ligado': ['publicacao', 'lembrete']})  # sem revisor
+    c.post('/coordenacao/colegiado', headers=COORD, data={'curso': 'CC', 'email': 'nde.a@ifc.edu.br'})
+    enviar_plano(c, s.disciplinas.ofertas.obter(oferta['id']), _pdf(), cab=FULANO)
+    avisos = s.notificacoes.de_ofertas([oferta['id']])[oferta['id']]
+    assert [(a['tipo'], a['destinatario'], a['situacao']) for a in avisos] == [
+        ('revisor', 'nde.a@ifc.edu.br', 'desligado'),
+        ('lembrete', 'fulano@ifc.edu.br', 'enviado'),
+        ('publicacao', 'fulano@ifc.edu.br', 'enviado')]
+    assert avisos[1]['por'] == 'coord@ifc.edu.br'
+    html = c.get('/coordenacao?curso=CC&periodo=2027.1', headers=COORD).get_data(as_text=True)
+    assert 'Avisos (3)' in html and 'Disciplinas publicadas</strong> para fulano@ifc.edu.br' in html
+    assert 'Não enviado: desligado pela coordenação' in html and 'enviado por coord@ifc.edu.br' in html
+
+
+def test_historico_sem_smtp(fabrica):
+    c, _ = fabrica(exigir_login=True, admins=frozenset({'admin@ifc.edu.br'}))
+    s = servicos_de(c)
+    s.usuarios.registrar_acesso('coord@ifc.edu.br')
+    s.usuarios.adicionar_papel('coord@ifc.edu.br', 'CC', 'coordenador')
+    oferta = _planejar(s)
+    c.post('/disciplinas/CC/2027.1/publicar', headers=COORD, data={'confirmo': '1'})
+    [aviso] = s.notificacoes.de_ofertas([oferta['id']])[oferta['id']]
+    assert aviso['situacao'] == 'sem_smtp' and 'servidor de e-mail não configurado' in aviso['rotulo_situacao']

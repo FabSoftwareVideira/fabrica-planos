@@ -146,3 +146,13 @@ h3{font-size:var(--font-size-scale-up-01);margin:0;display:flex;align-items:cent
 .planos-coord .atrasado{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:var(--surface-rounder-pill);
   background:var(--danger-alternative,#fde8e8);color:var(--danger);font-size:var(--font-size-scale-down-02);font-weight:var(--font-weight-semi-bold);white-space:nowrap}
 .alerta-parados{color:var(--texto-aviso);font-weight:var(--font-weight-semi-bold)}
+
+/* Histórico de avisos (e-mails) de cada plano */
+.avisos-plano{margin-top:var(--spacing-scale-half);font-size:var(--font-size-scale-down-01);text-align:left}
+.avisos-plano summary{cursor:pointer;color:var(--interactive);white-space:nowrap}
+.avisos-plano ol{list-style:none;margin:var(--spacing-scale-base) 0 0;padding:0 0 0 var(--spacing-scale-base);border-left:2px solid var(--gray-10);
+  max-height:260px;overflow:auto;min-width:260px}
+.avisos-plano li{padding:3px 0}
+.avisos-plano .quando{color:var(--gray-60);white-space:nowrap}
+.avisos-plano small{display:block;color:var(--texto-sucesso)}
+.avisos-plano .aviso-sem_smtp small,.avisos-plano .aviso-desligado small{color:var(--texto-aviso)}

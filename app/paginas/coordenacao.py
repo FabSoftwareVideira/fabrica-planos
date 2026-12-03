@@ -46,7 +46,7 @@ def etapa(tem_docente, tem_pdf, na_ia, linha, revisao, assinatura):
 
 
 def linha_plano(*, arquivo, disciplina, codigo, fase, docentes, etapa_, linha, revisao, assinatura, designacao,
-                revisor_nome, revisavel, desde='', prazo=''):
+                revisor_nome, revisavel, desde='', prazo='', avisos=()):
     """`desde`: quando o plano entrou na etapa atual (para "parado há X dias"); `prazo`: data limite de envio
     do período ('AAAA-MM-DD')."""
     relatorio = '/relatorio?arquivo=' + quote(arquivo) if arquivo and linha is not None else ''
@@ -59,6 +59,7 @@ def linha_plano(*, arquivo, disciplina, codigo, fase, docentes, etapa_, linha, r
         'problemas': [rotulo for rotulo, _ in CAMPOS_COLUNA if linha and linha.get(rotulo) != 'OK'],
         'url_relatorio': relatorio, 'url_revisar': relatorio + '&modo=revisao#revisao' if relatorio and revisavel else '',
         'desde': desde, 'dias': _dias(desde) if etapa_ != 'assinado' else None,
+        'avisos': list(avisos),  # histórico de e-mails da disciplina (publicação, lembretes, parecer...)
         # Sem plano depois da data limite
         'atrasado': bool(prazo) and etapa_ in ('sem_docente', 'aguardando_envio') and date.today().isoformat() > prazo,
     }

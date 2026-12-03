@@ -70,6 +70,7 @@ def pagina():
     na_ia = set(status.get('fila') or []) | ({status['unico']} if status.get('rodando') and status.get('unico') else set())
     ofertas = s.disciplinas.ofertas.listar(curso=curso, periodo=periodo) if periodo else []
     nomes = {n['email']: n['nome'] for n in s.disciplinas.nomes({e for o in ofertas for e in o['docentes']})}
+    avisos = s.notificacoes.de_ofertas([o['id'] for o in ofertas]) if s.notificacoes else {}
     planos = []
     plan = planejamentos.get(periodo) or {}
     publicado_em, prazo_periodo = plan.get('publicado_em') or '', plan.get('prazo') or ''
@@ -95,7 +96,7 @@ def pagina():
             arquivo=arquivo, disciplina=f"{o['nome']} · Turma {o['turma']}", codigo=o['codigo'], fase=o['fase'],
             docentes=[nomes.get(e, e) for e in o['docentes']],
             etapa_=etapa, linha=linha, revisao=rev, assinatura=assinatura, designacao=d, revisor_nome=revisor(d),
-            revisavel=arquivo in revisaveis_, desde=desde, prazo=prazo_periodo))
+            revisavel=arquivo in revisaveis_, desde=desde, prazo=prazo_periodo, avisos=avisos.get(o['id'], ())))
     com_oferta = {o['arquivo'] for o in ofertas}
     for nome, ident in idents.items():  # planos antigos, enviados sem disciplina
         if ident and ident['sigla_curso'] == curso and ident.get('periodo') == periodo and nome not in com_oferta \
